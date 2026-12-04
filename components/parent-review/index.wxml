@@ -1,0 +1,37 @@
+<view class="cwrap">
+  <scroll-view class="scroll-area" scroll-y>
+  <view class="topbar"><view class="tb-left"><view class="tb-logo">K</view><view>
+    <view class="tb-brand">综合素质评价</view><view class="tb-sub">三年成长档案</view></view></view>
+    <view class="tb-parent">综评</view></view>
+
+  <view class="banner" style="background:linear-gradient(120deg,#2472BA,#2E86C8 60%,#5AB430)">
+    <view class="bn-l"><view class="bn-t">综评档案 · 三年积累</view>
+      <view class="bn-s">白名单赛事 · 研学证书 · 实践活动 · 综评报告</view></view>
+    <view class="bn-r"><text class="em">🏅</text><text class="ct">{{files.length ? '1 份报告' : '待积累'}}</text></view>
+  </view>
+
+  <view class="blk" style="margin-top:28rpx">
+    <view class="blk-h"><text class="ic">📋</text><text class="t">综评材料分类</text></view>
+    <scroll-view class="pt-subtabs" scroll-x enable-flex>
+      <view wx:for="{{tabs}}" wx:key="key" class="pt-st {{cur == item.key ? 'pt-st-on' : ''}}"
+        data-k="{{item.key}}" bindtap="onTab">{{item.name}}</view>
+    </scroll-view>
+    <view wx:if="{{files.length}}">
+      <view wx:for="{{files}}" wx:key="name" class="file-row" data-n="{{item.name}}" data-ext="{{item.ext}}" bindtap="openReport">
+        <view class="file-ic {{item.tone}}">{{item.label}}</view>
+        <view class="file-m"><view class="file-n">{{item.name}}</view>
+          <view class="file-d">{{item.date}} · {{item.size}}</view></view>
+      </view>
+    </view>
+    <view wx:else class="empty"><text class="em">📭</text><text class="tx">该分类暂无材料</text></view>
+  </view>
+
+  <view class="blk">
+    <view class="blk-h"><text class="ic">🏅</text><text class="t">综评规划进展</text></view>
+    <view wx:for="{{progress}}" wx:key="k" class="kv"><text class="k">{{item.k}}</text><text class="v">{{item.v}}</text></view>
+    <view class="cp-btn" bindtap="goDetail">查看完整档案 ›</view>
+  </view>
+
+  <view class="foot"><view>综评材料由规划师协助整理 · 以最终提交版本为准</view><view>综评档案 ≠ 综合评价招生，不等于降分通道</view></view>
+  </scroll-view>
+</view>

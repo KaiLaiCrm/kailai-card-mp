@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "客户管理",
+  "usingComponents": {
+    "tag": "/components/tag/index",
+    "sheet": "/components/sheet/index",
+    "modal": "/components/modal/index",
+    "customer-row": "/components/customer-row/index",
+    "funnel": "/components/funnel/index"
+  }
+}

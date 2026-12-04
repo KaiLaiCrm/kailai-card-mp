@@ -1,0 +1,117 @@
+<view class="page">
+
+  <!-- 顶部：品牌 + 身份切换 -->
+  <view class="topbar">
+    <view class="tb-left">
+      <view class="tb-logo">K</view>
+      <view>
+        <view class="tb-brand">凯莱集团</view>
+        <view class="tb-sub">家长服务</view>
+      </view>
+    </view>
+    <identity-switch current="{{identity}}" bind:change="onIdentityChange" />
+  </view>
+
+  <!-- ============ 学员卡（对应微卡工卡） ============ -->
+  <view class="scard" bindtap="goArchive">
+    <view class="scard-head">
+      <text class="scard-org">凯莱教育 · 学业规划中心</text>
+      <text class="scard-badge">家长</text>
+    </view>
+
+    <view class="scard-body">
+      <view class="scard-info">
+        <view class="scard-name">{{student.name}}</view>
+        <view class="scard-sub">{{student.gender}} · {{student.year}}</view>
+        <view class="scard-school">{{student.school}}</view>
+      </view>
+      <view class="scard-av">{{student.initial}}</view>
+    </view>
+
+    <view class="scard-meta">
+      <text class="sm-tag">{{planStage}} · {{planStageLabel}}</text>
+      <text class="sm-no">学号 KL{{student.id}}</text>
+    </view>
+  </view>
+
+  <!-- ============ 学员档案卡（对应微卡「电子码」折叠条） ============ -->
+  <view class="codebar" bindtap="toggleCode">
+    <view class="cb-left">
+      <text class="cb-ico">▤</text>
+      <text class="cb-t">学员档案卡</text>
+      <text class="cb-tip">点击展开</text>
+    </view>
+    <text class="cb-arrow">{{codeOpen ? '⌃' : '⌄'}}</text>
+  </view>
+
+  <view class="code-panel" wx:if="{{codeOpen}}">
+    <view class="cp-row">
+      <text class="cp-k">档案完整度</text>
+      <text class="cp-v">{{pct}}%</text>
+    </view>
+    <view class="cp-bar"><view class="cp-fill" style="width:{{pct}}%"></view></view>
+    <view class="cp-row">
+      <text class="cp-k">当前学段</text>
+      <text class="cp-v">{{student.stage}} {{student.stageYear}}</text>
+    </view>
+    <view class="cp-row">
+      <text class="cp-k">报告数量</text>
+      <text class="cp-v">{{reportCount}} 份</text>
+    </view>
+    <view class="cp-btn" bindtap="goArchive">查看完整档案 ›</view>
+  </view>
+
+  <!-- ============ 资产条 ============ -->
+  <view class="assets">
+    <view class="as" bindtap="onService" data-key="notice">
+      <text class="as-n">{{noticeCount}}<text class="as-u">条</text></text>
+      <text class="as-l">未读消息</text>
+    </view>
+    <view class="as-div"></view>
+    <view class="as" bindtap="goArchive">
+      <text class="as-n">{{pct}}<text class="as-u">%</text></text>
+      <text class="as-l">档案完整度</text>
+    </view>
+    <view class="as-div"></view>
+    <view class="as" bindtap="onService" data-key="basic">
+      <text class="as-n">查看</text>
+      <text class="as-l">学员档案</text>
+    </view>
+  </view>
+
+  <!-- ============ 通知条（对应微卡产品动态条） ============ -->
+  <view class="noticebar" bindtap="onService" data-key="notice">
+    <text class="nb-ico">📣</text>
+    <text class="nb-t">{{noticeText}}</text>
+    <text class="nb-time">{{noticeDate}}</text>
+    <text class="nb-arrow">›</text>
+  </view>
+
+  <!-- ============ 分组宫格 ============ -->
+  <view class="grp" wx:for="{{groups}}" wx:for-item="grp" wx:key="key">
+    <view class="grp-t">{{grp.title}}</view>
+    <view class="grp-grid">
+      <view
+        class="gi {{sub.on ? '' : 'off'}}"
+        wx:for="{{grp.items}}"
+        wx:for-item="sub"
+        wx:key="key"
+        data-key="{{sub.key}}"
+        bindtap="onService"
+      >
+        <view class="gi-ic">
+          <text class="gi-emoji">{{sub.icon}}</text>
+          <text class="gi-badge" wx:if="{{sub.badge}}">{{sub.badge}}</text>
+          <text class="gi-lock" wx:if="{{!sub.on}}">未开通</text>
+        </view>
+        <text class="gi-t">{{sub.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="foot">
+    <text>数据来源：凯莱教育 CRM · 学员档案</text>
+    <text class="foot-tip">如信息有误，请联系您的规划师</text>
+  </view>
+
+</view>

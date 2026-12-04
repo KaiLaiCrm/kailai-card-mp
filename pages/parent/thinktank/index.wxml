@@ -1,0 +1,63 @@
+<view class="page">
+  <scroll-view class="scroll-area" scroll-y>
+  <view class="topbar"><view class="tb-left"><view class="tb-logo">K</view><view>
+    <view class="tb-brand">升学智库</view><view class="tb-sub">排名 · 测评 · 资讯</view></view></view>
+    <view class="tb-parent">智库</view></view>
+
+  <view class="top-search"><view class="search"><text>🔍</text>
+    <input placeholder="搜索院校名称" value="{{kw}}" bindinput="onKw" confirm-type="search" /></view></view>
+
+  <view class="pt-subtabs" style="margin:0 36rpx">
+    <view class="st {{src == 'shr' ? 'on' : ''}}" data-k="shr" bindtap="onSrc">软科中国大学排名</view>
+    <view class="st {{src == 'edu' ? 'on' : ''}}" data-k="edu" bindtap="onSrc">易度录取难度</view>
+    <view class="st" bindtap="onAssess">专业测评</view>
+  </view>
+
+  <view wx:if="{{src == 'shr'}}">
+    <view class="pt-subtabs" style="margin:0 36rpx">
+      <view wx:for="{{provs}}" wx:key="*this" class="st {{prov == item ? 'on' : ''}}"
+        data-p="{{item}}" bindtap="onProv">{{item}}</view>
+    </view>
+    <view class="blk">
+      <view wx:if="{{shown.length}}">
+        <view wx:for="{{shown}}" wx:key="name" class="rank-row" data-n="{{item.name}}" data-r="{{item.rank}}"
+          data-s="{{item.score}}" data-t="{{item.tags}}" bindtap="onCollege">
+          <view class="rk {{item.rank <= 3 ? 'top' + item.rank : ''}}">{{item.rank}}</view>
+          <view class="rk-name"><text class="b">{{item.name}}</text><text class="em">{{item.tags}}</text></view>
+          <view class="rk-prov">{{item.prov}}</view>
+          <view class="rk-score">{{item.score}}</view>
+        </view>
+      </view>
+      <view wx:else class="empty"><text class="em">🔍</text><text class="tx">没有匹配的院校</text></view>
+    </view>
+  </view>
+  <view wx:else class="blk">
+    <view style="font-size:26rpx;font-weight:700;line-height:1.7">易度排名 · 录取难度视角</view>
+    <view class="muted" style="font-size:22rpx;line-height:1.9;margin-top:16rpx">
+      易度排名提供各省高考录取难度排名与实时报考热度排名，更贴近「多少分能上」的家长视角。本预览暂以软科榜单展示真实数据；易度榜单需接入其官方数据源后呈现，避免编造分数。</view>
+    <view class="cp-btn" bindtap="onEdu">了解易度录取难度榜</view>
+  </view>
+
+  <view class="blk-h" style="padding:12rpx 36rpx 20rpx"><text class="ic">📰</text>
+    <text class="t">升学资讯</text><text class="sub">来源：省考试院 / 院校官网</text></view>
+  <view wx:for="{{news}}" wx:key="key" class="ncard" data-k="{{item.key}}" bindtap="onNews">
+    <view class="nc-tags"><view class="tag-badge" style="background:{{item.tone}}">{{item.tag}}</view>
+      <view class="nc-expand">{{item.open ? '收起 −' : '展开 +'}}</view></view>
+    <view class="nc-title">{{item.title}}</view>
+    <view wx:if="{{item.open}}" class="nc-body">
+      <view class="nc-src">来源：{{item.src}}</view>
+      <view wx:for="{{item.body}}" wx:for-item="kv" wx:key="k" class="kv"><text class="k">{{kv.k}}</text><text class="v">{{kv.v}}</text></view>
+      <view wx:if="{{item.table}}" class="tbl">
+        <view class="trow th"><view class="tc">院校/专业</view><view class="tc">最低分</view><view class="tc">位次</view></view>
+        <view wx:for="{{item.table}}" wx:for-item="t" wx:key="index" class="trow">
+          <view class="tc">{{t.school}}<text class="sm">{{t.major}}</text></view>
+          <view class="tc">{{t.score}}</view><view class="tc">{{t.rank}}</view></view>
+      </view>
+      <view wx:if="{{item.note}}" class="note">{{item.note}}</view>
+    </view>
+  </view>
+
+  <view class="foot"><view>排名：软科中国大学排名 2026（真实数据）</view><view>资讯：黑龙江省 2026 招生工作规定 / 2024 录取数据 / 全国高校名单</view><view>均仅供择校参考，2029 以当年官方数据为准</view></view>
+  </scroll-view>
+  <parent-tabbar selected="{{3}}" />
+</view>

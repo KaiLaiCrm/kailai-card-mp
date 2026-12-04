@@ -1,0 +1,51 @@
+.cwrap{height:100%;display:flex;flex-direction:column}
+.scroll-area{flex:1;overflow-y:auto;height:0;min-height:0}
+/* 家长端 · 复用 H5 品牌规范：蓝 #2472BA / 绿 #5AB430 / 深棕黑 #241A12 */
+
+
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:28rpx 36rpx 24rpx}
+.tb-left{display:flex;align-items:center;gap:20rpx}
+.tb-logo{width:72rpx;height:72rpx;border-radius:20rpx;color:#fff;font-weight:800;font-size:38rpx;
+  display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#2472BA 0%,#5AB430 140%)}
+.tb-brand{font-size:32rpx;font-weight:800;letter-spacing:1rpx}
+.tb-sub{font-size:20rpx;color:var(--t3);margin-top:2rpx}
+.tb-parent{font-size:22rpx;color:var(--brand);background:var(--brand-l);border-radius:28rpx;padding:10rpx 24rpx;font-weight:600}
+.banner{margin:0 36rpx;border-radius:36rpx;padding:40rpx;color:#fff;display:flex;align-items:center;position:relative;overflow:hidden;
+  box-shadow:0 20rpx 48rpx rgba(36,114,186,.26)}
+.banner::after{content:'';position:absolute;right:-80rpx;bottom:-100rpx;width:320rpx;height:320rpx;border-radius:50%;background:rgba(255,255,255,.14)}
+.bn-l{flex:1;position:relative;z-index:1}
+.bn-t{font-size:46rpx;font-weight:800}
+.bn-s{font-size:24rpx;opacity:.92;margin-top:10rpx}
+.bn-r{width:192rpx;flex:none;position:relative;z-index:1;text-align:center}
+.bn-r .em{font-size:88rpx;display:block}
+.bn-r .ct{font-size:20rpx;opacity:.95}
+.blk{background:#fff;border-radius:28rpx;padding:32rpx;margin:0 36rpx 24rpx;box-shadow:0 8rpx 28rpx rgba(36,40,50,.05)}
+.blk-h{display:flex;align-items:center;gap:16rpx;margin-bottom:20rpx}
+.blk-h .ic{font-size:36rpx}
+.blk-h .t{font-size:30rpx;font-weight:800}
+.blk-h .sub{margin-left:auto;font-size:22rpx;color:var(--t3)}
+.kv{display:flex;padding:14rpx 0;border-bottom:1rpx solid #F5F2EE;font-size:24rpx;line-height:1.6}
+.kv:last-child{border-bottom:0}
+.kv .k{width:184rpx;flex:none;color:var(--t3)}
+.kv .v{flex:1;color:var(--ink)}
+
+
+
+.file-row{display:flex;align-items:center;gap:18rpx;padding:22rpx 0;border-bottom:1rpx solid #F5F2EE}
+.file-row:last-child{border-bottom:0}
+.file-ic{width:68rpx;height:68rpx;border-radius:18rpx;display:flex;align-items:center;justify-content:center;
+  font-size:20rpx;font-weight:800;color:#fff;flex:none}
+.fe-docx{background:#4A83C4}.fe-xlsx{background:#2E9E6E}.fe-pdf{background:#E0454B}
+.file-m{flex:1;min-width:0}
+.file-n{font-size:24rpx;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file-d{font-size:20rpx;color:var(--t3);margin-top:6rpx}
+.empty{display:flex;flex-direction:column;align-items:center;padding:44rpx 0;color:var(--t3);font-size:26rpx}
+.foot{text-align:center;padding:44rpx 36rpx 16rpx;color:#C4B8AC;font-size:20rpx;line-height:1.7}
+.note{margin-top:22rpx;padding:22rpx;background:#FFFBF0;border-left:8rpx solid #FFB020;border-radius:16rpx;font-size:22rpx;color:#6B5A2E;line-height:1.8}
+.empty .em{font-size:88rpx;opacity:.5}
+.empty .tx{font-size:26rpx;margin-top:20rpx}
+.cp-btn{margin-top:28rpx;height:76rpx;line-height:76rpx;text-align:center;border-radius:38rpx;
+  background:var(--brand-l);color:var(--brand);font-size:26rpx;font-weight:700}
+.pt-subtabs{display:flex;gap:13rpx;overflow-x:auto;padding:4rpx 0 24rpx;white-space:nowrap}
+.pt-st{flex:none;width:135rpx;height:56rpx;line-height:54rpx;text-align:center;border-radius:27rpx;background:#fff;font-size:21rpx;color:#6B5F55;border:1rpx solid #EFEAE4;box-sizing:border-box;margin:0;padding:0}
+.pt-st-on{background:#2472BA;color:#fff;border-color:#2472BA}

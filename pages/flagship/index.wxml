@@ -1,0 +1,43 @@
+<view class="page" wx:if="{{!notFound}}">
+  <view class="brand-hero">
+    <view class="row between">
+      <text style="font-size:19px;font-weight:700">{{vm.name}}</text>
+      <text style="color:#FFD9A0;font-size:14px">{{vm.star}}</text>
+    </view>
+    <view class="muted" style="color:rgba(255,255,255,.85);margin-top:8px">启动：{{vm.period}}</view>
+    <view style="display:flex;gap:18px;margin-top:12px;align-items:center;flex-wrap:wrap">
+      <view><text style="font-size:17px;font-weight:700;color:#fff">¥{{vm.price}}</text></view>
+      <view class="muted" style="color:rgba(255,255,255,.85)">热度 {{vm.hot}}</view>
+      <view class="muted" style="color:rgba(255,255,255,.85)">浏览 {{vm.view}}</view>
+    </view>
+    <view style="margin-top:10px;color:#fff;font-size:13px">{{vm.target}}</view>
+  </view>
+
+  <view class="sec-title"><text>班型介绍</text></view>
+  <view class="card"><text class="nd">{{vm.desc}}</text></view>
+
+  <view class="sec-title"><text>核心模块（{{vm.modules.length}}）</text></view>
+  <view class="card">
+    <view class="loop-item" wx:for="{{vm.modules}}" wx:key="*this">
+      <view class="loop-no">{{index+1}}</view>
+      <view class="grow" style="font-size:13.5px;color:#2C3542">{{item}}</view>
+    </view>
+  </view>
+
+  <view class="sec-title"><text>交付物（{{vm.deliver.length}}）</text></view>
+  <view class="card">
+    <view class="case-line" wx:for="{{vm.deliver}}" wx:key="*this">
+      <text class="cl-k">交付</text>
+      <text class="cl-v">{{item}}</text>
+    </view>
+  </view>
+
+  <view class="card" style="padding:12px">
+    <view class="acts">
+      <view class="act" bindtap="onDetail">📖 课程大纲</view>
+      <view class="act" bindtap="onBook">📅 预约咨询</view>
+    </view>
+  </view>
+  <view style="height:12px"></view>
+</view>
+<view class="empty" wx:else>未找到该班型</view>

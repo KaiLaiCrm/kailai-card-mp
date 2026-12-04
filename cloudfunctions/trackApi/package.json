@@ -1,0 +1,9 @@
+{
+  "name": "trackApi",
+  "version": "1.0.0",
+  "description": "名片埋点上报(report)与聚合查询(stats)",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

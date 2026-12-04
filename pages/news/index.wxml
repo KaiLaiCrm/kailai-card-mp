@@ -1,0 +1,27 @@
+<view class="page" wx:if="{{!notFound}}">
+  <view class="detail-hero">
+    <view style="display:flex;gap:8px;margin-bottom:10px;align-items:center;flex-wrap:wrap">
+      <text class="tag g">{{vm.tag}}</text>
+      <text class="muted">{{vm.date}} · {{vm.source}}</text>
+    </view>
+    <view style="font-size:18px;font-weight:700;line-height:1.5;color:#1F2733">{{vm.title}}</view>
+  </view>
+
+  <view class="sec-title"><text>正文</text></view>
+  <view class="card"><text class="nd">{{vm.summary}}</text></view>
+
+  <view class="card" wx:if="{{vm.note}}" style="background:#F7F9FC">
+    <text class="muted" style="font-size:12px;line-height:1.6">{{vm.note}}</text>
+  </view>
+
+  <view class="sec-title" wx:if="{{vm.url}}"><text>原文链接</text></view>
+  <view class="card" wx:if="{{vm.url}}">
+    <view class="logurl">{{vm.url}}</view>
+    <view class="acts" style="margin-top:12px">
+      <view class="act" bindtap="onCopy">🔗 复制链接</view>
+      <view class="act" bindtap="onShare">📤 转发</view>
+    </view>
+  </view>
+  <view style="height:12px"></view>
+</view>
+<view class="empty" wx:else>未找到该动态</view>

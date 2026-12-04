@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "升学智库",
+  "navigationBarBackgroundColor": "#2472BA",
+  "navigationBarTextStyle": "white",
+  "usingComponents": {
+    "parent-tabbar": "/components/parent-tabbar/index"
+  }
+}

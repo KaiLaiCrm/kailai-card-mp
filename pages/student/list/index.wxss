@@ -1,0 +1,104 @@
+/* 我的学员 · 列表页样式 */
+
+.page { padding: 24rpx 24rpx 60rpx; }
+
+/* 顶部 */
+.hd-wrap {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 22rpx;
+}
+.hd-title { font-size: 40rpx; font-weight: 700; color: #1A1A1A; }
+
+/* 搜索 */
+.search {
+  display: flex; align-items: center;
+  height: 84rpx; padding: 0 24rpx;
+  background: #fff; border-radius: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(20, 40, 80, .05);
+}
+.search-ico { font-size: 26rpx; opacity: .5; margin-right: 12rpx; }
+.search-input { flex: 1; font-size: 28rpx; color: #1A1A1A; }
+.search-clear {
+  font-size: 24rpx; color: #9AA5B1;
+  padding: 8rpx 12rpx; margin-left: 8rpx;
+}
+
+/* 统计条 */
+.stat-bar {
+  display: flex; align-items: baseline;
+  margin: 24rpx 8rpx 16rpx;
+}
+.stat-num { font-size: 36rpx; font-weight: 700; color: #2B7FFF; }
+.stat-label { font-size: 24rpx; color: #5A6472; margin-left: 6rpx; }
+.stat-sep { font-size: 24rpx; color: #C9D2DE; margin: 0 12rpx; }
+.stat-sub { font-size: 24rpx; color: #9AA5B1; }
+
+/* 学员卡片 */
+.list { display: block; }
+.stu {
+  display: flex; align-items: center;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 26rpx 24rpx;
+  margin-bottom: 18rpx;
+  box-shadow: 0 4rpx 20rpx rgba(20, 40, 80, .05);
+}
+.stu-avatar {
+  width: 92rpx; height: 92rpx; border-radius: 50%;
+  background: linear-gradient(135deg, #2B7FFF, #6AA8FF);
+  color: #fff; font-size: 36rpx; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  margin-right: 22rpx; flex: none;
+}
+.stu-main { flex: 1; min-width: 0; }
+
+.stu-top { display: flex; align-items: center; }
+.stu-name { font-size: 32rpx; font-weight: 700; color: #1A1A1A; }
+.stu-meta { font-size: 22rpx; color: #9AA5B1; margin-left: 12rpx; }
+.stu-status {
+  font-size: 20rpx; color: #8A94A6;
+  background: #F2F5FA; border-radius: 8rpx;
+  padding: 2rpx 10rpx; margin-left: auto;
+}
+.stu-status.ok { color: #00B578; background: rgba(0, 181, 120, .1); }
+
+.stu-school {
+  font-size: 24rpx; color: #5A6472;
+  margin-top: 8rpx;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+/* 完成度 */
+.stu-progress { display: flex; align-items: center; margin-top: 14rpx; }
+.pbar {
+  flex: 1; height: 8rpx; border-radius: 4rpx;
+  background: #EEF1F5; overflow: hidden; margin-right: 14rpx;
+}
+.pfill {
+  height: 100%; border-radius: 4rpx;
+  background: linear-gradient(90deg, #2B7FFF, #6AA8FF);
+}
+.ptext { font-size: 20rpx; color: #9AA5B1; flex: none; }
+
+/* 底部标签 */
+.stu-foot { display: flex; flex-wrap: wrap; margin-top: 14rpx; }
+.pill {
+  font-size: 20rpx; color: #5A6472;
+  background: #F5F7FA; border-radius: 10rpx;
+  padding: 4rpx 12rpx; margin-right: 10rpx; margin-top: 6rpx;
+}
+
+.stu-arrow { font-size: 40rpx; color: #C9D2DE; margin-left: 10rpx; }
+
+/* 空态 */
+.empty {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 120rpx 0;
+}
+.empty-emoji { font-size: 80rpx; opacity: .5; }
+.empty-text { font-size: 26rpx; color: #9AA5B1; margin-top: 20rpx; }
+
+.tip {
+  text-align: center; font-size: 20rpx; color: #B6C0CC;
+  margin-top: 30rpx;
+}

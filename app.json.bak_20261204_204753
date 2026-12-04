@@ -1,0 +1,71 @@
+{
+  "pages": [
+    "pages/card/index",
+    "pages/promote/index",
+    "pages/crm/index",
+    "pages/radar/index",
+    "pages/mine/index",
+    "pages/publiccard/index",
+    "pages/customer/index",
+    "pages/product/index",
+    "pages/news/index",
+    "pages/flagship/index",
+    "pages/visitor/index",
+    "pages/alert/index",
+    "pages/poster/index",
+    "pages/student/list/index",
+    "pages/student/detail/index",
+    "pages/student/report/index",
+    "pages/parent/home/index",
+    "pages/parent/assess/index",
+    "pages/parent/news/index"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTitleText": "凯莱咨询师名片",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F5F7F9",
+    "enablePullDownRefresh": false
+  },
+  "tabBar": {
+    "color": "#8A94A6",
+    "selectedColor": "#2B7FFF",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/card/index",
+        "text": "名片",
+        "iconPath": "images/tabbar/card_n.png",
+        "selectedIconPath": "images/tabbar/card_s.png"
+      },
+      {
+        "pagePath": "pages/promote/index",
+        "text": "获客",
+        "iconPath": "images/tabbar/promote_n.png",
+        "selectedIconPath": "images/tabbar/promote_s.png"
+      },
+      {
+        "pagePath": "pages/crm/index",
+        "text": "客户",
+        "iconPath": "images/tabbar/crm_n.png",
+        "selectedIconPath": "images/tabbar/crm_s.png"
+      },
+      {
+        "pagePath": "pages/radar/index",
+        "text": "雷达",
+        "iconPath": "images/tabbar/radar_n.png",
+        "selectedIconPath": "images/tabbar/radar_s.png"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "我的",
+        "iconPath": "images/tabbar/mine_n.png",
+        "selectedIconPath": "images/tabbar/mine_s.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

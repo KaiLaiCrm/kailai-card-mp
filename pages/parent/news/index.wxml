@@ -1,0 +1,87 @@
+<view class="page">
+
+  <!-- 搜索 -->
+  <view class="search">
+    <text class="s-ico">🔍</text>
+    <input class="s-input" placeholder="想找院校 / 通知 / 资料搜搜看～" value="{{keyword}}" bindinput="onSearch" confirm-type="search" />
+    <text wx:if="{{keyword}}" class="s-clear" bindtap="onClear">✕</text>
+  </view>
+
+  <!-- 宫格入口 -->
+  <view class="entries">
+    <view
+      class="en"
+      wx:for="{{entries}}"
+      wx:key="key"
+      data-name="{{item.name}}"
+      bindtap="onEntry"
+    >
+      <view class="en-ic {{item.tone}}"><text class="en-emoji">{{item.icon}}</text></view>
+      <text class="en-t">{{item.name}}</text>
+    </view>
+  </view>
+
+  <!-- 我关注的院校 -->
+  <view class="sec">
+    <view class="sec-h">
+      <text class="sec-t">我关注的院校</text>
+      <text class="sec-more" bindtap="onGoFollow">添加更多 ›</text>
+    </view>
+
+    <view class="follow" wx:if="{{follows.length === 0}}" bindtap="onGoFollow">
+      <view class="fl-left">
+        <text class="fl-tip">你还没有关注任何院校</text>
+        <view class="fl-btn">+ 去关注</view>
+      </view>
+      <text class="fl-emoji">🏛</text>
+    </view>
+  </view>
+
+  <!-- 最新信息 -->
+  <view class="sec">
+    <view class="sec-h">
+      <text class="sec-t">最新信息</text>
+      <view class="sec-switch {{onlyFollow ? 'on' : ''}}" bindtap="onToggleFollow">
+        <text class="sw-dot"></text>
+        <text>关注的院校</text>
+      </view>
+    </view>
+
+    <view wx:if="{{news.length === 0}}" class="empty">
+      <text class="empty-emoji">📭</text>
+      <text class="empty-text">暂无相关信息</text>
+    </view>
+
+    <view
+      class="ncard"
+      wx:for="{{news}}"
+      wx:key="id"
+      data-title="{{item.title}}"
+      bindtap="onNews"
+    >
+      <view class="nc-tags">
+        <text class="nc-tag {{item.tagTone}}">{{item.tag}}</text>
+        <text class="nc-urgent" wx:if="{{item.urgent}}">{{item.urgent}}</text>
+      </view>
+
+      <view class="nc-title">{{item.title}}</view>
+
+      <view class="nc-meta">
+        <view class="nc-row">
+          <text class="nc-k">招生学校：</text><text class="nc-v">{{item.school}}</text>
+        </view>
+        <view class="nc-row">
+          <text class="nc-k">发布时间：</text><text class="nc-v">{{item.publishAt}}</text>
+        </view>
+        <view class="nc-row">
+          <text class="nc-k">招生学院：</text><text class="nc-v">{{item.college}}</text>
+        </view>
+        <view class="nc-row">
+          <text class="nc-k">申请截止：</text><text class="nc-v">{{item.deadline}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="foot">信息来源：省考试院 / 院校官网 / 凯莱教研组</view>
+</view>

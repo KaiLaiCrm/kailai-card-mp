@@ -1,0 +1,145 @@
+/* 公开名片页（客户视角）专属样式；其余类复用 app.wxss 已迁移样式 */
+.pub-page { background: #F5F7F9; min-height: 100vh; padding-bottom: 96px; }
+
+/* hero 顶到导航栏下方，形成连续蓝色头部 */
+.pub-page .card-hero { margin: 0; border-radius: 0 0 18px 18px; }
+
+.pub-content { padding: 10px 12px 0; }
+.pub-content .card,
+.pub-content .sec-title,
+.pub-content .brand-banner,
+.pub-content .fcards,
+.pub-content .view-switch { margin-left: 0; margin-right: 0; }
+.pub-content .sec-title { margin-top: 14px; margin-bottom: 8px; }
+
+.sec-h { font-size: 15px; font-weight: 700; margin-bottom: 10px; }
+.intro-p { font-size: 13px; line-height: 1.75; color: #2C3542; margin-bottom: 10px; }
+.honors { display: flex; flex-wrap: wrap; gap: 6px; }
+.news-tip { margin: 0 0 10px; }
+.nhead { margin-bottom: 6px; }
+.news-meta { font-size: 11px; }
+
+.school-info { margin-left: 0; }
+
+.ph-row { margin-top: 6px; }
+.pp { font-size: 13px; color: var(--orange); font-weight: 700; }
+.prod-head { gap: 6px; align-items: flex-start; }
+.pn-flex { flex: 1; }
+.m0 { margin: 0; }
+
+/* 品牌 banner 内文字（深色背景） */
+.bn { font-size: 18px; font-weight: 700; color: #fff; }
+.bs { font-size: 12px; opacity: .92; margin-top: 6px; color: #fff; }
+.be { font-size: 10px; opacity: .7; margin-top: 7px; letter-spacing: .6px; color: #fff; }
+.bmuted { color: rgba(255, 255, 255, .7); margin-top: 12px; font-size: 11px; }
+.brand-facts { margin-top: 14px; gap: 18px; }
+.bfn { font-size: 16px; font-weight: 700; color: #fff; }
+.bfl { font-size: 10px; opacity: .8; margin-top: 2px; color: #fff; }
+.tag.tag-dark { background: rgba(255, 255, 255, .28); color: #fff; margin-left: 8px; }
+
+/* 底部固定 CTA */
+.pub-gap { height: 8px; }
+.pub-cta {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  display: flex; gap: 8px; z-index: 20;
+  padding: 10px 12px;
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, .96);
+  border-top: 1px solid var(--line);
+}
+.cta-btn {
+  flex: 1; height: 44px; border-radius: 22px;
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+  font-size: 14px; font-weight: 600;
+}
+.cta-btn .ci { font-size: 16px; }
+.cta-btn.ghost { background: #F2F5F9; color: var(--t1); border: 1px solid var(--line); }
+.cta-btn.primary { background: linear-gradient(135deg, #2B7FFF, #6A5BFF); color: #fff; }
+
+/* 预约留资弹层 */
+.pub-mask { position: fixed; left: 0; right: 0; top: 0; bottom: 0; background: rgba(15, 23, 42, .45); z-index: 40; }
+.pub-form {
+  position: fixed; left: 12px; right: 12px; top: 22%;
+  background: #fff; border-radius: 16px; padding: 20px 18px; z-index: 41;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .18);
+}
+.pf-title { font-size: 17px; font-weight: 700; text-align: center; }
+.pf-sub { font-size: 12px; color: var(--t3); text-align: center; margin-top: 6px; }
+.pf-hint { font-size: 11px; color: var(--t3); text-align: center; margin-top: 4px; line-height: 1.5; }
+.pf-input { height: 44px; background: #F5F7F9; border-radius: 10px; padding: 0 14px; margin-top: 14px; font-size: 14px; }
+.pf-acts { display: flex; gap: 10px; margin-top: 20px; }
+.pf-btn { flex: 1; height: 42px; border-radius: 21px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; }
+.pf-btn.cancel { background: #F2F5F9; color: var(--t2); }
+.pf-btn.ok { background: linear-gradient(135deg, #2B7FFF, #6A5BFF); color: #fff; }
+
+/* ============================================================
+ * 从获客页「产品推广」分享进来（?pid=产品id）时的推荐高亮（2026-09-18）
+ * ============================================================ */
+.hl-tip {
+  margin: 0 0 8px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: #EAF2FF;
+  color: #2B7FFF;
+  font-size: 12px;
+  font-weight: 600;
+}
+.prod.hl {
+  background: #F4F8FF;
+  border-radius: 10px;
+  box-shadow: inset 3px 0 0 #2B7FFF;
+  padding-left: 10px;
+}
+.prod.hl .pn { color: #1B6BE0; }
+
+/* ============================================================
+ * 活动海报落地（?poster=<id>，2026-09-19）
+ * 咨询师在获客页「分享海报」转发 → 家长打开先看到这张海报，
+ * 海报自带「填写活动报名」按钮（报名动作埋点 event_signup）。
+ * 封面渐变由 js 预拼整串 style 绑定（避免「字面 CSS + 绑定」混写红线）。
+ * ============================================================ */
+.po-hero {
+  margin: 10px 12px 0;
+  background: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, .07);
+}
+.po-hero-cover {
+  position: relative;
+  height: 132px;
+  padding: 18px 20px;
+  box-sizing: border-box;
+}
+.po-hero-emoji { font-size: 44px; line-height: 1.05; }
+.po-hero-tag {
+  position: absolute;
+  top: 16px; right: 16px;
+  font-size: 11px;
+  line-height: 1.9;
+  padding: 0 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, .94);
+  color: #1F2733;
+  font-weight: 600;
+}
+.po-hero-body { padding: 16px 18px 18px; }
+.po-hero-period { font-size: 11px; color: var(--brand); font-weight: 600; }
+.po-hero-title { margin-top: 6px; font-size: 19px; font-weight: 800; color: #1F2733; line-height: 1.32; }
+.po-hero-sub { margin-top: 7px; font-size: 13px; color: var(--t2); line-height: 1.6; }
+.po-hero-line { margin-top: 7px; font-size: 12px; color: var(--t3); line-height: 1.5; }
+.po-hero-btn {
+  margin-top: 16px;
+  height: 46px;
+  border-radius: 23px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #2B7FFF, #6A5BFF);
+  box-shadow: 0 6px 16px rgba(43, 127, 255, .28);
+}
+.po-hero-btn:active { opacity: .88; }
+.po-hero-note { margin-top: 14px; font-size: 12px; color: var(--t3); text-align: center; }

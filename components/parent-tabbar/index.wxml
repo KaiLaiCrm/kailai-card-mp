@@ -1,0 +1,22 @@
+<view class="ptab">
+  <view class="ptab-i {{selected == 0 ? 'on' : ''}}" hover-class="ptab-hit" hover-stay-time="80" data-i="{{0}}" bindtap="onTap">
+    <text class="ptab-ic">🏠</text>
+    <text class="ptab-t">首页</text>
+  </view>
+  <view class="ptab-i {{selected == 1 ? 'on' : ''}}" hover-class="ptab-hit" hover-stay-time="80" data-i="{{1}}" bindtap="onTap">
+    <text class="ptab-ic">🏅</text>
+    <text class="ptab-t">综评</text>
+  </view>
+  <view class="ptab-i {{selected == 2 ? 'on' : ''}}" hover-class="ptab-hit" hover-stay-time="80" data-i="{{2}}" bindtap="onTap">
+    <text class="ptab-ic">🎯</text>
+    <text class="ptab-t">志愿填报</text>
+  </view>
+  <view class="ptab-i {{selected == 3 ? 'on' : ''}}" hover-class="ptab-hit" hover-stay-time="80" data-i="{{3}}" bindtap="onTap">
+    <text class="ptab-ic">📚</text>
+    <text class="ptab-t">智库</text>
+  </view>
+  <view class="ptab-i {{selected == 4 ? 'on' : ''}}" hover-class="ptab-hit" hover-stay-time="80" data-i="{{4}}" bindtap="onTap">
+    <text class="ptab-ic">👤</text>
+    <text class="ptab-t">我的</text>
+  </view>
+</view>

@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "学员档案",
+  "usingComponents": {
+    "identity-switch": "/components/identity-switch/index"
+  }
+}

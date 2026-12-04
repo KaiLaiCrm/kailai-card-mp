@@ -1,0 +1,370 @@
+<view class="page">
+
+  <!-- 顶部：标题 + 身份切换 -->
+  <view class="hd-wrap">
+    <view class="hd-title">{{mode === 'parent' ? '我的孩子' : '学员档案'}}</view>
+    <identity-switch current="{{identity}}" bind:change="onIdentityChange" />
+  </view>
+
+  <!-- 档案头部 -->
+  <view class="hero">
+    <view class="hero-row">
+      <text class="hero-name">{{student.name}}</text>
+      <text class="hero-meta">{{student.gender}} · {{student.year}}</text>
+      <text class="hero-status">{{student.status}}</text>
+    </view>
+    <view class="hero-school">{{student.school}}</view>
+    <view class="hero-sub">
+      <text>建档 {{student.created_at}}</text>
+      <text wx:if="{{mode === 'staff'}}"> · 规划师 {{student.consultant.name}}</text>
+    </view>
+    <view class="hero-actions">
+      <view wx:if="{{mode === 'staff'}}" class="btn-ghost" bindtap="onParentForm">家长填写</view>
+      <view class="btn-ghost" bindtap="onCallConsultant">联系规划师</view>
+    </view>
+  </view>
+
+  <!-- 七个主页签 -->
+  <scroll-view class="tabs" scroll-x enable-flex>
+    <view
+      wx:for="{{tabs}}"
+      wx:key="key"
+      class="tab {{active === item.key ? 'on' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="onTab"
+    >{{item.name}}</view>
+  </scroll-view>
+
+  <!-- ==================== 1 基本信息 ==================== -->
+  <block wx:if="{{active === 'basic'}}">
+    <view class="card">
+      <view class="card-hd">身份与学籍</view>
+      <view class="grid">
+        <view class="cell" wx:for="{{student.basic.identity}}" wx:key="k">
+          <text class="cell-k">{{item.k}}</text>
+          <text class="cell-v">{{item.v}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-hd">家庭与联系</view>
+      <view class="grid">
+        <view class="cell" wx:for="{{student.basic.family}}" wx:key="k">
+          <text class="cell-k">{{item.k}}</text>
+          <text class="cell-v">{{item.v}}</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- ==================== 2 生涯规划 ==================== -->
+  <block wx:if="{{active === 'career'}}">
+    <view class="card">
+      <view class="c-title-row">
+        <view class="c-title">{{extra.career.title}}</view>
+        <text class="c-ver">{{extra.career.version}}</text>
+      </view>
+      <view class="c-method">{{extra.career.method}}</view>
+      <view class="c-desc">{{extra.career.desc}}</view>
+      <view class="c-org">{{extra.career.org}}　编制 {{extra.career.compileDate}}　高考年份 {{extra.career.examYear}}</view>
+
+      <!-- 分数三连 -->
+      <view class="score-band">
+        <view class="sb-item">
+          <text class="sb-label">{{extra.career.scores.label}}</text>
+          <text class="sb-num cur">{{extra.career.scores.current}}</text>
+        </view>
+        <view class="sb-arrow">→</view>
+        <view class="sb-item">
+          <text class="sb-label">缺口</text>
+          <text class="sb-num gap">{{extra.career.scores.gap}}</text>
+        </view>
+        <view class="sb-arrow">→</view>
+        <view class="sb-item">
+          <text class="sb-label">目标</text>
+          <text class="sb-num tgt">{{extra.career.scores.target}}</text>
+        </view>
+      </view>
+
+      <!-- 标签 -->
+      <view class="c-tags">
+        <text wx:for="{{extra.career.tags}}" wx:key="*this" class="c-tag">{{item}}</text>
+      </view>
+    </view>
+
+    <!-- 倒推链 · 路径卡 -->
+    <view class="card">
+      <view class="card-hd">倒推链 · 鱼骨图 × 时间轴</view>
+      <view
+        wx:for="{{extra.career.paths}}"
+        wx:key="key"
+        class="path"
+      >
+        <view class="path-ic {{item.tone}}">{{item.icon}}</view>
+        <view class="path-main">
+          <view class="path-top">
+            <text class="path-name">{{item.name}}</text>
+            <text class="path-sub">{{item.sub}}</text>
+          </view>
+          <view class="path-desc">{{item.desc}}</view>
+        </view>
+      </view>
+    </view>
+    <view class="tip">方案由 {{extra.career.org}} 编制，如需调整请联系规划师</view>
+  </block>
+
+  <!-- ==================== 3 学业报告 ==================== -->
+  <block wx:if="{{active === 'academic'}}">
+    <scroll-view class="chips" scroll-x enable-flex>
+      <view
+        wx:for="{{acadTabs}}"
+        wx:key="key"
+        class="chip {{acadTab === item.key ? 'on' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="onAcadTab"
+      >{{item.name}}</view>
+    </scroll-view>
+
+    <!-- 3.1 成绩分析 -->
+    <block wx:if="{{acadTab === 'score'}}">
+      <view class="card" wx:if="{{exam}}">
+        <view class="card-hd">成绩分析 · 历次成绩</view>
+        <view class="exam-card">
+          <view class="exam-name">{{exam.name}}</view>
+          <view class="exam-stage">{{exam.stage}}</view>
+        </view>
+        <view class="kv-row">
+          <view class="kv">
+            <text class="kv-k">各科合计</text>
+            <text class="kv-v">{{exam.total}}</text>
+            <text class="kv-n">计入 {{exam.subjectCount}} 科</text>
+          </view>
+          <view class="kv">
+            <text class="kv-k">平均得分率</text>
+            <text class="kv-v">{{exam.avgRate}}%</text>
+            <text class="kv-n">按各科满分折算</text>
+          </view>
+        </view>
+
+        <!-- 各科得分率 -->
+        <view class="sub-row" wx:for="{{subjects}}" wx:key="name">
+          <text class="sub-name">{{item.name}}</text>
+          <view class="sub-bar">
+            <view class="sub-fill {{item.tone}}" style="width:{{item.rate}}%"></view>
+          </view>
+          <text class="sub-rate">{{item.rate}}%</text>
+        </view>
+
+        <view class="legend">
+          <text class="lg good">≥75%</text>
+          <text class="lg mid">60~75%</text>
+          <text class="lg bad">&lt;60%</text>
+        </view>
+      </view>
+      <view wx:else class="empty">
+        <text class="empty-emoji">📊</text>
+        <text class="empty-text">暂无成绩记录</text>
+      </view>
+    </block>
+
+    <!-- 3.2 学科诊断 -->
+    <block wx:if="{{acadTab === 'diag'}}">
+      <view wx:if="{{extra.academic.diagnoses.length === 0}}" class="empty">
+        <text class="empty-emoji">🩺</text>
+        <text class="empty-text">暂无学科诊断报告</text>
+      </view>
+      <view
+        wx:for="{{extra.academic.diagnoses}}"
+        wx:key="name"
+        class="rep"
+        data-name="{{item.name}}"
+        data-ext="{{item.ext}}"
+        data-date="{{item.date}}"
+        data-tag="学科诊断"
+        bindtap="openFile"
+      >
+        <view class="rep-ico">📕</view>
+        <view class="rep-main">
+          <view class="rep-name">{{item.name}}.{{item.ext}}</view>
+          <view class="rep-meta">学科诊断 · {{item.date}}</view>
+        </view>
+        <text class="rep-arrow">›</text>
+      </view>
+      <view class="tip">共 {{extra.academic.diagnoses.length}} 份诊断报告</view>
+    </block>
+
+    <!-- 3.3 知识树 -->
+    <block wx:if="{{acadTab === 'tree'}}">
+      <view class="card">
+        <view class="card-hd">考点掌握情况 · 知识树</view>
+        <view class="kn-sum">
+          <text class="kn-sum-main">{{extra.academic.knowledge.totalSubjects}} 科 {{extra.academic.knowledge.totalPoints}} 考点</text>
+          <text class="kn-sum-sub">考点已评 {{extra.academic.knowledge.evaluated}}/{{extra.academic.knowledge.totalPoints}}　已评掌握度 {{extra.academic.knowledge.masteryRate}}%　薄弱/未学 {{extra.academic.knowledge.weakCount}} 项</text>
+        </view>
+      </view>
+
+      <view
+        wx:for="{{knSubjects}}"
+        wx:key="name"
+        class="card kn-card"
+      >
+        <view class="kn-top">
+          <text class="kn-name">{{item.name}}</text>
+          <text class="kn-badge {{item.started ? 'on' : ''}}">{{item.started ? '已评 ' + item.mastery + '%' : '未开始'}}</text>
+        </view>
+        <view class="kn-meta">{{item.points}} 考点 · {{item.stages}} 阶段 · {{item.modules}} 模块</view>
+        <view class="kn-prog">
+          <view class="kn-bar"><view class="kn-fill" style="width:{{item.pct}}%"></view></view>
+          <text class="kn-pct">已评 {{item.evaluated}}/{{item.points}} · {{item.pctText}}</text>
+        </view>
+      </view>
+
+      <view class="tip">建议每次只评一两个模块，不确定就留空，两周推进一个模块</view>
+    </block>
+
+    <!-- 3.4 错题本 -->
+    <block wx:if="{{acadTab === 'wrong'}}">
+      <view class="chips">
+        <view
+          wx:for="{{wrongTabs}}"
+          wx:key="key"
+          class="chip sm"
+        >{{item.name}} <text class="chip-n">{{item.n}}</text></view>
+      </view>
+      <view class="empty">
+        <text class="empty-emoji">📝</text>
+        <text class="empty-text">错题本暂无记录</text>
+      </view>
+    </block>
+  </block>
+
+  <!-- ==================== 4 升学报告 ==================== -->
+  <block wx:if="{{active === 'admission'}}">
+    <view class="card">
+      <view class="card-hd">志愿表</view>
+      <view wx:if="{{extra.admission.volunteerTable.length === 0}}" class="empty sm-empty">
+        <text class="empty-text">尚未生成志愿表</text>
+      </view>
+    </view>
+
+    <view class="card" style="padding-bottom:8px">
+      <view class="card-hd">已上传报告</view>
+    </view>
+
+    <view
+      wx:for="{{extra.admission.reports}}"
+      wx:key="name"
+      class="rep"
+      data-name="{{item.name}}"
+      data-ext="{{item.ext}}"
+      data-date="{{item.date}}"
+      data-size="{{item.size}}"
+      data-tag="{{item.tag}}"
+      bindtap="openFile"
+    >
+      <view class="rep-ico">{{item.ext === 'pdf' ? '📕' : (item.ext === 'xlsx' ? '📊' : '📄')}}</view>
+      <view class="rep-main">
+        <view class="rep-name">{{item.name}}.{{item.ext}}</view>
+        <view class="rep-meta">{{item.tag}} · {{item.size}} · {{item.date}}</view>
+      </view>
+      <text class="rep-arrow">›</text>
+    </view>
+    <view class="tip">共 {{extra.admission.reports.length}} 份升学相关报告</view>
+  </block>
+
+  <!-- ==================== 5 背景提升 ==================== -->
+  <block wx:if="{{active === 'background'}}">
+    <scroll-view class="chips" scroll-x enable-flex>
+      <view
+        wx:for="{{bgTabs}}"
+        wx:key="key"
+        class="chip {{bgTab === item.key ? 'on' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="onBgTab"
+      >{{item.name}}</view>
+    </scroll-view>
+
+    <view wx:if="{{bgList.length === 0}}" class="empty">
+      <text class="empty-emoji">🏅</text>
+      <text class="empty-text">该分类下暂无报告</text>
+    </view>
+
+    <view
+      wx:for="{{bgList}}"
+      wx:key="name"
+      class="rep"
+      data-name="{{item.name}}"
+      data-ext="{{item.ext}}"
+      data-date="{{item.date}}"
+      data-size="{{item.size}}"
+      data-tag="背景提升"
+      bindtap="openFile"
+    >
+      <view class="rep-ico">{{item.ext === 'pdf' ? '📕' : (item.ext === 'xlsx' ? '📊' : '📄')}}</view>
+      <view class="rep-main">
+        <view class="rep-name">{{item.name}}.{{item.ext}}</view>
+        <view class="rep-meta">{{item.size}} · {{item.date}}</view>
+      </view>
+      <text class="rep-arrow">›</text>
+    </view>
+  </block>
+
+  <!-- ==================== 6 测评报告 ==================== -->
+  <block wx:if="{{active === 'assessment'}}">
+    <view class="card">
+      <view class="card-hd">五大维度测评完成情况</view>
+      <view class="dim-list">
+        <view class="dim" wx:for="{{extra.assessment.dimensions}}" wx:key="key">
+          <text class="dim-name">{{item.name}}</text>
+          <text class="dim-res {{item.tone}}">{{item.result}}</text>
+          <text class="dim-sub">{{item.sub}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="card-hd">测评记录 · 共 {{extra.assessment.records.length}} 条</view>
+      <view class="rec-head">
+        <text class="rc-no">序号</text>
+        <text class="rc-type">测评类型</text>
+        <text class="rc-res">测评结果</text>
+      </view>
+      <view class="rec" wx:for="{{extra.assessment.records}}" wx:key="no">
+        <text class="rc-no">{{item.no}}</text>
+        <text class="rc-type">{{item.type}}</text>
+        <text class="rc-res">{{item.result}}</text>
+      </view>
+      <view wx:if="{{extra.assessment.records.length === 0}}" class="empty sm-empty">
+        <text class="empty-text">暂无测评记录</text>
+      </view>
+    </view>
+  </block>
+
+  <!-- ==================== 7 学段时间轴 ==================== -->
+  <block wx:if="{{active === 'timeline'}}">
+    <view wx:for="{{student.stages}}" wx:for-item="st" wx:key="name" class="stage">
+      <view class="stage-hd">
+        <text class="stage-name">{{st.name}}</text>
+        <text class="stage-year">{{st.year}}</text>
+        <text wx:if="{{st.active}}" class="stage-badge">当前学段</text>
+      </view>
+
+      <view wx:for="{{st.blocks}}" wx:for-item="b" wx:key="key" class="block">
+        <view class="block-hd" data-key="{{b.key}}" bindtap="toggleBlock">
+          <text class="block-name">{{b.name}}</text>
+          <text class="block-count">{{b.filled}} 项</text>
+          <text class="block-arrow">{{openMap[b.key] ? '▾' : '▸'}}</text>
+        </view>
+
+        <view wx:if="{{openMap[b.key]}}" class="block-body">
+          <view class="item" wx:for="{{b.items}}" wx:for-item="it" wx:key="k">
+            <text class="item-k">{{it.k}}</text>
+            <text class="item-v">{{it.v}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </block>
+
+</view>

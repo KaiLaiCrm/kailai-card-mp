@@ -1,0 +1,44 @@
+/* 名片页专属样式（其余类复用 app.wxss 已迁移样式） */
+.card-page { background: #F5F7F9; min-height: 100vh; }
+
+.card-content { padding: 10px 12px 0; }
+.card-content .card,
+.card-content .sec-title,
+.card-content .brand-banner,
+.card-content .fcards,
+.card-content .view-switch { margin-left: 0; margin-right: 0; }
+.card-content .sec-title { margin-top: 14px; margin-bottom: 8px; }
+
+.sec-h { font-size: 15px; font-weight: 700; margin-bottom: 10px; }
+.intro-p { font-size: 13px; line-height: 1.75; color: #2C3542; margin-bottom: 10px; }
+.honors { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.news-tip { margin: 0 0 10px; }
+
+.school-row { display: flex; align-items: center; gap: 11px; padding: 11px 0; border-top: 1px solid var(--line); }
+.school-row:first-child { border-top: none; }
+.school-info { margin-left: 0; }
+
+.ffoot { margin-top: 10px; }
+.ph-row { margin-top: 6px; }
+.pp { font-size: 13px; color: var(--orange); font-weight: 700; }
+
+/* 品牌 banner 内文字（深色背景） */
+.bn { font-size: 18px; font-weight: 700; color: #fff; }
+.bs { font-size: 12px; opacity: .92; margin-top: 6px; color: #fff; }
+.be { font-size: 10px; opacity: .7; margin-top: 7px; letter-spacing: .6px; color: #fff; }
+.barrow { font-size: 22px; opacity: .7; color: #fff; }
+.bmuted { color: rgba(255, 255, 255, .7); margin-top: 12px; font-size: 11px; }
+.brand-facts { margin-top: 14px; gap: 18px; }
+.bfn { font-size: 16px; font-weight: 700; color: #fff; }
+.bfl { font-size: 10px; opacity: .8; margin-top: 2px; color: #fff; }
+
+/* 按钮（app.wxss 若未迁移则兜底） */
+.btn.sm.ghost { display: inline-block; font-size: 11px; color: var(--brand); border: 1px solid var(--brand-l); border-radius: 11px; padding: 4px 10px; background: #fff; }
+
+/* 身份切换行（蓝色 hero 内） */
+.idv-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8rpx;
+}

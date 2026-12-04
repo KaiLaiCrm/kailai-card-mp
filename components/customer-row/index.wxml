@@ -1,0 +1,22 @@
+<view class="lead" bindtap="onRow">
+  <view wx:if="{{selectMode}}" class="ckbox {{selected ? 'on' : ''}}" catchtap="onToggle">{{selected ? '✓' : ''}}</view>
+  <view wx:else class="avatar {{vm.avatarCls}}">{{vm.initial}}</view>
+
+  <view class="linfo">
+    <view class="lname ell">{{vm.name}}<text>{{vm.grade}}</text></view>
+    <view class="lco ell">{{vm.phone}} · {{vm.school}}</view>
+    <view class="row" style="margin-top:6px;flex-wrap:wrap;gap:4px">
+      <tag text="{{vm.statusText}}" type="{{vm.statusStyle}}" />
+      <tag text="{{vm.isPublic ? '公海' : '私海'}}" type="{{vm.isPublic ? 'gray' : 'g'}}" />
+      <tag wx:if="{{vm.isDeal}}" text="已成交" type="g" />
+      <tag wx:if="{{vm.visitCount}}" text="到访 {{vm.visitCount}}" type="o" />
+    </view>
+    <view class="muted" style="margin-top:5px">{{vm.source}} · {{vm.staff}}</view>
+  </view>
+
+  <view style="text-align:right;flex:none">
+    <tag text="{{vm.isA ? 'A类' : 'B类'}}" type="{{vm.isA ? 'r' : 'gray'}}" />
+    <view class="muted" style="margin-top:6px">{{vm.updateTime}}</view>
+  </view>
+</view>
+<view class="divider" wx:if="{{!last}}" style="margin:0"></view>

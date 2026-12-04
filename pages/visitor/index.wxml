@@ -1,0 +1,41 @@
+<view class="page" wx:if="{{!notFound}}">
+  <view class="detail-hero">
+    <view class="row">
+      <view class="sring" style="{{vm.scoreStyle}}">
+        {{vm.score}}<text>分</text>
+      </view>
+      <view class="grow" style="margin-left:12px">
+        <view style="font-size:17px;font-weight:700;color:#1F2733">{{vm.name}}</view>
+        <view class="muted" style="margin-top:5px">{{vm.company}}</view>
+        <view style="margin-top:8px">
+          <text class="tag {{vm.flagCls}}">{{vm.flag}}</text>
+          <text class="tag gray">最近 {{vm.last}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="sec-title"><text>访问画像</text></view>
+  <view class="card">
+    <view class="kv" wx:for="{{track}}" wx:key="t">
+      <text class="k">{{item.t}}</text>
+      <text class="v">{{item.d}}</text>
+    </view>
+  </view>
+
+  <view class="card" style="background:#FFF6F6;border:1px solid #FFE0E0">
+    <view class="row" style="gap:8px;align-items:flex-start">
+      <text style="font-size:15px">⚠️</text>
+      <view class="grow" style="font-size:12px;line-height:1.6;color:#B5483C">当前为结果指标（访问次数 / 停留 / 来源）。行为级实时追踪（谁看、看哪块、第几次、停留分布）取决于 M8 埋点，接入后可在此展开完整浏览轨迹。</view>
+    </view>
+  </view>
+
+  <view class="card" style="padding:12px">
+    <view class="acts">
+      <view class="act" bindtap="onMark">⭐ 标记意向</view>
+      <view class="act" bindtap="onAdd">➕ 加入客户</view>
+    </view>
+  </view>
+  <view style="height:12px"></view>
+</view>
+<view class="empty" wx:else>未找到该访客</view>

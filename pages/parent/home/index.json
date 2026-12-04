@@ -1,0 +1,13 @@
+{
+  "navigationBarTitleText": "凯莱 · 家长端",
+  "navigationBarBackgroundColor": "#2B7FFF",
+  "navigationBarTextStyle": "white",
+  "usingComponents": {
+    "identity-switch": "/components/identity-switch/index",
+    "parent-tabbar": "/components/parent-tabbar/index",
+    "parent-review": "/components/parent-review/index",
+    "parent-volunteer": "/components/parent-volunteer/index",
+    "parent-thinktank": "/components/parent-thinktank/index",
+    "parent-mine": "/components/parent-mine/index"
+  }
+}

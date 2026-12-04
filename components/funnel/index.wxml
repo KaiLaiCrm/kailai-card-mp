@@ -1,0 +1,10 @@
+<view class="funnel-box">
+  <view class="fn-row" wx:for="{{items}}" wx:key="label">
+    <view style="width:42px;flex:none">
+      <view style="font-size:12px;color:var(--t2)">{{item.label}}</view>
+      <view style="{{item.valStyle}}">{{item.value}}</view>
+    </view>
+    <view class="fn-bar"><view style="{{item.barStyle}}"></view></view>
+    <view class="fn-conv" style="width:48px;text-align:right;flex:none">{{item.conv}}</view>
+  </view>
+</view>

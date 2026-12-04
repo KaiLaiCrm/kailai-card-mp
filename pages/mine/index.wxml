@@ -1,0 +1,82 @@
+<view class="page">
+
+  <!-- 个人信息 -->
+  <view class="mine-hero">
+    <view class="avatar l" style="background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.6)">{{me.initial}}</view>
+    <view class="grow">
+      <view style="font-size:19px;font-weight:700">{{me.name}}</view>
+      <view style="font-size:12px;opacity:.9;margin-top:4px">{{me.post}} · 工号 {{me.num}}</view>
+      <view style="font-size:11.5px;opacity:.8;margin-top:6px">{{me.dept}}</view>
+    </view>
+    <view style="text-align:center;flex:none">
+      <view style="font-size:20px;font-weight:700">{{rateText}}</view>
+      <view style="font-size:10px;opacity:.85">达成比</view>
+    </view>
+  </view>
+
+  <!-- 周期切换 -->
+  <view class="view-switch" style="margin-top:12px">
+    <view
+      wx:for="{{periods}}"
+      wx:key="key"
+      class="{{period === item.key ? 'on' : ''}}"
+      data-val="{{item.key}}"
+      bindtap="onPeriod">{{item.name}}</view>
+  </view>
+
+  <!-- 绩效完成度 -->
+  <view class="card">
+    <view class="row between" style="margin-bottom:14px">
+      <view style="font-size:15px;font-weight:700">绩效完成度</view>
+      <view class="muted">≥100% 绿 + ｜ &lt;100% 红 - ｜ 0 黄</view>
+    </view>
+    <view class="skill-bar" wx:for="{{rows}}" wx:key="label">
+      <view class="sn">
+        <text>{{item.label}}</text>
+        <view class="sn-r">
+          <text>{{item.doneText}} / {{item.targetText}}</text>
+          <text class="pct" style="{{item.txtStyle}}">{{item.pctText}}</text>
+        </view>
+      </view>
+      <view class="sb"><view style="{{item.barStyle}}"></view></view>
+    </view>
+    <view class="muted" style="margin-top:4px">数据源：CRM 绩效中心 · 按日 / 周 / 月自动同步</view>
+  </view>
+
+  <!-- 待办 -->
+  <view class="sec-title"><text>待办</text></view>
+  <view class="card">
+    <block wx:for="{{todo}}" wx:key="id">
+      <view class="menu-item" data-text="{{item.text}}" bindtap="onTodo">
+        <view class="mi" style="{{item.iconStyle}}">{{item.icon}}</view>
+        <view class="grow"><view class="mn">{{item.text}}</view></view>
+        <view class="badge-dot" style="{{item.dotStyle}}">{{item.count}}</view>
+      </view>
+      <view class="divider" style="margin:0" wx:if="{{index < todo.length - 1}}"></view>
+    </block>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="card" style="padding:4px 14px">
+    <block wx:for="{{menus}}" wx:key="id">
+      <view class="menu-item" data-id="{{item.id}}" data-name="{{item.name}}" bindtap="onMenu">
+        <view class="mi">{{item.icon}}</view>
+        <view class="grow">
+          <view class="mn">{{item.name}}</view>
+          <view class="md">{{item.desc}}</view>
+        </view>
+        <view wx:if="{{item.badge}}" class="badge-dot">{{item.badge}}</view>
+        <view wx:else class="muted">›</view>
+      </view>
+      <view class="divider" style="margin:0" wx:if="{{index < menus.length - 1}}"></view>
+    </block>
+  </view>
+
+  <!-- 页脚 -->
+  <view class="card" style="text-align:center;padding:18px 14px">
+    <view style="font-size:13px;color:var(--t2);line-height:1.7">凯莱教育 · 咨询师智能名片</view>
+    <view class="muted" style="margin-top:4px">数据与 CRM 实时同步</view>
+  </view>
+
+  <view style="height:8px"></view>
+</view>

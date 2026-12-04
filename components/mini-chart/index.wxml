@@ -1,0 +1,11 @@
+<view class="mc-wrap">
+  <view class="mc-body">
+    <view class="mc-col" wx:for="{{bars}}" wx:key="label">
+      <view class="mc-val">{{item.value}}{{unit}}</view>
+      <view class="mc-bar" style="{{item.barStyle}}"></view>
+    </view>
+  </view>
+  <view class="mc-labels">
+    <view class="mc-label" wx:for="{{bars}}" wx:key="label">{{item.label}}</view>
+  </view>
+</view>

@@ -1,0 +1,15 @@
+<view class="cwrap">
+  <scroll-view class="scroll-area" scroll-y>
+  <view class="mine-head"><view class="mh-top"><view class="mh-av">{{initial}}</view>
+    <view><view class="mh-n">{{name}} 家长</view>
+      <view class="mh-s">{{relation}} · 绑定学员 {{student}}</view></view></view></view>
+
+  <view class="mine-list">
+    <view wx:for="{{rows}}" wx:key="t" class="ml-row" data-k="{{item.key}}" data-t="{{item.t}}" bindtap="onRow">
+      <text class="ml-ic">{{item.ic}}</text><text class="ml-t">{{item.t}}</text><text class="ml-ar">›</text>
+    </view>
+  </view>
+
+  <view class="foot"><view>凯莱集团 · 学业规划中心</view><view>数据来源：凯莱教育 CRM · 学员档案</view></view>
+  </scroll-view>
+</view>

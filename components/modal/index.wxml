@@ -1,0 +1,10 @@
+<view class="mask" wx:if="{{visible}}" bindtap="onMaskTap">
+  <view class="modal" catchtap="noop">
+    <view class="mt">{{title}}</view>
+    <view class="mb">{{body}}</view>
+    <view class="mf">
+      <view data-m="0" bindtap="onCancel">取消</view>
+      <view class="ok" data-m="1" bindtap="onConfirm">{{okText}}</view>
+    </view>
+  </view>
+</view>

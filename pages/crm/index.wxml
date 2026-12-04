@@ -1,0 +1,74 @@
+<view class="page">
+
+  <view class="card">
+    <view class="row between" style="margin-bottom:14px">
+      <view style="font-size:15px;font-weight:700">我的销售漏斗</view>
+      <view class="row" style="gap:12px">
+        <view class="muted">近 30 天 · 本人</view>
+        <view class="muted" bindtap="toggleSelectMode">{{selectMode ? '取消' : '多选'}}</view>
+      </view>
+    </view>
+    <funnel items="{{funnel}}" />
+  </view>
+
+  <view style="margin:0 12px">
+    <view class="view-switch">
+      <view
+        wx:for="{{views}}"
+        wx:key="key"
+        class="{{seaView === item.key ? 'on' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="onSeaView">{{item.name}} {{item.count}}</view>
+    </view>
+  </view>
+
+  <view class="card" style="padding:0 14px;margin-top:10px">
+    <view class="chips">
+      <view
+        wx:for="{{chips}}"
+        wx:key="id"
+        class="chip {{statusFilter === item.id ? 'on' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onChip">{{item.label}}</view>
+    </view>
+
+    <block wx:if="{{list.length}}">
+      <customer-row
+        wx:for="{{list}}"
+        wx:key="customer_id"
+        item="{{item}}"
+        selectMode="{{selectMode}}"
+        selected="{{item._sel}}"
+        last="{{index === list.length - 1}}"
+        bind:row="onRow"
+        bind:toggleselect="onToggle" />
+    </block>
+    <view wx:else style="padding:40px 0;text-align:center;color:var(--t3);font-size:13px">该条件下暂无客户</view>
+  </view>
+
+  <view class="batchbar" wx:if="{{selectMode}}">
+    <view class="muted" style="font-size:13px">已选 <text style="color:var(--brand)">{{selectedCount}}</text> 个客户</view>
+    <view class="row" style="gap:8px">
+      <view class="btn sm line" bindtap="onSelectAll">全选本页</view>
+      <view class="btn sm" bindtap="onBatch">{{seaView === 'public' ? '批量领取' : '批量移回公海'}}</view>
+    </view>
+  </view>
+
+  <view class="{{selectMode ? 'pad-lg' : 'pad-sm'}}"></view>
+
+  <sheet
+    visible="{{sheetVisible}}"
+    title="{{sheetTitle}}"
+    sub="{{sheetSub}}"
+    items="{{sheetItems}}"
+    bind:select="onSheetSelect"
+    bind:cancel="onSheetCancel" />
+
+  <modal
+    visible="{{modalVisible}}"
+    title="{{modalTitle}}"
+    body="{{modalBody}}"
+    okText="{{modalOk}}"
+    bind:confirm="onModalConfirm"
+    bind:cancel="onModalCancel" />
+</view>

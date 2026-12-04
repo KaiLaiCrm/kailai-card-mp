@@ -1,0 +1,38 @@
+<view class="page po-page">
+
+  <!-- 版式切换：聊天版 1:1 / 朋友圈版 3:4 -->
+  <view class="po-sizes">
+    <view wx:for="{{sizes}}" wx:key="key"
+      class="po-size {{sizeKey === item.key ? 'on' : ''}}"
+      data-key="{{item.key}}" bindtap="onSize">
+      <view class="ps-n">{{item.name}}</view>
+      <view class="ps-d">{{item.ratio}} · {{item.desc}}</view>
+    </view>
+  </view>
+
+  <!-- 画布：尺寸在 js 里按版式算好，纯绑定（不写「字面 CSS + 绑定」混写） -->
+  <view class="po-stage">
+    <canvas type="2d" id="posterCanvas" class="po-canvas"
+      style="{{canvasStyle}}"></canvas>
+    <view class="po-drawing" wx:if="{{drawing}}">正在合成海报…</view>
+  </view>
+
+  <!-- 当前模板信息 -->
+  <view class="po-info">
+    <text class="po-info-k">{{kind === 'act' ? '活动模板' : '通用名片模板'}}</text>
+    <text class="po-info-v">{{tpl.name}}</text>
+  </view>
+
+  <!-- 操作 -->
+  <view class="po-acts">
+    <view class="po-btn ghost" bindtap="onSwitchTpl">换个模板</view>
+    <view class="po-btn ghost" bindtap="onShareImage">发送给好友</view>
+    <view class="po-btn primary" bindtap="onSave">保存到相册</view>
+  </view>
+
+  <view class="po-tip">
+    海报自带你的专属二维码，家长扫码即可查看你的完整名片并留下联系方式。
+    朋友圈版更适合竖版展示，聊天版适合直接发群。
+  </view>
+
+</view>

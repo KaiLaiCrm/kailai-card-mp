@@ -1,0 +1,19 @@
+/* ============================================================
+ * 雷达页局部样式
+ * app.wxss 里 .legend text / .chart-wrap 是为原型的 SVG 折线图准备的，
+ * 小程序端不支持 <svg>，且 <text> 内不能再嵌 <view>，故单独定义。
+ * ============================================================ */
+
+/* 图例：不能沿用 .legend text（<text> 里放不了色块），改用 .legend-item */
+.legend-item {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 11px; color: var(--t2);
+}
+.lg-dot { width: 8px; height: 8px; border-radius: 2px; flex: none; }
+
+/* 分组柱状图（view 版，替代原型的 SVG lineChart） */
+.tchart { display: flex; gap: 6px; padding: 2px 4px 0; }
+.tc-col { flex: 1; min-width: 0; }
+.tc-bars { display: flex; align-items: flex-end; gap: 2px; height: 96px; }
+.tc-bar { flex: 1; min-width: 3px; border-radius: 2px 2px 0 0; }
+.tc-label { text-align: center; font-size: 9.5px; color: var(--t3); margin-top: 6px; }

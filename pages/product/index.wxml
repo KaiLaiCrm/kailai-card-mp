@@ -1,0 +1,46 @@
+<view class="page" wx:if="{{!notFound}}">
+  <view class="detail-hero">
+    <view class="grow">
+      <view style="font-size:19px;font-weight:700;color:#1F2733">{{vm.name}}</view>
+      <view style="margin-top:8px">
+        <text class="tag g">{{vm.grade}}</text>
+        <text class="tag" wx:if="{{vm.cat}}">{{vm.cat}}</text>
+        <text class="tag o" wx:if="{{vm.star}}">推荐 {{vm.star}}</text>
+      </view>
+    </view>
+    <view style="margin-top:14px;display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+      <text style="font-size:18px;font-weight:700;color:#FF7D00">¥{{vm.price}}</text>
+      <text class="muted">热度 {{vm.hot}}</text>
+      <text class="muted">适合：{{vm.persona}}</text>
+    </view>
+    <view class="muted" style="margin-top:8px">推广时段：{{vm.time}}</view>
+  </view>
+
+  <view class="sec-title"><text>产品介绍</text></view>
+  <view class="card"><text class="nd">{{vm.desc}}</text></view>
+
+  <view class="sec-title"><text>核心价值（{{vm.values.length}}）</text></view>
+  <view class="card">
+    <view class="loop-item" wx:for="{{vm.values}}" wx:key="*this">
+      <view class="loop-no">{{index+1}}</view>
+      <view class="grow" style="font-size:13px;line-height:1.6;color:#2C3542">{{item}}</view>
+    </view>
+  </view>
+
+  <view class="sec-title" wx:if="{{derives.length}}"><text>衍生 / 关联产品</text></view>
+  <view class="card" wx:if="{{derives.length}}">
+    <text class="tag" wx:for="{{derives}}" wx:key="name"
+      style="{{item.linkStyle}}"
+      bindtap="onDerive" data-id="{{item.id}}">{{item.name}} ›</text>
+  </view>
+
+  <view class="card" style="padding:12px">
+    <view class="acts">
+      <view class="act" bindtap="onPush">📤 推给客户</view>
+      <view class="act" bindtap="onPlan">📋 加入方案</view>
+      <view class="act primary" bindtap="onPush">💡 了解详情 / 预约</view>
+    </view>
+  </view>
+  <view style="height:12px"></view>
+</view>
+<view class="empty" wx:else>未找到该产品</view>

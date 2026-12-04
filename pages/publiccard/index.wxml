@@ -1,0 +1,204 @@
+<view class="page pub-page">
+
+  <!-- ============================================================
+       活动海报（从获客页「分享海报」进来时展示，?poster=<id>）
+       只展示可公开字段：活动名/时间/地点/期次/主讲；不带内部留资数
+       ============================================================ -->
+  <view class="po-hero" wx:if="{{poster}}"
+    data-tk-id="{{poster.id}}" data-tk-name="{{poster.title}}" data-tk-sec="poster">
+    <view class="po-hero-cover" style="{{poster.coverStyle}}">
+      <text class="po-hero-emoji">{{poster.cover}}</text>
+      <text class="po-hero-tag">{{poster.tag}}</text>
+    </view>
+    <view class="po-hero-body">
+      <view class="po-hero-period">{{poster.period}} · 凯莱教育主办</view>
+      <view class="po-hero-title">{{poster.title}}</view>
+      <view class="po-hero-sub">{{poster.sub}}</view>
+      <view class="po-hero-line">🕒 {{poster.date}} · {{poster.timeText}}</view>
+      <view class="po-hero-line">📍 {{poster.place}}</view>
+      <view class="po-hero-line" wx:if="{{poster.host}}">🎤 {{poster.host}}</view>
+      <view class="po-hero-btn" wx:if="{{poster.signup}}" bindtap="onSignup">✍️ 填写活动报名</view>
+      <view class="po-hero-note" wx:else>该活动暂未开放在线报名，可直接联系咨询师</view>
+    </view>
+  </view>
+
+  <!-- 咨询师 hero（海报落地时隐藏：客户先看活动，不带个人名片 -->
+  <view class="card-hero" wx:if="{{!poster}}">
+    <view class="hero-top">
+      <view class="hero-av">{{me.avatarText}}</view>
+      <view class="grow">
+        <view class="hero-name">{{me.staff_realname}}</view>
+        <view class="hero-title">{{me.post}} · {{me.dept}}</view>
+        <view class="hero-co"><text class="co-logo">{{me.logo}}</text>{{me.company}}</view>
+      </view>
+    </view>
+    <view class="hero-tags">
+      <text wx:for="{{me.tags}}" wx:key="*this">{{item}}</text>
+    </view>
+    <view class="hero-slogan">{{me.slogan}}</view>
+    <view class="hero-contact">
+      <view class="hc">📞 {{me.phone}}</view>
+      <view class="hc">💬 微信 {{me.wechat}}</view>
+      <view class="hc">🏫 擅长校：{{me.schoolPreview}}等</view>
+    </view>
+  </view>
+
+  <!-- 公开信任数字（海报落地时隐藏，与个人名片同进退 -->
+  <view class="hero-stats" wx:if="{{!poster}}">
+    <view class="hs" wx:for="{{publicStats}}" wx:key="l">
+      <view class="n">{{item.v}}</view>
+      <view class="l">{{item.l}}</view>
+    </view>
+  </view>
+
+  <!-- 子 tab -->
+  <view class="subtabs" wx:if="{{!poster}}">
+    <view wx:for="{{tabs}}" wx:key="key" class="subtab {{tab===item.key?'on':''}}" bindtap="onTab" data-key="{{item.key}}">{{item.name}}</view>
+  </view>
+
+  <view class="pub-content" wx:if="{{!poster}}">
+
+    <!-- 个人简介 -->
+    <block wx:if="{{tab==='intro'}}">
+      <view class="card">
+        <view class="sec-h">关于我</view>
+        <view wx:for="{{me.intro}}" wx:key="*this" class="intro-p">{{item}}</view>
+        <view class="divider"></view>
+        <view class="sec-h">专业能力</view>
+        <view wx:for="{{me.skills}}" wx:key="name" class="skill-bar">
+          <view class="sn"><text>{{item.name}}</text><text class="muted">{{item.level}}分</text></view>
+          <view class="sb"><view style="{{item.levelStyle}}"></view></view>
+        </view>
+        <view class="divider"></view>
+        <view class="sec-h">荣誉资质</view>
+        <view class="honors">
+          <text wx:for="{{me.honors}}" wx:key="*this" class="tag o">🏆 {{item}}</text>
+        </view>
+      </view>
+    </block>
+
+    <!-- 产品体系（只展示，不在客户页成交） -->
+    <block wx:elif="{{tab==='product'}}">
+      <view class="brand-banner">
+        <view class="row between">
+          <view class="grow">
+            <view class="bn">{{brand.name}}<text class="tag tag-dark">3.0</text></view>
+            <view class="bs">{{brand.sub}}</view>
+            <view class="be">{{brand.en}}</view>
+          </view>
+        </view>
+        <view class="row brand-facts">
+          <view wx:for="{{brand.facts}}" wx:key="label" class="bf">
+            <view class="bfn">{{item.num}}</view>
+            <view class="bfl">{{item.label}}</view>
+          </view>
+        </view>
+        <view class="bmuted">规划 · 探索 · 陪伴 · 成长 —— 全链条升学规划系统</view>
+      </view>
+
+      <view class="sec-title"><text>莱名校 · 四大服务班型</text></view>
+      <view class="fcards">
+        <view wx:for="{{flagships}}" wx:key="id" class="fcard"
+          data-tk-id="{{item.id}}" data-tk-name="{{item.name}}" data-tk-sec="product">
+          <view class="row between"><view class="fname">{{item.name}}</view><view class="fstar">{{item.star}}</view></view>
+          <view class="fperiod">{{item.period}} · {{item.target}}</view>
+          <view class="fdesc">{{item.desc}}</view>
+          <view class="fmods">
+            <text wx:for="{{item.modules3}}" wx:for-item="m" wx:key="*this">{{m}}</text>
+            <text class="more-mod" wx:if="{{item.moreCount > 0}}">+{{item.moreCount}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="sec-title"><text>年级产品线</text><text class="more">仅展示 · 详情请咨询老师</text></view>
+      <view class="hl-tip" wx:if="{{hlId}}">📌 咨询师为你推荐的产品已置顶</view>
+      <view class="view-switch">
+        <view wx:for="{{grades}}" wx:key="g" class="{{gradeTab===item.g?'on':''}}" bindtap="onGradeTab" data-g="{{item.g}}">{{item.g}} · {{item.count}}</view>
+      </view>
+      <view class="card">
+        <view wx:for="{{productList}}" wx:key="id" class="prod {{item.isHl ? 'hl' : ''}}"
+          data-tk-id="{{item.id}}" data-tk-name="{{item.name}}" data-tk-sec="product">
+          <view class="grow">
+            <view class="row prod-head">
+              <view class="pn pn-flex">{{item.name}}</view>
+              <text class="tag r m0" wx:if="{{item.isHl}}">推荐</text>
+              <text class="tag {{item.cat==='主推品'?'':'g'}} m0">{{item.cat}}</text>
+            </view>
+            <view class="pd">{{item.desc}}</view>
+            <view class="row ph-row">
+              <text wx:if="{{item.price}}" class="pp">{{item.price}}</text>
+              <text class="muted">🕒 {{item.time}}</text>
+              <text class="muted">👤 {{item.persona}}</text>
+            </view>
+            <view class="ph">{{item.hotLine}}</view>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 集团动态 -->
+    <block wx:elif="{{tab==='news'}}">
+      <view class="muted news-tip">凯莱教育公众号 / 官网 / 公开报道 · 2026-09 核实</view>
+      <view class="card">
+        <view wx:for="{{newsList}}" wx:key="id" class="news-item" bindtap="onNews" data-id="{{item.id}}"
+          data-tk-id="{{item.id}}" data-tk-name="{{item.title}}" data-tk-sec="news">
+          <view class="row between nhead">
+            <text class="tag {{item.tag==='学员喜报'?'o':(item.tag==='升学干货'?'g':'')}}">{{item.tag}}</text>
+            <text class="muted news-meta">{{item.date}} · {{item.source}}</text>
+          </view>
+          <view class="nn">{{item.title}}</view>
+          <view class="nd">{{item.summary}}</view>
+          <view wx:if="{{item.note}}" class="nnote">📌 {{item.note}}</view>
+        </view>
+      </view>
+    </block>
+
+    <!-- 近期活动 -->
+    <block wx:elif="{{tab==='activity'}}">
+      <view class="muted news-tip">集团近期讲座 / 沙龙 / 直播 · 数据来源 CRM 活动库</view>
+      <view class="card">
+        <view wx:for="{{activityList}}" wx:key="id" class="news-item"
+          data-tk-id="{{item.id}}" data-tk-name="{{item.name}}" data-tk-sec="activity">
+          <view class="row between" style="margin-bottom:6px">
+            <text class="tag {{item.state==='upcoming'?'g':(item.state==='ended'?'o':'')}}">{{item.stateText}}</text>
+            <text class="muted" style="font-size:11px">{{item.date}}</text>
+          </view>
+          <view class="nn">{{item.name}}</view>
+          <view class="ph">🎫 领票 {{item.lead}} · 🏫 到访 {{item.visit}} · ✅ 成交 {{item.deal}}</view>
+        </view>
+      </view>
+    </block>
+
+  </view>
+
+  <view class="pub-gap"></view>
+
+  <!-- 底部固定 CTA（海报落地时额外出现「活动报名」主按钮） -->
+  <view class="pub-cta">
+    <view class="cta-btn ghost" bindtap="onWechat"><text class="ci">💬</text><text>加微信</text></view>
+    <view class="cta-btn ghost" bindtap="onCall"><text class="ci">📞</text><text>打电话</text></view>
+    <view class="cta-btn primary" wx:if="{{poster && poster.signup}}" bindtap="onSignup"><text class="ci">✍️</text><text>活动报名</text></view>
+    <view class="cta-btn primary" wx:else bindtap="onBook"><text class="ci">📝</text><text>预约咨询</text></view>
+  </view>
+
+  <!-- 预约留资 / 活动报名弹层（formMode 决定文案） -->
+  <view class="pub-mask" wx:if="{{showForm}}" bindtap="onFormClose"></view>
+  <view class="pub-form" wx:if="{{showForm}}" catchtap="noop">
+    <block wx:if="{{formMode === 'signup'}}">
+      <view class="pf-title">活动报名 · {{poster.title}}</view>
+      <view class="pf-sub">{{poster.date}} · {{poster.timeText}}</view>
+      <view class="pf-hint">留个联系方式，活动开始前 {{me.staff_realname}} 会提醒您</view>
+    </block>
+    <block wx:else>
+      <view class="pf-title">预约升学规划咨询</view>
+      <view class="pf-sub">{{me.staff_realname}} · {{me.post}}</view>
+    </block>
+    <input class="pf-input" placeholder="您的称呼" value="{{formName}}" bindinput="onInputName" />
+    <input class="pf-input" type="number" maxlength="11" placeholder="手机号（11 位）" value="{{formPhone}}" bindinput="onInputPhone" />
+    <view class="pf-acts">
+      <view class="pf-btn cancel" bindtap="onFormClose">取消</view>
+      <view class="pf-btn ok" bindtap="onSubmit">{{formMode === 'signup' ? '提交报名' : '提交预约'}}</view>
+    </view>
+  </view>
+
+</view>

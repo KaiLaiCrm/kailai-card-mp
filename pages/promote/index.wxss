@@ -1,0 +1,343 @@
+/* ============================================================
+ * 获客页局部样式
+ * app.wxss 已提供绝大部分；这里只补两处「标签迁移后语义丢失」的地方。
+ * ============================================================ */
+
+/* banner 的两行副标题：app.wxss 里 .b-sub 已是 block，这里保证换行间距一致 */
+.banner .b-sub { display: block; }
+
+/* 素材行的「浏览 / 转发 / 互动」——原型是 <span>浏览 <b>486</b></span>，
+   迁移时 span→text、b→text 会变成两组同权重规则。
+   这里改为显式 .ml（标签）+ .mv（数值）两类，并收紧 gap。 */
+.mat .mstat2 { gap: 4px; }
+.mat .mstat2 .ml { color: var(--t3); font-weight: 400; }
+.mat .mstat2 .mv { color: var(--t2); font-weight: 600; margin-right: 10px; }
+
+/* ============================================================
+ * 内联样式外迁（2026-09-17）
+ * 原因：DevTools 的 CSS 校验器会把 wxml 内联 style 里的
+ *       「字面 CSS + {{绑定}}」混写误报为 semicolon-expected（橙色告警）。
+ * 处理：静态内联样式统一收敛为 class；动态样式在 index.js 预拼成整串后绑定。
+ * ============================================================ */
+.card.tool-card { margin-top: 10px; padding: 18px 8px; }
+.row.row-tight { gap: 8px; margin-top: 6px; }
+.tag.m0 { margin: 0; }
+.divider.m0 { margin: 0; }
+.sn.sn-w { width: 96px; }
+.muted.mv-r { width: 52px; text-align: right; }
+.a.a-sm { font-size: 14px; }
+.gap8 { height: 8px; }
+.src-item.warn { opacity: .75; }
+
+/* ============================================================
+ * 产品推广抽屉（2026-09-18 新增 / 同日三次修订：双列卡片 + 跨学段合并）
+ * 点「产品推广」弹出；产品卡 = <button open-type="share">，
+ * 点它 = 选定 + 直接拉起微信会话列表（小程序里唯一能直接唤起好友列表的方式）。
+ * 同款跨学段产品（如衡水单词营 高一/高二/高三）合并为一张卡，
+ * 点击后进二级层选年级，选完再唤起转发。
+ *
+ * ⚠️ 五条真机踩过的坑：
+ *   ① 不复用 app.wxss 的 .mask（那是 sheet 组件在用），另起 .pm-mask 前缀；
+ *   ② scroll-view 必须有「确定高度」才会滚动 —— 早前用 max-height + flex:1
+ *      在真机上完全不滚（内容被裁掉也滑不动），故 .pm-body 直接写死 height；
+ *   ③ WeChat 的 <button> 自带居中 / 灰底 / 圆角 + ::after 边框伪元素，
+ *      做「卡片」时必须逐项覆盖（含内层文字节点的 text-align）；
+ *   ④ 双列用 flex-wrap + calc(50% - 10px) + 子项 margin（不用 grid、不用 flex gap）；
+ *   ⑤ ★★★ flex 子项默认 min-width:auto —— 卡片里有 white-space:nowrap 的说明文字时，
+ *      该卡片的「最小宽度」= 整句话宽度，会撑破 50% 独占一行，
+ *      表现为「有的双列 / 有的单列 / 部分双列部分单列」（随文案长度与机型字号变化）。
+ *      必须给卡片显式 min-width:0 才允许收缩到两列。
+ * ============================================================ */
+.pm-mask {
+  position: fixed;
+  top: 0; right: 0; bottom: 0; left: 0;   /* inset:0 简写老内核不认，展开写 */
+  background: rgba(15, 22, 31, .45);
+  z-index: 90;
+}
+.pm-drawer {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  background: #fff;
+  border-radius: 20px 20px 0 0;
+  max-height: 88vh;
+  overflow: hidden;
+  box-shadow: 0 -8px 28px rgba(15, 23, 42, .14);
+  z-index: 91;
+}
+/* 选年级二级层：底部一张小卡片，压在抽屉之上 */
+.pm-sheet {
+  position: fixed;
+  left: 12px; right: 12px; bottom: 12px;
+  background: #fff;
+  border-radius: 18px;
+  padding-bottom: 6px;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(15, 23, 42, .22);
+  z-index: 92;
+}
+.pm-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px 4px;
+}
+.pm-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #1F2733;
+  text-align: left;
+}
+.pm-close {
+  flex: none;
+  margin-left: 10px;
+  width: 28px; height: 28px; line-height: 28px;
+  text-align: center; font-size: 14px; color: var(--t3);
+  background: #F3F6FA; border-radius: 50%;
+}
+.pm-tip {
+  padding: 0 18px 12px;
+  font-size: 12px;
+  color: var(--t3);
+  line-height: 1.6;
+  text-align: left;
+}
+.pm-chips { display: flex; gap: 8px; padding: 0 18px 12px; flex-wrap: wrap; }
+
+/* ⚠️ scroll-view 必须有确定高度才滚（真机实测：max-height / flex:1 不滚） */
+.pm-body { height: 60vh; padding: 0 14px; box-sizing: border-box; }
+
+.pm-sec {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--t3);
+  padding: 10px 2px 8px;
+  text-align: left;
+}
+
+/* ---------- 双列卡片 ---------- */
+/* ⚠️ 双列用「负 margin + 子项 margin」而不是 gap，避免 gap 兼容差异；
+   左右各 5px 由卡片自身 margin 提供，行距由 margin-bottom 提供。 */
+.pm-grid { display: flex; flex-wrap: wrap; margin: 0 -5px; padding: 0 0 6px; }
+/* button 复位：WeChat 的 button 自带居中 + 灰底 + 圆角，逐项覆盖 */
+.pk-card {
+  width: calc(50% - 10px);
+  /* ★★★ 关键：flex 子项默认 min-width:auto，会被 .pk-note 的 nowrap 文字撑开
+     → 卡片退化成整行（表现为「有的双列有的单列 / 部分双列部分单列」）。
+     必须显式 min-width:0 才允许收缩到 50%。 */
+  min-width: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  margin: 0 5px 10px;
+  padding: 12px;
+  background: #F7F9FC;
+  border: 1px solid #E9EEF5;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: left;
+  color: inherit;
+  overflow: hidden;
+}
+.pk-card::after { border: none; }
+.pk-card:active { background: #EDF2F9; }
+.pk-n {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1F2733;
+  line-height: 1.35;
+  text-align: left;
+}
+.pk-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; }
+.pk-tag {
+  font-size: 10px;
+  line-height: 1.7;
+  padding: 0 6px;
+  border-radius: 7px;
+  background: #EAF2FF;
+  color: #2B7FFF;
+}
+.pk-tag.hl { background: #FFF3E6; color: #E07000; }
+.pk-tag.multi { background: #E6F8F1; color: #00A070; }
+/* 说明行：单行省略。必须配 max-width:100% + 父级 min-width:0，
+   否则 nowrap 文字会把卡片撑宽（上面那个 bug 的源头）。 */
+.pk-note {
+  margin-top: 7px;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 11px;
+  color: var(--t3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pk-price { margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--orange); }
+.pk-act {
+  align-self: flex-start;
+  margin-top: 9px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--brand);
+  padding: 3px 10px;
+  border-radius: 10px;
+}
+/* 旗舰班型：淡蓝紫底 + 品牌渐变按钮，和普通主推品拉开层次 */
+.pk-card.flagship {
+  background: linear-gradient(135deg, #EAF2FF, #F4F1FF);
+  border-color: #DCE6FA;
+}
+.pk-card.flagship:active { background: linear-gradient(135deg, #E0ECFF, #EDE9FF); }
+.pk-card.flagship .pk-act { background: linear-gradient(135deg, #2B7FFF, #6A5BFF); }
+
+/* ---------- 选年级二级层 ---------- */
+.pm-grades { padding: 0 14px 10px; }
+.pm-grade {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  margin: 0 0 8px;
+  padding: 12px 14px;
+  background: #F7F9FC;
+  border: 1px solid #E9EEF5;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: left;
+  color: inherit;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+.pm-grade::after { border: none; }
+.pm-grade:active { background: #EDF2F9; }
+.pg-l { flex: 1; min-width: 0; text-align: left; }
+.pg-g { font-size: 15px; font-weight: 600; color: #1F2733; text-align: left; }
+.pg-p { margin-top: 3px; font-size: 12px; font-weight: 600; color: var(--orange); text-align: left; }
+.pm-go {
+  flex: none;
+  margin-left: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--brand);
+  padding: 3px 10px;
+  border-radius: 10px;
+}
+
+.pm-empty { text-align: center; color: var(--t3); font-size: 13px; padding: 26px 0; }
+.pm-foot {
+  font-size: 11px;
+  color: var(--t3);
+  text-align: center;
+  padding: 14px 4px 28px;
+}
+
+/* ============================================================
+ * 分享海报抽屉（2026-09-19 新增）
+ * 点「分享海报」弹出；每条海报是 <button open-type="share">，
+ * 点它 = 选定 + 直接拉起微信会话列表。
+ *
+ * 与产品抽屉的差异：海报要「看得见内容」才好选，
+ * 所以是单列大卡（封面在上、文案在下），不是双列小卡。
+ *
+ * ⚠️ 沿用产品抽屉踩过的坑，逐条防守：
+ *   ① button 自带居中/灰底/::after 边框 → 逐项覆盖；
+ *   ② 子项显式 min-width:0，防止 nowrap 文案把卡片撑破；
+ *   ③ 不依赖 flex gap。
+ * ============================================================ */
+.po-list { padding: 0 2px 6px; }
+.po-card {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 0 0 14px;
+  padding: 0;
+  background: #fff;
+  border: 1px solid #E9EEF5;
+  border-radius: 16px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: left;
+  color: inherit;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, .05);
+}
+.po-card::after { border: none; }
+.po-card:active { background: #F7F9FC; }
+
+/* 封面：渐变底 + 大 emoji + 右上角标签（渐变整串由 js 预拼绑定） */
+.po-cover {
+  position: relative;
+  height: 108px;
+  padding: 14px 16px;
+  box-sizing: border-box;
+}
+.po-emoji { font-size: 34px; line-height: 1.1; }
+.po-tag {
+  position: absolute;
+  top: 12px; right: 12px;
+  font-size: 10px;
+  line-height: 1.8;
+  padding: 0 8px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, .92);
+  color: #1F2733;
+  font-weight: 600;
+}
+
+.po-body { padding: 12px 14px 14px; text-align: left; }
+.po-n {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1F2733;
+  line-height: 1.35;
+  text-align: left;
+}
+.po-s {
+  margin-top: 5px;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 12px;
+  color: var(--t3);
+  line-height: 1.55;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.po-meta {
+  margin-top: 5px;
+  min-width: 0;
+  max-width: 100%;
+  font-size: 11px;
+  color: var(--t3);
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.po-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+.po-lead { font-size: 11px; color: var(--orange); font-weight: 600; }
+.po-act {
+  flex: none;
+  margin-left: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--brand);
+  padding: 3px 10px;
+  border-radius: 10px;
+}

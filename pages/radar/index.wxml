@@ -1,0 +1,110 @@
+<view class="page immersive">
+
+  <!-- 今日战报 -->
+  <view class="radar-hero im-hero">
+    <view class="rh-top">
+      <text>今日战报 · {{meName}}</text>
+      <view class="live">● 实时</view>
+    </view>
+    <view class="rh-grid" style="grid-template-columns:repeat(5,1fr)">
+      <view wx:for="{{today}}" wx:key="l">
+        <view class="n" style="{{item.nStyle}}">{{item.n}}</view>
+        <view class="l">{{item.l}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 工作日趋势（已排除周一） -->
+  <view class="card">
+    <view class="row between" style="margin-bottom:10px">
+      <view style="font-size:15px;font-weight:700">工作日趋势</view>
+      <view class="legend" style="margin:0">
+        <view class="legend-item" wx:for="{{legend}}" wx:key="label">
+          <view class="lg-dot" style="{{item.dotStyle}}"></view>{{item.label}}
+        </view>
+      </view>
+    </view>
+
+    <view class="tchart">
+      <view class="tc-col" wx:for="{{trendDays}}" wx:key="label">
+        <view class="tc-bars">
+          <view
+            class="tc-bar"
+            wx:for="{{item.bars}}"
+            wx:for-item="b"
+            wx:key="k"
+            style="{{b.barStyle}}"></view>
+        </view>
+        <view class="tc-label">{{item.label}}</view>
+      </view>
+    </view>
+
+    <view class="muted" style="margin-top:10px;font-size:11px">公司周一休息，趋势口径已排除周一</view>
+  </view>
+
+  <!-- 高意向访客 -->
+  <view class="sec-title">
+    <text>高意向访客</text>
+    <text class="more">按兴趣度排序 ›</text>
+  </view>
+  <view class="card">
+    <block wx:for="{{visitors}}" wx:key="id">
+      <view class="visitor" data-id="{{item.id}}" bindtap="onVisitor">
+        <view class="avatar {{item.avatarCls}}">{{item.initial}}</view>
+        <view class="grow">
+          <view style="font-size:14.5px;font-weight:600">{{item.name}}
+            <view class="tag {{item.flagType}}" style="margin-left:4px">{{item.flag}}</view>
+          </view>
+          <view class="small ell" style="margin-top:3px">{{item.company}}</view>
+          <view class="muted" style="margin-top:4px">访问 {{item.times}} 次 · 停留 {{item.dur}} · {{item.from}}</view>
+        </view>
+        <view class="sring" style="{{item.scoreStyle}}">{{item.score}}<text>分</text></view>
+      </view>
+      <view class="divider" style="margin:0" wx:if="{{index < visitors.length - 1}}"></view>
+    </block>
+  </view>
+
+  <!-- 业绩排行 -->
+  <view class="sec-title">
+    <text>业绩排行（按合同金额）</text>
+    <text class="more">本月 ›</text>
+  </view>
+  <view class="card">
+    <view class="visitor" wx:for="{{rank}}" wx:key="rank">
+      <view class="{{item.badgeCls}}">{{item.rank}}</view>
+      <view class="avatar s {{item.avatarCls}}">{{item.initial}}</view>
+      <view class="grow">
+        <view style="font-size:14px;font-weight:600">{{item.name}}
+          <view wx:if="{{item.me}}" class="tag" style="margin-left:4px">我</view>
+        </view>
+        <view class="small" style="margin-top:3px">{{item.dept}} · {{item.deal}} 单</view>
+      </view>
+      <view style="text-align:right;flex:none">
+        <view style="font-size:14px;font-weight:700;color:var(--orange)">{{item.amountText}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 数据质量告警 -->
+  <view class="sec-title">
+    <text>数据质量告警</text>
+    <text class="more">来自 9/2 全量核验</text>
+  </view>
+  <view class="card">
+    <view
+      class="insight {{item.level === 'high' ? 'hi' : ''}}"
+      wx:for="{{alerts}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="onAlert">
+      <view class="ii">{{item.icon}}</view>
+      <view class="grow">
+        <view style="font-size:13px;font-weight:600;margin-bottom:4px">{{item.title}}</view>
+        <view class="it">{{item.desc}}</view>
+        <view class="muted" style="margin-top:6px">{{item.todo}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view style="height:8px"></view>
+</view>

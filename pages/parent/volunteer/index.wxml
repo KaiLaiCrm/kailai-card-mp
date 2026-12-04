@@ -1,0 +1,44 @@
+<view class="page">
+  <scroll-view class="scroll-area" scroll-y>
+  <view class="topbar"><view class="tb-left"><view class="tb-logo">K</view><view>
+    <view class="tb-brand">志愿填报</view><view class="tb-sub">{{year}} · 升学规划</view></view></view>
+    <view class="tb-parent">志愿</view></view>
+
+  <view class="v-intro">
+    <view class="vi-title">三分钟了解志愿填报</view>
+    <view class="vi-cover"><view class="vi-ring">🎓</view><view class="vi-brand">凯莱 · 志愿规划</view>
+      <view class="vi-bar"><view class="vi-bfill"></view></view>
+      <view class="vi-time">00:03 <text>02:36</text></view></view>
+  </view>
+
+  <view class="v-entries">
+    <view wx:for="{{entries}}" wx:key="t" class="v-enty" data-k="{{item.k}}" bindtap="onEntry">
+      <view class="ve-ic" style="background:{{item.bg}}">{{item.ic}}</view><view class="ve-t">{{item.t}}</view>
+    </view>
+  </view>
+
+  <view class="score-band"><view class="sb"><view class="l">当前六科</view><view class="n cur">{{scores.current}}</view></view>
+    <view class="sb-a">→</view><view class="sb"><view class="l">缺口</view><view class="n gap">{{scores.gap}}</view></view>
+    <view class="sb-a">→</view><view class="sb"><view class="l">目标</view><view class="n tgt">{{scores.target}}</view></view></view>
+
+  <view class="v-sec-title">志愿规划路径</view>
+  <view class="v-scenes">
+    <view wx:for="{{paths}}" wx:key="name" class="scene {{item.tone}}" data-i="{{index}}" bindtap="onPath">
+      <view class="sc-text"><view class="sc-t">{{item.name}}</view><view class="sc-d">{{item.desc}}</view></view>
+      <view class="sc-art">{{item.icon}}</view>
+    </view>
+  </view>
+
+  <view class="v-sec-title">选科与升学报告 <text class="v-sec-sub">{{reports.length}} 份</text></view>
+  <view class="blk">
+    <view wx:for="{{reports}}" wx:key="name" class="file-row" data-n="{{item.name}}" data-t="{{item.tag}}" data-ext="{{item.ext}}" bindtap="openReport">
+      <view class="file-ic {{item.tone}}">{{item.label}}</view>
+      <view class="file-m"><view class="file-n">{{item.name}}</view>
+        <view class="file-d">{{item.tag}} · {{item.date}} · {{item.size}}</view></view>
+    </view>
+  </view>
+
+  <view class="foot"><view>点击报告可查看正文 · 志愿方案以高三最终版为准</view><view>路径内容来自生涯规划方案（真实数据）</view></view>
+  </scroll-view>
+  <parent-tabbar selected="{{2}}" />
+</view>

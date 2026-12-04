@@ -1,0 +1,19 @@
+/* 埋点数据导出页（仅测试版）：样式复用 app.wxss 的 .card / .kv / .acts */
+.tb-title { font-size: 16px; font-weight: 700; }
+.tb-sub { font-size: 12px; color: var(--t3); margin-top: 4px; }
+.kv { display: flex; align-items: flex-start; padding: 7px 0; font-size: 13px; }
+.kv .k { width: 108px; flex: none; color: var(--t3); }
+.kv .v { flex: 1; min-width: 0; color: #1F2733; word-break: break-all; }
+.tb-tip { font-size: 12.5px; line-height: 1.75; color: var(--t2); }
+.tb-tip .b { color: var(--brand); font-weight: 700; }
+.tb-cap { font-size: 12px; color: var(--t3); margin-bottom: 8px; }
+.tb-prev {
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--t2);
+  background: #F5F7F9;
+  border-radius: 8px;
+  padding: 10px;
+  word-break: break-all;
+}
+.tb-gap { height: 12px; }

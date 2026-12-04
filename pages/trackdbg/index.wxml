@@ -1,0 +1,32 @@
+<view class="page">
+  <view class="card">
+    <view class="tb-title">埋点数据导出</view>
+    <view class="tb-sub">测试版专用 · 正式发布前会移除</view>
+
+    <view class="divider"></view>
+
+    <view class="kv"><text class="k">上报接口</text><text class="v">{{endpoint}}</text></view>
+    <view class="kv"><text class="k">本机访客标识</text><text class="v">{{visitor}}</text></view>
+    <view class="kv"><text class="k">待传批次</text><text class="v">{{queuedBatches}} 批 / {{queuedEvents}} 事件</text></view>
+    <view class="kv"><text class="k">已记录会话</text><text class="v">{{sessionCount}} 次</text></view>
+    <view class="kv"><text class="k">已记录素材事件</text><text class="v">{{eventCount}} 条</text></view>
+    <view class="kv"><text class="k">累计停留</text><text class="v">{{durationText}}</text></view>
+  </view>
+
+  <view class="card tb-tip">
+    测试版没有上报服务端，浏览数据只落在<text class="b">本机</text>。
+    点下面「复制数据」→ 到微信里粘贴发回给运营 → 在数据后台点「粘贴数据」即可看到这次真机的真实数据。
+  </view>
+
+  <view class="card">
+    <view class="tb-cap">数据预览（前 420 字符）</view>
+    <view class="tb-prev">{{preview}}</view>
+  </view>
+
+  <view class="acts">
+    <view class="act primary" bindtap="onCopy">📋 复制数据（JSON）</view>
+    <view class="act" bindtap="onClear">🧹 清空本机数据</view>
+  </view>
+
+  <view class="tb-gap"></view>
+</view>

@@ -1,0 +1,131 @@
+/* ============================================================
+ * 生成专属海报页 · 局部样式
+ * app.wxss 提供基础卡片/按钮；这里只管画布舞台与操作区。
+ * ============================================================ */
+
+.po-page { padding: 12px 12px 24px; }
+
+/* ---------- 版式切换 ---------- */
+.po-sizes {
+  display: flex;
+  margin: 0 -5px 14px;
+}
+.po-size {
+  flex: 1;
+  min-width: 0;
+  margin: 0 5px;
+  padding: 10px 12px;
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+.po-size.on {
+  border-color: var(--brand);
+  background: #F2F7FF;
+}
+.ps-n {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--t1);
+  text-align: center;
+}
+.po-size.on .ps-n { color: var(--brand); }
+.ps-d {
+  margin-top: 3px;
+  font-size: 11px;
+  color: var(--t3);
+  text-align: center;
+}
+
+/* ---------- 画布舞台 ---------- */
+.po-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  padding: 14px;
+  background: #FFFFFF;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(15, 23, 42, .06);
+  box-sizing: border-box;
+}
+.po-canvas {
+  display: block;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.po-drawing {
+  position: absolute;
+  left: 0; right: 0; top: 50%;
+  margin-top: -10px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--t3);
+}
+
+/* ---------- 模板信息 ---------- */
+.po-info {
+  display: flex;
+  align-items: center;
+  margin-top: 12px;
+  padding: 0 4px;
+}
+.po-info-k {
+  flex: none;
+  font-size: 11px;
+  line-height: 1.7;
+  padding: 0 8px;
+  border-radius: 8px;
+  background: #EAF2FF;
+  color: var(--brand);
+  font-weight: 600;
+}
+.po-info-v {
+  flex: 1;
+  min-width: 0;
+  margin-left: 8px;
+  font-size: 13px;
+  color: var(--t2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- 操作区 ---------- */
+.po-acts {
+  display: flex;
+  margin: 16px -4px 0;
+}
+.po-btn {
+  flex: 1;
+  min-width: 0;
+  margin: 0 4px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 23px;
+  font-size: 14px;
+  font-weight: 600;
+  box-sizing: border-box;
+}
+.po-btn.ghost {
+  background: #F2F5F9;
+  color: var(--t1);
+  border: 1px solid var(--line);
+}
+.po-btn.primary {
+  background: linear-gradient(135deg, #2B7FFF, #6A5BFF);
+  color: #FFFFFF;
+}
+.po-btn:active { opacity: .88; }
+
+.po-tip {
+  margin-top: 16px;
+  padding: 0 4px;
+  font-size: 12px;
+  color: var(--t3);
+  line-height: 1.7;
+}

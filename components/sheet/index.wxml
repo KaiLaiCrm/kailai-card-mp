@@ -1,0 +1,14 @@
+<view class="mask" wx:if="{{visible}}" bindtap="onMaskTap">
+  <view class="sheet" catchtap="noop">
+    <view class="sheet-title">{{title}}</view>
+    <view class="sheet-sub" wx:if="{{sub}}">{{sub}}</view>
+    <view
+      wx:for="{{items}}"
+      wx:key="key"
+      class="sheet-item"
+      style="{{item.colorStyle}}"
+      data-key="{{item.key}}"
+      bindtap="onItemTap">{{item.label}}</view>
+    <view class="sheet-item cancel" bindtap="onCancelTap">取消</view>
+  </view>
+</view>

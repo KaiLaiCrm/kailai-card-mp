@@ -1,0 +1,174 @@
+/* ============================================================
+ * 家长端首页
+ * ------------------------------------------------------------
+ * 结构参考：腾讯微卡「产品体验」页（实测长图）
+ *   卡面（公司/姓名/部门/头像）→ 电子码折叠条 → 资产条 → 通知条
+ *   → 分组宫格（办公服务 / 工卡服务 / 腾讯办公套件）
+ * 功能参考：《莱名校 · 高中升学全周期陪跑规划》海报
+ *   ① 择校建议 ② 选科决策 ③ 综评档案 ④ 志愿规划
+ *
+ * 品牌色取自公司 logo 实测：
+ *   蓝 #2472BA ｜ 绿 #5AB430 ｜ 深棕黑 #241A12
+ * ============================================================ */
+
+var mock = require('../../../utils/students-mock.js');
+var extraMod = require('../../../utils/students-extra.js');
+var ui = require('../../../utils/ui.js');
+
+var STANDARD = {};
+(mock.BLOCK_DEF || []).forEach(function (b) { STANDARD[b.key] = b.expect || 0; });
+
+function pctOf(stu) {
+  var st = (stu.stages && stu.stages[0]) || {};
+  var blocks = st.blocks || [];
+  var f = 0, t = 0;
+  for (var i = 0; i < blocks.length; i++) {
+    var b = blocks[i];
+    var cap = STANDARD[b.key] || (b.items || []).length || 1;
+    f += Math.min(b.filled || 0, cap);
+    t += cap;
+  }
+  return t ? Math.min(100, Math.round(f / t * 100)) : 0;
+}
+
+/* 分组宫格（对齐微卡的三段式分组） */
+var GROUPS = [
+  {
+    key: 'plan', title: '规划服务',
+    items: [
+      { key: 'school',    icon: '🏫', name: '择校建议', on: true },
+      { key: 'subject',   icon: '🧪', name: '选科决策', on: true },
+      { key: 'review',    icon: '🏅', name: '综评档案', on: true },
+      { key: 'volunteer', icon: '🎯', name: '志愿规划', on: false }
+    ]
+  },
+  {
+    key: 'archive', title: '学业档案',
+    items: [
+      { key: 'basic',      icon: '📁', name: '学员档案', on: true },
+      { key: 'academic',   icon: '📊', name: '学业报告', on: true, badge: '新' },
+      { key: 'admission',  icon: '🎓', name: '升学报告', on: true },
+      { key: 'assessment', icon: '🧭', name: '测评报告', on: true }
+    ]
+  },
+  {
+    key: 'tools', title: '沟通与工具',
+    items: [
+      { key: 'diagnose', icon: '🔬', name: '学情检测', on: true },
+      { key: 'notice',   icon: '🔔', name: '通知公告', on: true },
+      { key: 'contact',  icon: '💬', name: '联系规划师', on: true }
+    ]
+  }
+];
+
+var TAB_MAP = {
+  school: 'career', subject: 'admission', review: 'background', volunteer: 'admission',
+  basic: 'basic', academic: 'academic', admission: 'admission', assessment: 'assessment',
+  diagnose: 'academic'
+};
+
+Page({
+  data: {
+    identity: 'parent',
+    student: null,
+    pct: 0,
+    reportCount: 0,
+    noticeCount: 0,
+    groups: GROUPS,
+    codeOpen: false,
+    planStage: '',
+    planStageLabel: '',
+    noticeText: '',
+    noticeDate: ''
+  },
+
+  onLoad: function () {
+    var stu = (mock.STUDENTS || [])[0];
+    if (!stu) { ui.toast('暂无绑定学员'); return; }
+
+    var extra = extraMod.getExtra(stu.id);
+    var st = (stu.stages && stu.stages[0]) || {};
+
+    var adm = ((extra.admission && extra.admission.reports) || []).length;
+    var diag = ((extra.academic && extra.academic.diagnoses) || []).length;
+    var bgTotal = 0;
+    var byTab = (extra.background && extra.background.byTab) || {};
+    for (var k in byTab) { if (byTab.hasOwnProperty(k)) bgTotal += (byTab[k] || []).length; }
+
+    var stageName = st.name || '';
+    var planStage = '高一', planLabel = '选科决策期';
+    if (stageName.indexOf('高一') > -1) { planStage = '高一'; planLabel = '选科决策期'; }
+    else if (stageName.indexOf('高二') > -1) { planStage = '高二'; planLabel = '综评积累期'; }
+    else if (stageName.indexOf('高三') > -1) { planStage = '高三'; planLabel = '志愿冲刺期'; }
+
+    this.setData({
+      student: {
+        id: stu.id,
+        name: stu.name,
+        initial: (stu.name || '').charAt(0),
+        gender: stu.gender,
+        year: stu.year,
+        school: stu.school,
+        stage: st.name || '',
+        stageYear: st.year || ''
+      },
+      pct: pctOf(stu),
+      reportCount: adm + diag + bgTotal,
+      noticeCount: 1,
+      planStage: planStage,
+      planStageLabel: planLabel,
+      noticeText: '12 月月考后复评学业板块，规划师将同步选科建议',
+      noticeDate: '更新于 12/01'
+    });
+  },
+
+  /* 档案卡折叠（对应微卡的「电子码」） */
+  toggleCode: function () {
+    this.setData({ codeOpen: !this.data.codeOpen });
+  },
+
+  /* 宫格点击 */
+  onService: function (e) {
+    var key = e.currentTarget.dataset.key;
+    var sid = this.data.student ? this.data.student.id : 0;
+
+    if (key === 'contact') { ui.toast('规划师：夏大勇 138****8000'); return; }
+    if (key === 'notice')  { ui.toast(this.data.noticeText); return; }
+
+    /* 学情检测 → 测评页（独立页面，参考测评类小程序结构） */
+    if (key === 'diagnose') {
+      wx.navigateTo({ url: '/pages/parent/assess/index' });
+      return;
+    }
+
+    /* 未开通的服务给出提示（志愿规划） */
+    var all = [];
+    GROUPS.forEach(function (g) { all = all.concat(g.items); });
+    var hit = all.filter(function (x) { return x.key === key; })[0];
+    if (hit && !hit.on) { ui.toast('该服务尚未开通，请联系规划师'); return; }
+
+    var tab = TAB_MAP[key] || 'basic';
+    wx.navigateTo({
+      url: '/pages/student/detail/index?mode=parent&id=' + sid + '&tab=' + tab
+    });
+  },
+
+  goArchive: function () {
+    this.onService({ currentTarget: { dataset: { key: 'basic' } } });
+  },
+
+  onIdentityChange: function (e) {
+    var key = e.detail.key;
+    if (key === 'staff') { wx.switchTab({ url: '/pages/card/index' }); }
+    else if (key === 'customer') { wx.redirectTo({ url: '/pages/student/list/index' }); }
+    else { this.setData({ identity: 'parent' }); }
+  },
+
+  onShareAppMessage: function () {
+    var s = this.data.student || {};
+    return {
+      title: (s.name || '学员') + ' 的学业规划档案',
+      path: '/pages/parent/home/index'
+    };
+  }
+});

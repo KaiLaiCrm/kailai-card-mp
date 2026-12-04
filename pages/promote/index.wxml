@@ -1,0 +1,277 @@
+<view class="page">
+
+  <!-- 顶部横幅 -->
+  <view class="banner">
+    <view>
+      <text class="b-title">推广工具箱</text>
+      <text class="b-sub">把内容铺进微信群，</text>
+      <text class="b-sub">每一次传播都带着你的名片</text>
+    </view>
+    <view class="bbtn" bindtap="onNew">+ 新建推广</view>
+  </view>
+
+  <!-- 8 个工具入口（埋点：每个入口的曝光与点击都能抓到） -->
+  <view class="card tool-card">
+    <view class="tools">
+      <view class="tool" wx:for="{{tools}}" wx:key="key" data-key="{{item.key}}" data-name="{{item.name}}" bindtap="onTool"
+        data-tk-id="{{item.key}}" data-tk-name="{{item.name}}" data-tk-sec="toolbox">
+        <view class="ticon" style="{{item.iconStyle}}">{{item.icon}}</view>
+        <view class="tn">{{item.name}}</view>
+        <view class="td">{{item.desc}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 群雷达·今日 -->
+  <view class="card radar-card" data-tk-id="radar" data-tk-name="群雷达·今日" data-tk-sec="radar">
+    <view class="radar-head">
+      <view>
+        <view class="radar-title">📡 {{groupRadar.title}}</view>
+        <view class="radar-sub">{{groupRadar.subtitle}}</view>
+      </view>
+      <view class="radar-interaction">
+        <view class="ri-n">{{groupRadar.interaction}}</view>
+        <view class="ri-l">{{groupRadar.interactionLabel}}</view>
+      </view>
+    </view>
+    <view class="radar-grid">
+      <view class="radar-metric" wx:for="{{groupRadar.metrics}}" wx:key="label">
+        <view class="rm-n">{{item.value}}</view>
+        <view class="rm-l">{{item.label}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 推广素材库 -->
+  <view class="sec-title">
+    <text>推广素材库</text>
+    <text class="more" bindtap="onToast" data-msg="企业素材库：本期未开放">企业素材 ›</text>
+  </view>
+  <view class="card">
+    <block wx:for="{{materials}}" wx:key="id">
+      <view class="mat" data-tk-id="{{item.id}}" data-tk-name="{{item.title}}" data-tk-sec="material">
+        <view class="mc" data-id="{{item.id}}" data-title="{{item.title}}" bindtap="onMat">{{item.cover}}</view>
+        <view class="grow" data-id="{{item.id}}" data-title="{{item.title}}" bindtap="onMat">
+          <view class="mt-title ell">{{item.title}}</view>
+          <view class="row row-tight">
+            <view class="tag m0">{{item.type}}</view>
+            <text class="muted">{{item.time}}</text>
+          </view>
+          <view class="mstat2">
+            <text class="ml">浏览</text><text class="mv">{{item.view}}</text>
+            <text class="ml">转发</text><text class="mv">{{item.forward}}</text>
+            <text class="ml">互动</text><text class="mv">{{item.interact}}</text>
+          </view>
+        </view>
+        <view class="btn sm ghost" data-id="{{item.id}}" data-title="{{item.title}}" catchtap="onPush">推到群</view>
+      </view>
+      <view class="divider m0" wx:if="{{index < materials.length - 1}}"></view>
+    </block>
+  </view>
+
+  <!-- 客资渠道效果 -->
+  <view class="sec-title">
+    <text>客资渠道效果</text>
+    <text class="more">近 30 天 ›</text>
+  </view>
+  <view class="card">
+    <view class="src-item {{item.warn ? 'warn' : ''}}" wx:for="{{channels}}" wx:key="source_id"
+      data-tk-id="{{item.source_id}}" data-tk-name="{{item.name}}" data-tk-sec="channel">
+      <view class="sn sn-w">{{item.name}}{{item.warn ? ' ⚠️' : ''}}</view>
+      <view class="sb"><view style="{{item.barStyle}}"></view></view>
+      <view class="sv">{{item.customer}}</view>
+      <view class="muted mv-r">加微 {{item.wechat}}</view>
+    </view>
+    <view class="divider"></view>
+    <view class="muted">来源字典 customer_source 共 14 种；矩阵获客、活动获客当前未计入统计口径（待研发确认）</view>
+  </view>
+
+  <!-- 进行中的活动（点任一行 → 打开「分享海报」抽选取该活动海报转发） -->
+  <view class="sec-title">
+    <text>进行中的活动</text>
+    <text class="more">共 {{activities.length}} 个 ›</text>
+  </view>
+  <view class="card">
+    <block wx:for="{{activities}}" wx:key="id">
+      <view class="cust act-row" data-id="{{item.id}}" data-name="{{item.name}}" bindtap="onActivity"
+        data-tk-id="{{item.id}}" data-tk-name="{{item.name}}" data-tk-sec="activity">
+        <view class="row between">
+          <view class="grow">
+            <view class="cname ell">{{item.name}}</view>
+            <view class="cmeta">{{item.date}}</view>
+          </view>
+          <view class="camt">
+            <view class="a a-sm">{{item.lead}} 留资</view>
+            <view class="muted">到访 {{item.visit}} · 成交 {{item.deal}}</view>
+          </view>
+        </view>
+      </view>
+      <view class="divider" style="margin:0" wx:if="{{index < activities.length - 1}}"></view>
+    </block>
+  </view>
+
+  <view class="gap8"></view>
+
+  <!-- ============================================================
+       生成海报：选模板 → 跳合成页（2026-09-19 新增）
+       ★ 与「分享海报」是两件事：
+         分享海报 = 转发公司做好的现成通用海报（小程序卡片）
+         生成海报 = 现场合成一张【带自己二维码的专属海报】（图片，可存可发朋友圈）
+       ============================================================ -->
+  <view class="pm-mask" wx:if="{{mkOpen}}" bindtap="closeMake">
+    <view class="pm-drawer" catchtap="noop">
+      <view class="pm-head">
+        <view class="pm-title">选择海报模板</view>
+        <view class="pm-close" bindtap="closeMake">✕</view>
+      </view>
+      <view class="pm-tip">选一个模板，下一页会现场合成带【你的专属二维码】的海报，可保存到相册或发朋友圈</view>
+
+      <scroll-view class="pm-body" scroll-y="true">
+        <view class="pm-sec">可用模板（{{mkTpls.length}}）</view>
+        <view class="po-list">
+          <button class="po-card" wx:for="{{mkTpls}}" wx:key="id"
+            data-tid="{{item.id}}" data-tname="{{item.name}}" bindtap="onPickTpl"
+            data-tk-id="{{item.id}}" data-tk-name="{{item.name}}" data-tk-sec="make">
+            <view class="po-cover" style="{{item.coverStyle}}">
+              <text class="po-emoji">{{item.cover}}</text>
+              <text class="po-tag">{{item.kindLabel}}</text>
+            </view>
+            <view class="po-body">
+              <view class="po-n">{{item.title}}</view>
+              <view class="po-s">{{item.sub}}</view>
+              <view class="po-meta">{{item.meta}}</view>
+              <view class="po-foot">
+                <text class="po-lead">含专属二维码</text>
+                <text class="po-act">合成海报 ›</text>
+              </view>
+            </view>
+          </button>
+        </view>
+        <view class="pm-empty" wx:if="{{!mkTpls.length}}">暂无可用模板</view>
+        <view class="pm-foot">活动模板自带活动信息；通用名片模板适合长期分发</view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- ============================================================
+       分享海报：选近期活动海报 → 直接唤起微信会话列表转发（2026-09-19 新增）
+       每条海报 = <button open-type="share">，点它就拉起「选择一个聊天」；
+       分享落地页 = /pages/publiccard/index?poster=<id>（客户视角：海报内容 + 活动报名）
+       ============================================================ -->
+  <view class="pm-mask" wx:if="{{poOpen}}" bindtap="closePosters">
+    <view class="pm-drawer" catchtap="noop">
+      <view class="pm-head">
+        <view class="pm-title">选择要分享的活动海报</view>
+        <view class="pm-close" bindtap="closePosters">✕</view>
+      </view>
+      <view class="pm-tip">点海报 → 微信直接弹出「选择一个聊天」，选中家长即可发送；家长打开后可填写活动报名</view>
+
+      <scroll-view class="pm-body" scroll-y="true">
+        <view class="pm-sec">近期活动（{{posters.length}}）</view>
+        <view class="po-list">
+          <button class="po-card" wx:for="{{posters}}" wx:key="id"
+            open-type="share" data-poid="{{item.id}}" data-poname="{{item.name}}" bindtap="onPickPoster"
+            data-tk-id="{{item.id}}" data-tk-name="{{item.name}}" data-tk-sec="poster">
+            <view class="po-cover" style="{{item.coverStyle}}">
+              <text class="po-emoji">{{item.cover}}</text>
+              <text class="po-tag">{{item.tag}}</text>
+            </view>
+            <view class="po-body">
+              <view class="po-n">{{item.title}}</view>
+              <view class="po-s">{{item.sub}}</view>
+              <view class="po-meta">{{item.date}} · {{item.timeText}}</view>
+              <view class="po-meta">📍 {{item.place}}</view>
+              <view class="po-foot">
+                <text class="po-lead">已有 {{item.lead}} 位家长留资</text>
+                <text class="po-act">发送 ›</text>
+              </view>
+            </view>
+          </button>
+        </view>
+        <view class="pm-empty" wx:if="{{!posters.length}}">暂无近期活动海报</view>
+        <view class="pm-foot">海报按活动时间排序 · 家长打开后可直接报名，报名数据回流雷达</view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 产品推广：双列卡片选产品 → 直接唤起微信会话列表转发 -->
+  <view class="pm-mask" wx:if="{{pkOpen}}" bindtap="closePicker">
+    <view class="pm-drawer" catchtap="noop">
+      <view class="pm-head">
+        <view class="pm-title">选择要推广的产品</view>
+        <view class="pm-close" bindtap="closePicker">✕</view>
+      </view>
+      <view class="pm-tip">点产品卡 → 微信直接弹出「选择一个聊天」，选中家长即可发送</view>
+
+      <view class="pm-chips">
+        <view wx:for="{{pkGrades}}" wx:key="*this"
+          class="chip {{pkGrade === item ? 'on' : ''}}"
+          data-g="{{item}}" bindtap="onPkGrade">{{item}}</view>
+      </view>
+
+      <scroll-view class="pm-body" scroll-y="true">
+        <block wx:if="{{pkFlagships.length}}">
+          <view class="pm-sec">旗舰班型 · 全链条规划</view>
+          <view class="pm-grid">
+            <button class="pk-card flagship" wx:for="{{pkFlagships}}" wx:key="id"
+              open-type="share" data-pid="{{item.id}}" data-pname="{{item.name}}" data-pgrade="" bindtap="onPick">
+              <view class="pk-n">{{item.name}}</view>
+              <view class="pk-tags"><text class="pk-tag hl">旗舰</text></view>
+              <view class="pk-note">{{item.note}}</view>
+              <view class="pk-price">{{item.price}}</view>
+              <view class="pk-act">发送 ›</view>
+            </button>
+          </view>
+        </block>
+
+        <view class="pm-sec">{{pkGrade === '全部' ? '年级产品线 · 主推品' : pkGrade + '学段 · 主推品'}}（{{pkProducts.length}}）</view>
+        <view class="pm-grid">
+          <block wx:for="{{pkProducts}}" wx:key="name">
+            <button class="pk-card" wx:if="{{!item.multi}}"
+              open-type="share" data-pid="{{item.pid}}" data-pname="{{item.name}}" data-pgrade="" bindtap="onPick">
+              <view class="pk-n">{{item.name}}</view>
+              <view class="pk-tags"><text class="pk-tag">{{item.gradeText}}</text></view>
+              <view class="pk-note">{{item.note}}</view>
+              <view class="pk-price">{{item.price}}</view>
+              <view class="pk-act">发送 ›</view>
+            </button>
+            <view class="pk-card" wx:else data-pname="{{item.name}}" data-multi="1" bindtap="onPick">
+              <view class="pk-n">{{item.name}}</view>
+              <view class="pk-tags">
+                <text class="pk-tag">{{item.gradeText}}</text>
+                <text class="pk-tag multi">选年级</text>
+              </view>
+              <view class="pk-note">{{item.note}}</view>
+              <view class="pk-price">{{item.price}}</view>
+              <view class="pk-act">选年级 ›</view>
+            </view>
+          </block>
+        </view>
+        <view class="pm-empty" wx:if="{{!pkProducts.length}}">该学段暂无主推品</view>
+
+        <view class="pm-foot">主推品按热度排序 · 同款跨学段产品已合并为一张卡</view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- 多学段产品：先选年级，选完直接唤起微信转发 -->
+  <view class="pm-mask" wx:if="{{pkPick}}" bindtap="closeGrade">
+    <view class="pm-sheet" catchtap="noop">
+      <view class="pm-head">
+        <view class="pm-title">{{pkPick.name}}</view>
+        <view class="pm-close" bindtap="closeGrade">✕</view>
+      </view>
+      <view class="pm-tip">该产品覆盖多个学段，请选择要推广的年级</view>
+      <view class="pm-grades">
+        <button class="pm-grade" wx:for="{{pkPick.grades}}" wx:key="id"
+          open-type="share" data-pid="{{item.id}}" data-pname="{{pkPick.name}}" data-pgrade="{{item.g}}" bindtap="onGradePick">
+          <view class="pg-l">
+            <view class="pg-g">{{item.g}}</view>
+            <view class="pg-p">{{item.price}}</view>
+          </view>
+          <view class="pm-go">发送 ›</view>
+        </button>
+      </view>
+    </view>
+  </view>
+</view>

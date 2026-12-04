@@ -1,0 +1,8 @@
+{
+  "navigationBarBackgroundColor": "#2B7FFF",
+  "navigationBarTextStyle": "white",
+  "navigationBarTitleText": "我的名片",
+  "usingComponents": {
+    "identity-switch": "/components/identity-switch/index"
+  }
+}

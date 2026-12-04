@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "志愿填报",
+  "navigationBarBackgroundColor": "#2472BA",
+  "navigationBarTextStyle": "white",
+  "usingComponents": {
+    "parent-tabbar": "/components/parent-tabbar/index"
+  }
+}

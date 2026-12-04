@@ -1,0 +1,67 @@
+<view class="page" wx:if="{{!notFound}}">
+  <!-- 头部 -->
+  <view class="detail-hero">
+    <view class="row">
+      <view class="avatar l {{header.isA ? 'g4' : ''}}">{{header.initial}}</view>
+      <view class="grow" style="margin-left:12px">
+        <view class="row between">
+          <text style="font-size:18px;font-weight:700;color:#1F2733">{{header.name}}</text>
+          <text class="tag {{header.statusStyle}}">{{header.statusText}}</text>
+        </view>
+        <view style="margin-top:6px;color:#5A6472;font-size:13px">{{header.grade}} · {{header.school}}</view>
+        <view style="margin-top:8px">
+          <text class="tag {{header.isA ? 'r' : 'gray'}}">{{header.isA ? 'A类优先' : 'B类'}}</text>
+          <text class="tag {{header.isPublic ? 'gray' : 'g'}}">{{header.isPublic ? '公海' : '私海'}}</text>
+          <text class="tag {{header.isDeal ? 'g' : 'gray'}}">{{header.isDeal ? '已成交' : '未成交'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 业务动作 -->
+  <view class="card" style="padding:12px">
+    <view class="acts">
+      <view class="act" bindtap="onCall">📞 打电话</view>
+      <view class="act" bindtap="onWechat">💬 加微信</view>
+      <view class="act primary" bindtap="onFollow">✍️ 写跟进记录</view>
+    </view>
+  </view>
+
+  <!-- 关键信息 -->
+  <view class="sec-title"><text>关键信息</text></view>
+  <view class="card">
+    <view class="kv" wx:for="{{kvs}}" wx:key="k">
+      <text class="k">{{item.k}}</text>
+      <text class="v">{{item.v}}</text>
+    </view>
+  </view>
+
+  <!-- 跟进记录 -->
+  <view class="sec-title"><text>跟进记录（{{follows.length}}）</text></view>
+  <view class="card">
+    <block wx:if="{{follows.length}}">
+      <view class="timeline">
+        <view class="tl-item" wx:for="{{follows}}" wx:key="t">
+          <text class="tlt">{{item.t}}</text>
+          <text class="tag">{{item.typeLabel}}</text>
+          <text> {{item.content}}</text>
+          <text class="muted" style="margin-left:6px">— {{item.staff}}</text>
+        </view>
+      </view>
+    </block>
+    <view wx:else class="muted">暂无跟进记录</view>
+  </view>
+
+  <!-- 操作日志 -->
+  <view class="sec-title"><text>操作日志</text></view>
+  <view class="card">
+    <view class="timeline">
+      <view class="tl-item" wx:for="{{logs}}" wx:key="t">
+        <text class="tlt">{{item.t}}</text>
+        <text>{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+  <view style="height:12px"></view>
+</view>
+<view class="empty" wx:else>未找到该客户</view>

@@ -1,0 +1,200 @@
+/* 家长端首页 · 品牌色取自公司 logo 实测
+ * 蓝 #2472BA ｜ 绿 #5AB430 ｜ 深棕黑 #241A12
+ */
+
+page {
+  --brand: #2472BA;
+  --brand-d: #1C5C97;
+  --brand-l: #E9F2FA;
+  --green: #5AB430;
+  --green-l: #EFF8E8;
+  --ink: #241A12;
+  --t2: #6B5F55;
+  --t3: #A2968B;
+  --line: #EFEAE4;
+  --bg: #F7F5F2;
+}
+
+.scroll-area{flex:1;overflow-y:auto;height:0;min-height:0}
+.viewwrap{flex:1;display:flex;flex-direction:column;min-height:0}
+
+.page {
+  display:flex;flex-direction:column;
+  height:100vh;box-sizing:border-box;
+  background:var(--bg);
+  overflow:hidden;
+}
+
+/* ---------- 顶部 ---------- */
+.topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20rpx; }
+.tb-left { display: flex; align-items: center; }
+.tb-logo {
+  width: 64rpx; height: 64rpx; border-radius: 16rpx;
+  background: linear-gradient(135deg, #2472BA 0%, #5AB430 130%);
+  color: #fff; font-size: 34rpx; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  margin-right: 14rpx;
+}
+.tb-brand { font-size: 30rpx; font-weight: 800; color: var(--ink); letter-spacing: 1rpx; }
+.tb-sub { font-size: 20rpx; color: var(--t3); margin-top: 2rpx; }
+
+/* ---------- 学员卡 ---------- */
+.scard {
+  background: linear-gradient(125deg, #2472BA 0%, #2E86C8 52%, #5AB430 128%);
+  border-radius: 26rpx;
+  padding: 26rpx 26rpx 22rpx;
+  color: #fff;
+  box-shadow: 0 14rpx 34rpx rgba(36, 114, 186, .30);
+  position: relative;
+  overflow: hidden;
+}
+.scard::after {
+  content: '';
+  position: absolute; right: -70rpx; top: -70rpx;
+  width: 280rpx; height: 280rpx; border-radius: 50%;
+  background: rgba(255, 255, 255, .10);
+}
+.scard-head {
+  display: flex; align-items: center; justify-content: space-between;
+  position: relative; z-index: 1;
+}
+.scard-org { font-size: 21rpx; opacity: .92; letter-spacing: 1rpx; }
+.scard-badge {
+  font-size: 19rpx; background: rgba(255, 255, 255, .22);
+  border: 1rpx solid rgba(255, 255, 255, .45);
+  border-radius: 8rpx; padding: 3rpx 12rpx;
+}
+.scard-body {
+  display: flex; align-items: center; margin-top: 24rpx;
+  position: relative; z-index: 1;
+}
+.scard-info { flex: 1; min-width: 0; }
+.scard-name { font-size: 44rpx; font-weight: 800; line-height: 1.2; }
+.scard-sub { font-size: 23rpx; opacity: .92; margin-top: 8rpx; }
+.scard-school {
+  font-size: 21rpx; opacity: .82; margin-top: 6rpx;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+/* 微卡是右侧方形头像 */
+.scard-av {
+  width: 112rpx; height: 112rpx; border-radius: 12rpx;
+  background: rgba(255, 255, 255, .26);
+  border: 2rpx solid rgba(255, 255, 255, .6);
+  font-size: 46rpx; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  margin-left: 20rpx; flex: none;
+}
+.scard-meta { display: flex; align-items: center; margin-top: 18rpx; position: relative; z-index: 1; }
+.sm-tag { font-size: 19rpx; background: rgba(255, 255, 255, .18); border-radius: 6rpx; padding: 3rpx 10rpx; }
+.sm-no { font-size: 19rpx; opacity: .78; margin-left: auto; letter-spacing: 1rpx; }
+
+/* ---------- 档案卡折叠条 ---------- */
+.codebar {
+  display: flex; align-items: center; justify-content: space-between;
+  background: #fff; border-radius: 18rpx;
+  padding: 24rpx 26rpx; margin-top: 16rpx;
+  box-shadow: 0 4rpx 18rpx rgba(36, 40, 50, .06);
+}
+.cb-left { display: flex; align-items: center; }
+.cb-ico { font-size: 26rpx; color: var(--brand); margin-right: 12rpx; }
+.cb-t { font-size: 27rpx; font-weight: 700; color: var(--ink); }
+.cb-tip { font-size: 20rpx; color: var(--t3); margin-left: 12rpx; }
+.cb-arrow { font-size: 24rpx; color: #C4B8AC; }
+
+.code-panel {
+  background: #fff; border-radius: 18rpx;
+  padding: 22rpx 26rpx 24rpx; margin-top: 10rpx;
+  box-shadow: 0 4rpx 18rpx rgba(36, 40, 50, .06);
+}
+.cp-row { display: flex; align-items: center; justify-content: space-between; padding: 9rpx 0; }
+.cp-k { font-size: 23rpx; color: var(--t2); }
+.cp-v { font-size: 24rpx; font-weight: 700; color: var(--ink); }
+.cp-bar { height: 10rpx; border-radius: 5rpx; background: #F0EDE9; overflow: hidden; margin: 6rpx 0 12rpx; }
+.cp-fill { height: 100%; border-radius: 5rpx; background: linear-gradient(90deg, #2472BA, #5AB430); }
+.cp-btn {
+  margin-top: 14rpx; height: 72rpx; line-height: 72rpx;
+  text-align: center; border-radius: 36rpx;
+  background: var(--brand-l); color: var(--brand);
+  font-size: 25rpx; font-weight: 700;
+}
+
+/* ---------- 资产条 ---------- */
+.assets {
+  display: flex; align-items: center;
+  background: #fff; border-radius: 18rpx;
+  padding: 24rpx 0; margin-top: 16rpx;
+  box-shadow: 0 4rpx 18rpx rgba(36, 40, 50, .06);
+}
+.as { flex: 1; display: flex; flex-direction: column; align-items: center; }
+.as-n { font-size: 36rpx; font-weight: 800; color: var(--ink); line-height: 1.1; }
+.as-u { font-size: 20rpx; font-weight: 500; color: var(--t3); margin-left: 2rpx; }
+.as-l { font-size: 20rpx; color: var(--t3); margin-top: 6rpx; }
+.as-div { width: 1rpx; height: 44rpx; background: var(--line); }
+
+/* ---------- 通知条 ---------- */
+.noticebar {
+  display: flex; align-items: center;
+  background: #fff; border-radius: 16rpx;
+  padding: 20rpx 22rpx; margin-top: 16rpx;
+  box-shadow: 0 4rpx 18rpx rgba(36, 40, 50, .06);
+}
+.nb-ico { font-size: 24rpx; margin-right: 10rpx; }
+.nb-t {
+  flex: 1; font-size: 22rpx; color: var(--t2);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.nb-time { font-size: 19rpx; color: #BDB1A5; margin-left: 10rpx; flex: none; }
+.nb-arrow { font-size: 24rpx; color: #C4B8AC; margin-left: 8rpx; }
+
+/* ---------- 分组宫格 ---------- */
+/* ⚠️ 全局 app.wxss 有 .grp{display:flex;align-items:center}（别的页面用），
+   这里必须显式覆盖为 block，否则标题与宫格会横向挤在一行 */
+.grp {
+  display: block;                    /* 覆盖全局 flex */
+  background: #fff; border-radius: 20rpx;
+  padding: 24rpx 12rpx 8rpx; margin-top: 16rpx;
+  box-shadow: 0 4rpx 18rpx rgba(36, 40, 50, .06);
+}
+.grp-t {
+  display: block; width: 100%;       /* 标题独占一行 */
+  font-size: 26rpx; font-weight: 800; color: var(--ink);
+  padding: 0 14rpx 16rpx;
+}
+.grp-grid { display: flex; flex-wrap: wrap; width: 100%; }
+.gi {
+  width: 25%;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 8rpx 0 22rpx;
+}
+.gi-ic {
+  width: 88rpx; height: 88rpx; border-radius: 24rpx;
+  background: var(--brand-l);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.gi:nth-child(2n) .gi-ic { background: var(--green-l); }
+.gi-emoji { font-size: 38rpx; }
+.gi-badge {
+  position: absolute; top: -6rpx; right: -6rpx;
+  min-width: 30rpx; height: 30rpx; line-height: 30rpx;
+  text-align: center; font-size: 17rpx; color: #fff;
+  background: #E0454B; border-radius: 15rpx; padding: 0 6rpx;
+}
+.gi-lock {
+  position: absolute; bottom: -8rpx; right: -10rpx;
+  font-size: 15rpx; color: #9C8F83; background: #EFEAE4;
+  border-radius: 6rpx; padding: 1rpx 6rpx;
+}
+.gi.off .gi-ic { background: #F3F0EC; }
+.gi.off .gi-emoji { opacity: .45; }
+.gi-t { font-size: 21rpx; color: var(--t2); margin-top: 12rpx; }
+.gi.off .gi-t { color: #BDB1A5; }
+
+/* ---------- 底部 ---------- */
+.foot { display: flex; flex-direction: column; align-items: center; padding: 34rpx 0 10rpx; }
+.foot text { font-size: 19rpx; color: #C4B8AC; }
+.foot-tip { margin-top: 8rpx; }
+
+/* 家长端 4 个子组件占满 flex 剩余高度（与 H5 同构） */
+parent-review,parent-volunteer,parent-thinktank,parent-mine{flex:1;min-height:0;display:flex;flex-direction:column}
+parent-tabbar{flex:none;display:block}

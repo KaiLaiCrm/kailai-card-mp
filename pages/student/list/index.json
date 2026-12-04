@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "我的学员",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "identity-switch": "/components/identity-switch/index"
+  }
+}

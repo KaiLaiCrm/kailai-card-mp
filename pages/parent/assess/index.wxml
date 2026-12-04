@@ -1,0 +1,69 @@
+<view class="page">
+
+  <!-- 顶部：搜索 + 我的报告 -->
+  <view class="top">
+    <view class="search">
+      <text class="s-ico">🔍</text>
+      <input class="s-input" placeholder="搜索你想要的测评" value="{{keyword}}" bindinput="onSearch" confirm-type="search" />
+      <text wx:if="{{keyword}}" class="s-clear" bindtap="onClear">✕</text>
+    </view>
+    <view class="s-report" bindtap="onMyReport">我的报告</view>
+  </view>
+
+  <!-- 主推 Banner -->
+  <view class="banner">
+    <view class="bn-left">
+      <view class="bn-t">{{banner.title}}</view>
+      <view class="bn-s">{{banner.sub}}</view>
+      <view class="bn-btn" bindtap="onStart">开始测评</view>
+    </view>
+    <view class="bn-right">
+      <text class="bn-emoji">🧑‍🎓</text>
+      <text class="bn-count">{{banner.count}}人已测</text>
+    </view>
+  </view>
+
+  <!-- 分类 chips -->
+  <scroll-view class="chips" scroll-x enable-flex>
+    <view
+      wx:for="{{chips}}"
+      wx:key="key"
+      class="chip {{chip === item.key ? 'on' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="onChip"
+    >{{item.name}}</view>
+  </scroll-view>
+
+  <!-- 分组列表 -->
+  <view wx:if="{{groups.length === 0}}" class="empty">
+    <text class="empty-emoji">🔍</text>
+    <text class="empty-text">没有找到相关测评</text>
+  </view>
+
+  <view class="grp" wx:for="{{groups}}" wx:for-item="grp" wx:key="title">
+    <view class="grp-t">{{grp.title}}</view>
+
+    <view
+      class="item"
+      wx:for="{{grp.items}}"
+      wx:for-item="it"
+      wx:key="key"
+      data-name="{{it.title}}"
+      bindtap="onItem"
+    >
+      <!-- 左图 -->
+      <view class="it-img {{it.tone}}">
+        <text class="it-emoji">{{it.icon}}</text>
+        <text class="it-count">{{it.count}}人已测</text>
+      </view>
+
+      <!-- 右文 -->
+      <view class="it-main">
+        <view class="it-t">{{it.title}}</view>
+        <view class="it-d">{{it.desc}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="foot">测评结果将同步至学员档案 · 测评报告</view>
+</view>
