@@ -1,11 +1,23 @@
 <view class="page" wx:if="{{isScan}}">
   <scroll-view class="scan-wrap" scroll-y>
     <view class="scan-page" wx:for="{{scanPages}}" wx:for-item="src" wx:key="*this">
-      <view class="scan-pn">第 {{index + 1}} 页 / 22</view>
+      <view class="scan-pn">第 {{index + 1}} 页 / {{scanTotal}}</view>
       <image class="scan-img" src="{{src}}" mode="widthFix" />
     </view>
-    <view class="scan-foot">原件共 22 页 · 与 CRM 档案一致</view>
+    <view class="scan-foot">原件共 {{scanTotal}} 页 · 与 CRM 档案一致</view>
   </scroll-view>
+  <!-- 家长端：联系咨询师/联系规划师/转发报告；员工端：转发给家长/打开原件 -->
+  <view class="bar">
+    <block wx:if="{{mode === 'parent'}}">
+      <view class="bar-btn ghost" bindtap="onContactConsultant">联系咨询师</view>
+      <view class="bar-btn ghost" bindtap="onContactPlanner">联系规划师</view>
+      <view class="bar-btn primary" bindtap="onForwardReport">转发报告</view>
+    </block>
+    <block wx:else>
+      <view class="bar-btn ghost" bindtap="onForward">转发给家长</view>
+      <view class="bar-btn primary" bindtap="onOpenFile">打开原件</view>
+    </block>
+  </view>
 </view>
 
 <view class="page">
@@ -83,8 +95,15 @@
 
   <!-- ============ 底部操作 ============ -->
   <view class="bar">
-    <view class="bar-btn ghost" bindtap="onForward">转发给家长</view>
-    <view class="bar-btn primary" bindtap="onOpenFile">打开原件</view>
+    <block wx:if="{{mode === 'parent'}}">
+      <view class="bar-btn ghost" bindtap="onContactConsultant">联系咨询师</view>
+      <view class="bar-btn ghost" bindtap="onContactPlanner">联系规划师</view>
+      <view class="bar-btn primary" bindtap="onForwardReport">转发报告</view>
+    </block>
+    <block wx:else>
+      <view class="bar-btn ghost" bindtap="onForward">转发给家长</view>
+      <view class="bar-btn primary" bindtap="onOpenFile">打开原件</view>
+    </block>
   </view>
 
 </view>

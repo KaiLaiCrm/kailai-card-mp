@@ -82,6 +82,7 @@ Page({
     mode: 'parent',
     isScan: false,
     scanPages: [],
+    scanTotal: 22,
     doc: null,
     file: null,
     chCount: 0
@@ -99,9 +100,23 @@ Page({
         mode: mode,
         isScan: true,
         scanPages: careerScan.CAREER_PAGES,
+        scanTotal: 22,
         file: { name: name, ext: ext, tag: tag || '生涯规划', date: options.date || '', size: decodeURIComponent(options.size || '') }
       });
       wx.setNavigationBarTitle({ title: '全链条学业规划档案 · 原件' });
+      return;
+    }
+
+    /* ★ 学科学习规划报告 → 18 页扫描原件图片（与生涯规划一致，来自 CRM 学员档案原件） */
+    if (name.indexOf('学科学习规划') > -1 || tag.indexOf('学科规划') > -1) {
+      this.setData({
+        mode: mode,
+        isScan: true,
+        scanPages: careerScan.STUDY_PAGES,
+        scanTotal: 18,
+        file: { name: name, ext: ext, tag: tag || '学科规划', date: options.date || '', size: decodeURIComponent(options.size || '') }
+      });
+      wx.setNavigationBarTitle({ title: '学科学习规划报告 · 原件' });
       return;
     }
 
@@ -142,9 +157,28 @@ Page({
     });
   },
 
-  /* 转发给家长 */
+  /* 转发给家长（员工端） */
   onForward: function () {
     ui.toast('已生成分享卡片，可转发给家长');
+  },
+
+  /* 家长端：联系咨询师 / 联系规划师 / 转发报告 */
+  onContactConsultant: function () {
+    wx.showModal({
+      title: '联系咨询师',
+      content: '咨询师：杨守信\n电话：138****8000\n\n正式版将唤起拨号或企业微信会话。',
+      confirmText: '知道了', showCancel: false
+    });
+  },
+  onContactPlanner: function () {
+    wx.showModal({
+      title: '联系规划师',
+      content: '规划师：夏大勇\n电话：138****8000\n\n正式版将唤起拨号或企业微信会话。',
+      confirmText: '知道了', showCancel: false
+    });
+  },
+  onForwardReport: function () {
+    ui.toast('已生成报告分享卡片，可转发');
   },
 
   onShareAppMessage: function () {

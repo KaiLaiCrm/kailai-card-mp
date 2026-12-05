@@ -1,0 +1,158 @@
+/* ============================================================
+ * 报告详情 · 报告正文渲染
+ * ------------------------------------------------------------
+ * 不再展示「文件信息」表，直接渲染报告正文：
+ *   封面（标题/学生/元信息/编制单位）→ 目录 → 章节（段落/表格/备注）→ 页脚
+ *
+ * 数据：utils/report-content.js（选科分析报告为真实内容，8 章）
+ * 非选科类报告 → fallbackReport（提示可打开原件）
+ *
+ * 入参：name / ext / tag / date / size / mode
+ * ============================================================ */
+
+var content = require('../../../utils/report-content.js');
+var careerScan = require('../../../utils/career-scan-pages.js');
+var moreMod = require('../../../utils/report-contents-more.js');
+var ui = require('../../../utils/ui.js');
+
+/* 表格规范化：二维数组 → 带稳定 key 的对象，避免 wx:for 警告 */
+function normTable(t) {
+  if (!t || !t.head || !t.rows) return null;
+  return {
+    wide: t.head.length > 3,
+    head: t.head.map(function (h, i) { return { k: i, t: h }; }),
+    rows: t.rows.map(function (r, ri) {
+      return {
+        k: ri,
+        cells: r.map(function (c, ci) { return { k: ci, t: c }; })
+      };
+    })
+  };
+}
+
+/* 文档规范化 */
+function normDoc(doc) {
+  var out = {};
+  for (var k in doc) { if (doc.hasOwnProperty(k)) out[k] = doc[k]; }
+  /* MORE_REPORTS 用 sections → 转成 chapters 结构（与 H5 renderReport 一致） */
+  if (!doc.chapters && doc.sections && doc.sections.length) {
+    out.chapters = [{
+      no: '01', title: '', intro: '',
+      sections: doc.sections.map(function (x, i) {
+        return {
+          no: i + 1,
+          title: x.h || x.title || '',
+          paras: x.paras || [],
+          items: x.items || [],
+          note: x.text || x.note || '',
+          table: normTable(x.table)
+        };
+      })
+    }];
+    out.toc = out.toc || doc.sections.map(function (x) { return x.h || x.title || ''; });
+    out.title = out.title || doc.source || (out.kind + '报告');
+    out.student = out.student || '索承希';
+    out.metaLine = out.metaLine || doc.meta || '';
+    out.org = out.org || doc.source || '凯莱集团 · 学业规划中心';
+    out.footer = out.footer || doc.footer || '';
+    return out;
+  }
+  out.chapters = (doc.chapters || []).map(function (ch) {
+    return {
+      no: ch.no,
+      title: ch.title,
+      intro: ch.intro,
+      sections: (ch.sections || []).map(function (sec) {
+        return {
+          no: sec.no,
+          title: sec.title,
+          paras: sec.paras || [],
+          items: sec.items || [],
+          note: sec.note || '',
+          table: normTable(sec.table)
+        };
+      })
+    };
+  });
+  return out;
+}
+
+Page({
+  data: {
+    mode: 'parent',
+    isScan: false,
+    scanPages: [],
+    doc: null,
+    file: null,
+    chCount: 0
+  },
+
+  onLoad: function (options) {
+    var mode = options.mode === 'staff' ? 'staff' : 'parent';
+    var name = decodeURIComponent(options.name || '');
+    var tag = decodeURIComponent(options.tag || '');
+    var ext = options.ext || 'pdf';
+
+    /* ★ 扫描版全链条档案 → 逐页原件图片（与 H5 一致） */
+    if (name.indexOf('全链条学业规划档案') > -1 || tag.indexOf('生涯规划') > -1) {
+      this.setData({
+        mode: mode,
+        isScan: true,
+        scanPages: careerScan.CAREER_PAGES,
+        file: { name: name, ext: ext, tag: tag || '生涯规划', date: options.date || '', size: decodeURIComponent(options.size || '') }
+      });
+      wx.setNavigationBarTitle({ title: '全链条学业规划档案 · 原件' });
+      return;
+    }
+
+    /* ★ 统一真实正文：优先 MORE_REPORTS（11 份）→ 选科全文 → 兜底 */
+    var raw = moreMod.getMoreReport(name);
+    if (!raw && (tag.indexOf('选科') > -1 || name.indexOf('选科分析') > -1)) {
+      raw = content.XUANKE;
+    }
+    if (!raw) raw = content.fallbackReport(name, tag);
+
+    var doc = normDoc(raw);
+
+    wx.setNavigationBarTitle({ title: doc.kind || '报告' });
+
+    this.setData({
+      mode: mode,
+      doc: doc,
+      chCount: (doc.chapters || []).length,
+      file: {
+        name: name || doc.title,
+        ext: ext,
+        tag: tag || doc.kind,
+        date: options.date || '',
+        size: decodeURIComponent(options.size || '')
+      }
+    });
+  },
+
+  /* 打开原件（转 PDF 后 openDocument） */
+  onOpenFile: function () {
+    var f = this.data.file || {};
+    wx.showModal({
+      title: '打开原件',
+      content: '正式版将调用文件预览服务打开《' + (f.name || '') + '.' + (f.ext || 'pdf') +
+               '》。\n\n小程序内 docx/xlsx 需服务端转 PDF 后用 openDocument 打开。',
+      showCancel: false,
+      confirmText: '知道了'
+    });
+  },
+
+  /* 转发给家长 */
+  onForward: function () {
+    ui.toast('已生成分享卡片，可转发给家长');
+  },
+
+  onShareAppMessage: function () {
+    var d = this.data.doc || {};
+    return {
+      title: d.title || '报告',
+      path: '/pages/student/report/index?name=' + encodeURIComponent(d.title || '') +
+            '&tag=' + encodeURIComponent(d.kind || '') + '&ext=pdf'
+    };
+  }
+});

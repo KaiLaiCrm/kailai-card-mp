@@ -1,0 +1,90 @@
+<view class="page" wx:if="{{isScan}}">
+  <scroll-view class="scan-wrap" scroll-y>
+    <view class="scan-page" wx:for="{{scanPages}}" wx:for-item="src" wx:key="*this">
+      <view class="scan-pn">第 {{index + 1}} 页 / 22</view>
+      <image class="scan-img" src="{{src}}" mode="widthFix" />
+    </view>
+    <view class="scan-foot">原件共 22 页 · 与 CRM 档案一致</view>
+  </scroll-view>
+</view>
+
+<view class="page">
+
+  <!-- ============ 封面 ============ -->
+  <view class="cover">
+    <view class="cover-badge">{{doc.kind}}</view>
+    <view class="cover-title">{{doc.title}}</view>
+    <view class="cover-student" wx:if="{{doc.student}}">学生：{{doc.student}}</view>
+    <view class="cover-meta" wx:if="{{doc.metaLine}}">{{doc.metaLine}}</view>
+    <view class="cover-org">{{doc.org}}</view>
+  </view>
+
+  <!-- ============ 目录 ============ -->
+  <view class="toc" wx:if="{{doc.toc.length > 0}}">
+    <view class="toc-h">目录</view>
+    <view class="toc-item" wx:for="{{doc.toc}}" wx:key="*this">
+      <text class="toc-dot"></text>
+      <text class="toc-t">{{item}}</text>
+    </view>
+  </view>
+
+  <!-- ============ 正文 ============ -->
+  <view class="doc">
+    <view class="ch" wx:for="{{doc.chapters}}" wx:for-item="ch" wx:key="no">
+
+      <!-- 章标题 -->
+      <view class="ch-h">
+        <text class="ch-no">{{ch.no}}</text>
+        <text class="ch-title">{{ch.title}}</text>
+      </view>
+      <view class="ch-intro" wx:if="{{ch.intro}}">{{ch.intro}}</view>
+
+      <!-- 小节 -->
+      <view class="sec" wx:for="{{ch.sections}}" wx:for-item="sec" wx:key="no">
+        <view class="sec-h">{{sec.no}}　{{sec.title}}</view>
+
+        <!-- 段落 -->
+        <view class="para" wx:for="{{sec.paras}}" wx:for-item="p" wx:key="*this">{{p}}</view>
+
+        <!-- 要点列表 -->
+        <view class="li" wx:for="{{sec.items}}" wx:for-item="it" wx:key="*this">
+          <text class="li-dot"></text>
+          <text class="li-t">{{it}}</text>
+        </view>
+
+        <!-- 表格：≤3 列 → 网格 -->
+        <view class="tbl" wx:if="{{sec.table && !sec.table.wide}}">
+          <view class="trow th">
+            <view class="tcell" wx:for="{{sec.table.head}}" wx:for-item="h" wx:key="k">{{h.t}}</view>
+          </view>
+          <view class="trow" wx:for="{{sec.table.rows}}" wx:for-item="row" wx:key="k">
+            <view class="tcell" wx:for="{{row.cells}}" wx:for-item="c" wx:key="k">{{c.t}}</view>
+          </view>
+        </view>
+
+        <!-- 表格：>3 列 → 卡片式（窄屏更易读） -->
+        <view class="stack" wx:if="{{sec.table && sec.table.wide}}">
+          <view class="stk" wx:for="{{sec.table.rows}}" wx:for-item="row" wx:key="k">
+            <view class="stk-row" wx:for="{{row.cells}}" wx:for-item="c" wx:for-index="ci" wx:key="k">
+              <text class="stk-k">{{sec.table.head[ci].t}}</text>
+              <text class="stk-v">{{c.t}}</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 备注 -->
+        <view class="note" wx:if="{{sec.note}}">{{sec.note}}</view>
+      </view>
+    </view>
+
+    <!-- 页脚说明 -->
+    <view class="doc-foot" wx:if="{{doc.footer}}">{{doc.footer}}</view>
+  </view>
+
+  <!-- ============ 底部操作 ============ -->
+  <view class="bar">
+    <view class="bar-btn ghost" bindtap="onForward">转发给家长</view>
+    <view class="bar-btn primary" bindtap="onOpenFile">打开原件</view>
+  </view>
+
+</view>

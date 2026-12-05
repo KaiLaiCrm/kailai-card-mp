@@ -24,4 +24,26 @@ var PAGES = [
   '/images/career-scan/page22.jpg',
 ];
 /* H5 用 22 页，最后一张复用第 22 页 */
-module.exports = { CAREER_PAGES: PAGES, TOTAL: 22 };
+
+/* 学科学习规划报告 · 原件 18 页（来自 CRM 学员档案扫描原件，本地图片）*/
+var STUDY_PAGES = [
+  '/images/study-plan-scan/page-01.jpg',
+  '/images/study-plan-scan/page-02.jpg',
+  '/images/study-plan-scan/page-03.jpg',
+  '/images/study-plan-scan/page-04.jpg',
+  '/images/study-plan-scan/page-05.jpg',
+  '/images/study-plan-scan/page-06.jpg',
+  '/images/study-plan-scan/page-07.jpg',
+  '/images/study-plan-scan/page-08.jpg',
+  '/images/study-plan-scan/page-09.jpg',
+  '/images/study-plan-scan/page-10.jpg',
+  '/images/study-plan-scan/page-11.jpg',
+  '/images/study-plan-scan/page-12.jpg',
+  '/images/study-plan-scan/page-13.jpg',
+  '/images/study-plan-scan/page-14.jpg',
+  '/images/study-plan-scan/page-15.jpg',
+  '/images/study-plan-scan/page-16.jpg',
+  '/images/study-plan-scan/page-17.jpg',
+  '/images/study-plan-scan/page-18.jpg',
+];
+module.exports = { CAREER_PAGES: PAGES, TOTAL: 22, STUDY_PAGES: STUDY_PAGES, STUDY_TOTAL: 18 };
