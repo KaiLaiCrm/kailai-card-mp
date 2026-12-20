@@ -284,6 +284,74 @@ const CRM = {
   async todoMenu() {
     await this.req('staff', 'todo_menu');
     return DB.todo;
+  },
+  /* ============================================================
+   * 以下为 CRM 数字化迭代反哺小程序的新增能力（2026-12-13）
+   * 连接原则：调用链与既有方法一致（mock 走本地、live 走真实接口），
+   * 生产建议 token 由服务端代理，前端零改动。
+   * ============================================================ */
+
+  /** 教材库列表（adminapi/zz_crm/textbook?keyword=&stage=&subject=&page=&limit=） */
+  async getTextbooks(q = {}) {
+    const { keyword = '', stage = '', subject = '', grade = '', has_pdf = '', page = 1, limit = 20 } = q;
+    const params = { keyword, stage, subject, grade, has_pdf, page, limit: Math.min(limit, 100) };
+    const r = await this.req('admin', 'textbook', { params });
+    if (r && r._mock) return { list: [], count: 0, _mock: true };
+    return r && r.data ? r.data : r;
+  },
+
+  /** 教材库筛选项（学段/学科/年级/版本/出版社） */
+  async getTextbookOptions() {
+    const r = await this.req('admin', 'textbook_options');
+    if (r && r._mock) return { stage: [], subject: [], grade: [], version: [], publisher: [], _mock: true };
+    return r && r.data ? r.data : r;
+  },
+
+  /** 教材库统计（总数/PDF数/学科数） */
+  async getTextbookStat() {
+    const r = await this.req('admin', 'textbook_stat');
+    if (r && r._mock) return { total: 0, with_pdf: 0, subjects: 0, _mock: true };
+    return r && r.data ? r.data : r;
+  },
+
+  /** 教材详情（adminapi/zz_crm/textbook/:id） */
+  async getTextbook(id) {
+    const r = await this.req('admin', `textbook/${id}`);
+    if (r && r._mock) return null;
+    return r && r.data ? r.data : r;
+  },
+
+  /** 学员档案全量（api/zz_crm/student/:id）—— 小程序家长端/员工端共用 */
+  async getStudentArchive(studentId) {
+    const r = await this.req('staff', `student/${studentId}`);
+    if (r && r._mock) return null;
+    return r && r.data ? r.data : r;
+  },
+
+  /** 学员档案扩展记录（api/zz_crm/student_archive_records/:student_id）—— 生涯V7/统计V2 */
+  async getStudentArchiveRecords(studentId) {
+    const r = await this.req('staff', `student_archive_records/${studentId}`);
+    if (r && r._mock) return [];
+    return r && r.data ? r.data : r;
+  },
+
+  /** 知识树（api/zz_crm/study_tree/:student_id） */
+  async getStudyTree(studentId) {
+    const r = await this.req('staff', `study_tree/${studentId}`);
+    if (r && r._mock) return null;
+    return r && r.data ? r.data : r;
+  },
+
+  /** 掌握度总览（api/zz_crm/study_mastery/overview/:student_id）—— 含错题反向索引 */
+  async getMasteryOverview(studentId) {
+    const r = await this.req('staff', `study_mastery/overview/${studentId}`);
+    if (r && r._mock) return null;
+    return r && r.data ? r.data : r;
+  },
+
+  /** 标记考点掌握度（api/zz_crm/study_mastery/mark）—— 与错题本双向联动 */
+  async markMastery(payload) {
+    return this.req('staff', 'study_mastery/mark', { method: 'POST', body: payload });
   }
 };
 
