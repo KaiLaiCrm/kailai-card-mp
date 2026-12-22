@@ -11,8 +11,8 @@
 const CRM = {
   mode: 'mock',                 // 'mock' | 'live'
   cfg: {
-    adminBase: 'https://crm.changyiwangluo.asia/adminapi/zz_crm',
-    staffBase: 'https://crm.changyiwangluo.asia/api/zz_crm',
+    adminBase: 'https://crm.kailaijituan.cn/adminapi/zz_crm',
+    staffBase: 'https://crm.kailaijituan.cn/api/zz_crm',
     siteId: '100000',
     adminToken: '',             // GET /adminapi/login/site 换取
     staffToken: '',             // 浏览器 Cookie 里的 JWT，有效期仅 20–40 分钟

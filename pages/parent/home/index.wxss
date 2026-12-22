@@ -40,6 +40,7 @@ page {
 
 /* ---------- 学员卡 ---------- */
 .scard {
+  margin-top: 20rpx;
   background: linear-gradient(125deg, #2472BA 0%, #2E86C8 52%, #5AB430 128%);
   border-radius: 26rpx;
   padding: 26rpx 26rpx 22rpx;
@@ -198,3 +199,6 @@ page {
 /* 家长端 4 个子组件占满 flex 剩余高度（与 H5 同构） */
 parent-review,parent-volunteer,parent-thinktank,parent-mine{flex:1;min-height:0;display:flex;flex-direction:column}
 parent-tabbar{flex:none;display:block}
+
+/* live 实时标记（仅网关加载成功时显示） */
+.scard-live { margin-left: 10rpx; font-size: 20rpx; color: #7CFFB2; background: rgba(255,255,255,0.16); padding: 2rpx 12rpx; border-radius: 20rpx; }

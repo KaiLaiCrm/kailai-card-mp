@@ -53,7 +53,7 @@
 .vi-bar{position:absolute;left:28rpx;right:28rpx;bottom:44rpx;height:6rpx;border-radius:4rpx;background:rgba(255,255,255,.9);overflow:hidden}
 .vi-bfill{display:block;width:12%;height:100%;background:var(--brand)}
 .vi-time{position:absolute;left:28rpx;right:28rpx;bottom:14rpx;font-size:18rpx;color:#8A94A6}
-.vi-time text{float:right}
+.vi-time-r{float:right}
 .v-entries{display:flex;margin:24rpx 36rpx 0;background:#fff;border-radius:32rpx;padding:28rpx 8rpx;box-shadow:0 8rpx 32rpx rgba(36,40,50,.05)}
 .v-enty{flex:1;display:flex;flex-direction:column;align-items:center}
 .ve-ic{width:92rpx;height:92rpx;border-radius:26rpx;display:flex;align-items:center;justify-content:center;font-size:44rpx}

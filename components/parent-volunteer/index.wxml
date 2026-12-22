@@ -8,7 +8,7 @@
     <view class="vi-title">三分钟了解志愿填报</view>
     <view class="vi-cover"><view class="vi-ring">🎓</view><view class="vi-brand">凯莱 · 志愿规划</view>
       <view class="vi-bar"><view class="vi-bfill"></view></view>
-      <view class="vi-time">00:03 <text>02:36</text></view></view>
+      <view class="vi-time">00:03 <text class="vi-time-r">02:36</text></view></view>
   </view>
 
   <view class="v-entries">

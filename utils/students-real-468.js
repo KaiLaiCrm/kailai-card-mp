@@ -311,18 +311,18 @@ var REAL_468 = {
 
   /* ---------------- 输出中心 · 12 份报告（文档第十章，真实直链） ---------------- */
   reports: [
-    { id:'r1', cat:'升学方案', name:'索_黑龙江_本科_500分_史地政_东北_20261117122703.xlsx', ext:'xlsx', date:'2026-11-21', url:'https://crm.changyiwangluo.asia/upload/file/document/document/100000/202611/21/1795228691462702942cf63a2616f4d27ced9df1c4_local.xlsx' },
-    { id:'r2', cat:'志愿表', name:'索_黑龙江_本科_500分_史地政_戏剧类_20261125104647.xlsx', ext:'xlsx', date:'2026-11-26', url:'https://crm.changyiwangluo.asia/upload/file/document/document/100000/202611/26/179566160928207d150c4fdc801db5dc0cc2eb13f8_local.xlsx' },
-    { id:'r3', cat:'志愿表', name:'索_黑龙江_艺术类本科批_500分_史地政_导演类_20261125104630.xlsx', ext:'xlsx', date:'2026-11-26', url:'https://crm.changyiwangluo.asia/upload/file/document/document/100000/202611/26/17956616134fd5418ffd27c3dd8359133100ccef5c_local.xlsx' },
-    { id:'r4', cat:'志愿表', name:'索_黑龙江_艺术类本科批_500分_史地政_美术动画类_20261125104608.xlsx', ext:'xlsx', date:'2026-11-26', url:'https://crm.changyiwangluo.asia/upload/file/document/document/100000/202611/26/17956616173145d7e42320120e8dad889a83cf5dd9_local.xlsx' },
-    { id:'r5', cat:'选科报告', name:'索承希_选科分析报告_20261126.docx', ext:'docx', date:'2026-11-26', url:'https://crm.changyiwangluo.asia/upload/file/document/document/100000/202611/26/17956622427860a97bf1e78b5e5d9cb32dfe84bc3e_local.docx', hasContent:true },
-    { id:'r6', cat:'综评报告', name:'索承希_高中三年综评规划报告20261126.docx', ext:'docx', date:'2026-11-26', url:'https://crm.changyiwangluo.asia/upload/file/document/document/100000/202611/26/17956647767d360b55d686dc13511be88185d38f93_local.docx' },
-    { id:'r7', cat:'专业测评', name:'《专业定位测评-完整报告》_索_20261115153844.pdf', ext:'pdf', date:'2026-11-19', size:'2.4MB', url:'https://crm.changyiwangluo.asia/upload/file/document/document/100000/202611/19/1795055527e64a62e1f3401974d0dee21b9b03c426_local.pdf' },
-    { id:'r8', cat:'诊断', name:'校端-数学_X001IUGZ_高一期中考试测评-学科网.pdf', ext:'pdf', date:'2026-11-30', url:'https://crm.changyiwangluo.asia/upload/file/document/document/100000/202611/30/179601907290b0e45771e95355f1d52cafd47a265c_local.pdf' },
-    { id:'r9', cat:'诊断', name:'202611月高一上期中考试.pdf', ext:'pdf', date:'2026-12-01', url:'https://crm.changyiwangluo.asia/upload/file/document/document/100000/202612/01/1796098699602e4948b59d0cbe81bf9677a04193b7_local.pdf' },
-    { id:'r10', cat:'诊断', name:'20261128数学学科检测_数学测试卷.pdf', ext:'pdf', date:'2026-12-01', url:'https://crm.changyiwangluo.asia/upload/file/document/document/100000/202612/01/1796098746128368172ec51caf2714798f9ef1bbc0_local.pdf' },
-    { id:'r11', cat:'家长手册', name:'索承希家长行动手册-1203.pdf', ext:'pdf', date:'2026-12-03', size:'2.6MB·13页', url:'https://crm.changyiwangluo.asia/upload/file/document/document/100000/202612/03/1796307111a9a397d49374a8b930f3635a1b59ca7e_local.pdf' },
-    { id:'r12', cat:'学科规划', name:'索承希学科学习规划报告-1203.pdf', ext:'pdf', date:'2026-12-03', size:'4.3MB·18页', url:'https://crm.changyiwangluo.asia/upload/file/document/document/100000/202612/03/17963071173f25dd20b5cf1821f715f912cff345ad_local.pdf' }
+    { id:'r1', cat:'升学方案', name:'索_黑龙江_本科_500分_史地政_东北_20261117122703.xlsx', ext:'xlsx', date:'2026-11-21', url:'https://crm.kailaijituan.cn/upload/file/document/document/100000/202611/21/1795228691462702942cf63a2616f4d27ced9df1c4_local.xlsx' },
+    { id:'r2', cat:'志愿表', name:'索_黑龙江_本科_500分_史地政_戏剧类_20261125104647.xlsx', ext:'xlsx', date:'2026-11-26', url:'https://crm.kailaijituan.cn/upload/file/document/document/100000/202611/26/179566160928207d150c4fdc801db5dc0cc2eb13f8_local.xlsx' },
+    { id:'r3', cat:'志愿表', name:'索_黑龙江_艺术类本科批_500分_史地政_导演类_20261125104630.xlsx', ext:'xlsx', date:'2026-11-26', url:'https://crm.kailaijituan.cn/upload/file/document/document/100000/202611/26/17956616134fd5418ffd27c3dd8359133100ccef5c_local.xlsx' },
+    { id:'r4', cat:'志愿表', name:'索_黑龙江_艺术类本科批_500分_史地政_美术动画类_20261125104608.xlsx', ext:'xlsx', date:'2026-11-26', url:'https://crm.kailaijituan.cn/upload/file/document/document/100000/202611/26/17956616173145d7e42320120e8dad889a83cf5dd9_local.xlsx' },
+    { id:'r5', cat:'选科报告', name:'索承希_选科分析报告_20261126.docx', ext:'docx', date:'2026-11-26', url:'https://crm.kailaijituan.cn/upload/file/document/document/100000/202611/26/17956622427860a97bf1e78b5e5d9cb32dfe84bc3e_local.docx', hasContent:true },
+    { id:'r6', cat:'综评报告', name:'索承希_高中三年综评规划报告20261126.docx', ext:'docx', date:'2026-11-26', url:'https://crm.kailaijituan.cn/upload/file/document/document/100000/202611/26/17956647767d360b55d686dc13511be88185d38f93_local.docx' },
+    { id:'r7', cat:'专业测评', name:'《专业定位测评-完整报告》_索_20261115153844.pdf', ext:'pdf', date:'2026-11-19', size:'2.4MB', url:'https://crm.kailaijituan.cn/upload/file/document/document/100000/202611/19/1795055527e64a62e1f3401974d0dee21b9b03c426_local.pdf' },
+    { id:'r8', cat:'诊断', name:'校端-数学_X001IUGZ_高一期中考试测评-学科网.pdf', ext:'pdf', date:'2026-11-30', url:'https://crm.kailaijituan.cn/upload/file/document/document/100000/202611/30/179601907290b0e45771e95355f1d52cafd47a265c_local.pdf' },
+    { id:'r9', cat:'诊断', name:'202611月高一上期中考试.pdf', ext:'pdf', date:'2026-12-01', url:'https://crm.kailaijituan.cn/upload/file/document/document/100000/202612/01/1796098699602e4948b59d0cbe81bf9677a04193b7_local.pdf' },
+    { id:'r10', cat:'诊断', name:'20261128数学学科检测_数学测试卷.pdf', ext:'pdf', date:'2026-12-01', url:'https://crm.kailaijituan.cn/upload/file/document/document/100000/202612/01/1796098746128368172ec51caf2714798f9ef1bbc0_local.pdf' },
+    { id:'r11', cat:'家长手册', name:'索承希家长行动手册-1203.pdf', ext:'pdf', date:'2026-12-03', size:'2.6MB·13页', url:'https://crm.kailaijituan.cn/upload/file/document/document/100000/202612/03/1796307111a9a397d49374a8b930f3635a1b59ca7e_local.pdf' },
+    { id:'r12', cat:'学科规划', name:'索承希学科学习规划报告-1203.pdf', ext:'pdf', date:'2026-12-03', size:'4.3MB·18页', url:'https://crm.kailaijituan.cn/upload/file/document/document/100000/202612/03/17963071173f25dd20b5cf1821f715f912cff345ad_local.pdf' }
   ],
 
   /* ---------------- 知识点掌握度（文档第十一章，仅 1 条） ---------------- */

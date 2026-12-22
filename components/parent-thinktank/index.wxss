@@ -44,7 +44,7 @@
 .note{margin-top:22rpx;padding:22rpx;background:#FFFBF0;border-left:8rpx solid #FFB020;border-radius:16rpx;font-size:22rpx;color:#6B5A2E;line-height:1.8}
 .top-search{display:flex;align-items:center;gap:24rpx;padding:28rpx 36rpx}
 .search{display:flex;align-items:center;flex:1;height:80rpx;border-radius:40rpx;background:#EFEDEA;padding:0 32rpx;gap:16rpx}
-.search input{flex:1;font-size:26rpx;color:var(--ink)}
+.search-input{flex:1;font-size:26rpx;color:var(--ink)}
 .muted{color:var(--t3)}
 .cp-btn{margin-top:28rpx;height:76rpx;line-height:76rpx;text-align:center;border-radius:38rpx;
   background:var(--brand-l);color:var(--brand);font-size:26rpx;font-weight:700}

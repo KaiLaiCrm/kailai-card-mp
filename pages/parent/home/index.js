@@ -15,6 +15,7 @@ var mock = require('../../../utils/students-mock.js');
 var realMod = require('../../../utils/students-real-468.js');
 var extraMod = require('../../../utils/students-extra.js');
 var ui = require('../../../utils/ui.js');
+var mpLive = require('../../../utils/mp-live.js');
 
 var STANDARD = {};
 (mock.BLOCK_DEF || []).forEach(function (b) { STANDARD[b.key] = b.expect || 0; });
@@ -85,7 +86,8 @@ Page({
     planStage: '',
     planStageLabel: '',
     noticeText: '',
-    noticeDate: ''
+    noticeDate: '',
+    liveTag: ''
   },
 
   onTabChange: function (e) {
@@ -141,6 +143,38 @@ Page({
       planStageLabel: planLabel,
       noticeText: '12 月月考后复评学业板块，规划师将同步选科建议',
       noticeDate: '更新于 12/01'
+    });
+
+    /* ★ live 模式：优先从服务端只读网关拉 CRM 实时档案，失败自动降级本地快照 */
+    this.loadLive();
+  },
+
+  loadLive: function () {
+    var self = this;
+    mpLive.getStudent().then(function (d) {
+      if (!d || !d.name) return;
+      var stageName = d.grade || '';
+      var planStage = '高一', planLabel = '选科决策期';
+      if (stageName.indexOf('高二') > -1) { planStage = '高二'; planLabel = '综评积累期'; }
+      else if (stageName.indexOf('高三') > -1) { planStage = '高三'; planLabel = '志愿冲刺期'; }
+      self.setData({
+        student: {
+          id: d.id,
+          name: d.name,
+          initial: (d.name || '').charAt(0),
+          gender: d.gender,
+          year: d.examYear + '届',
+          school: d.school,
+          stage: stageName,
+          stageYear: ''
+        },
+        planStage: planStage,
+        planStageLabel: planLabel,
+        liveTag: '实时'
+      });
+      console.log('[MP-LIVE] 已从 CRM 网关加载学员:', d.name, 'id=', d.id, 'update=', d._updateTime);
+    }).catch(function (e) {
+      console.warn('[MP-LIVE] 网关不可用，降级本地快照:', (e && e.message) || e);
     });
   },
 

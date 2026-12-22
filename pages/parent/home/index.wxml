@@ -2,21 +2,12 @@
   <view wx:if="{{view === 'home'}}" class="viewwrap">
     <scroll-view class="scroll-area" scroll-y>
 
-  <!-- 顶部：品牌（家长端不展示身份切换/副标题） -->
-  <view class="topbar">
-    <view class="tb-left">
-      <view class="tb-logo">K</view>
-      <view>
-        <view class="tb-brand">凯莱集团</view>
-      </view>
-    </view>
-  </view>
-
   <!-- ============ 学员卡（对应微卡工卡） ============ -->
   <view class="scard" bindtap="goArchive">
     <view class="scard-head">
       <text class="scard-org">凯莱教育 · 学业规划中心</text>
       <text class="scard-badge">家长</text>
+      <text wx:if="{{liveTag}}" class="scard-live">● {{liveTag}}</text>
     </view>
 
     <view class="scard-body">

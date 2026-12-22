@@ -5,7 +5,7 @@
     <view class="tb-parent">智库</view></view>
 
   <view class="top-search"><view class="search"><text>🔍</text>
-    <input placeholder="搜索院校名称" value="{{kw}}" bindinput="onKw" confirm-type="search" /></view></view>
+    <input class="search-input" placeholder="搜索院校名称" value="{{kw}}" bindinput="onKw" confirm-type="search" /></view></view>
 
   <view class="pt-subtabs" style="margin:0 36rpx">
     <view class="pt-st {{src == 'shr' ? 'pt-st-on' : ''}}" data-k="shr" bindtap="onSrc">软科中国大学排名</view>
