@@ -21,10 +21,16 @@ App({
     adapter.CRM.mode = this.globalData.crmMode;
 
     /* 云开发：只有 utils/config.js 里填了 cloudEnv 才初始化。
-       未开通云开发时这段是惰性的，不影响任何现有功能。 */
+       多端应用模式必须显式传云环境所属的小程序 AppID（不是多端应用 AppID），
+       否则报 -601002；小程序模式下传同 AppID 亦兼容。 */
     if (config.cloudEnv && wx.cloud) {
       try {
-        wx.cloud.init({ env: config.cloudEnv, traceUser: true });
+        wx.cloud.init({
+          appid: 'wx1ea0362b9f684a76',
+          env: config.cloudEnv,
+          envid: config.cloudEnv,
+          traceUser: true
+        });
       } catch (e) {
         /* 云环境不可用 → 埋点自动降级为「只落本机」，不阻断页面 */
       }

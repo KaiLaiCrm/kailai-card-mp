@@ -31,13 +31,28 @@ function req(url, header, timeout) {
 
 function wxLogin() {
   return new Promise(function (resolve, reject) {
-    wx.login({
-      success: function (r) {
-        if (r && r.code) resolve(r.code);
-        else reject(new Error('wx.login no code'));
-      },
-      fail: function (e) { reject(e); }
-    });
+    function fallbackLogin() {
+      wx.login({
+        success: function (r) {
+          if (r && r.code) resolve(r.code);
+          else reject(new Error('wx.login no code'));
+        },
+        fail: function (e) { reject(e); }
+      });
+    }
+    /* 多端应用（App）模式下 wx.login 不可用，需用 wx.getMiniProgramCode；
+       其 code 同样可由网关 /auth/session 走 jscode2session 换取 openid。 */
+    if (typeof wx.getMiniProgramCode === 'function') {
+      wx.getMiniProgramCode({
+        success: function (r) {
+          if (r && r.code) resolve(r.code);
+          else fallbackLogin();
+        },
+        fail: function () { fallbackLogin(); }
+      });
+      return;
+    }
+    fallbackLogin();
   });
 }
 
