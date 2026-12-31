@@ -248,8 +248,8 @@ page {
   border-radius: var(--r); padding: 14px 0; box-shadow: var(--shadow);
 }
 .hero-stats .hs { flex: 1; text-align: center; position: relative; }
-.hero-stats .hs:not(:last-child)::after {
-  content: ''; position: absolute; right: 0; top: 6px; height: 26px; width: 1px; background: var(--line);
+.hero-stats .hs + .hs::before {
+  content: ''; position: absolute; left: 0; top: 6px; height: 26px; width: 1px; background: var(--line);
 }
 .hero-stats .n { font-size: 18px; font-weight: 700; color: var(--t1); }
 .hero-stats .l { font-size: 11px; color: var(--t3); margin-top: 3px; }
