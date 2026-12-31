@@ -554,7 +554,7 @@ page {
   font-size: 15px; cursor: pointer; color: var(--t2);
 }
 .modal .mf .ok { color: var(--brand); font-weight: 600; }
-.modal .mf > :not(:last-child) { border-right: 1px solid var(--line); }
+.modal .mf > view:first-child { border-right: 1px solid var(--line); }
 
 /* ---------- 页面切换视角 ---------- */
 .view-switch {
