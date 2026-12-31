@@ -1,5 +1,15 @@
 <view class="page">
-  <view wx:if="{{view === 'home'}}" class="viewwrap">
+  <!-- ============ 未绑定/加载失败：空状态，不展示任何静态快照 ============ -->
+  <view wx:if="{{view === 'home' && empty}}" class="empty-wrap">
+    <view class="empty-card">
+      <view class="empty-ico">🎓</view>
+      <view class="empty-title">{{emptyText}}</view>
+      <view class="empty-sub">绑定后即可查看孩子的学业档案、报告与规划服务</view>
+      <button class="empty-btn" bindtap="goBind">去绑定学员</button>
+    </view>
+  </view>
+
+  <view wx:if="{{view === 'home' && !empty}}" class="viewwrap">
     <scroll-view class="scroll-area" scroll-y>
 
   <!-- ============ 学员卡（对应微卡工卡） ============ -->

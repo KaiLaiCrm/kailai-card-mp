@@ -202,3 +202,12 @@ parent-tabbar{flex:none;display:block}
 
 /* live 实时标记（仅网关加载成功时显示） */
 .scard-live { margin-left: 10rpx; font-size: 20rpx; color: #7CFFB2; background: rgba(255,255,255,0.16); padding: 2rpx 12rpx; border-radius: 20rpx; }
+
+/* 未绑定 / 加载失败空状态 */
+.empty-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 60rpx 40rpx; box-sizing: border-box; }
+.empty-card { width: 100%; max-width: 560rpx; background: #FFFFFF; border-radius: 24rpx; padding: 56rpx 36rpx; text-align: center; box-shadow: 0 6rpx 24rpx rgba(31, 41, 55, 0.06); }
+.empty-ico { font-size: 84rpx; line-height: 1.2; }
+.empty-title { margin-top: 20rpx; font-size: 32rpx; font-weight: 600; color: #1F2937; }
+.empty-sub { margin-top: 12rpx; font-size: 24rpx; color: #6B7280; line-height: 1.6; }
+.empty-btn { margin-top: 36rpx; background: #2B7FFF; color: #FFFFFF; border-radius: 16rpx; font-size: 28rpx; padding: 20rpx 0; }
+.empty-btn::after { border: none; }

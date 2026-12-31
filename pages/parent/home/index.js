@@ -16,6 +16,8 @@ var realMod = require('../../../utils/students-real-468.js');
 var extraMod = require('../../../utils/students-extra.js');
 var ui = require('../../../utils/ui.js');
 var mpLive = require('../../../utils/mp-live.js');
+var config = require('../../../utils/config.js');
+var platform = require('../../../utils/platform.js');
 
 var STANDARD = {};
 (mock.BLOCK_DEF || []).forEach(function (b) { STANDARD[b.key] = b.expect || 0; });
@@ -87,7 +89,9 @@ Page({
     planStageLabel: '',
     noticeText: '',
     noticeDate: '',
-    liveTag: ''
+    liveTag: '',
+    empty: false,
+    emptyText: ''
   },
 
   onTabChange: function (e) {
@@ -103,10 +107,32 @@ Page({
   },
 
   onLoad: function () {
+    var self = this;
+    var allowMock = !!config.mockSnapshot && platform.envVersion() === 'develop';
+    var sess = mpLive.cachedSession();
+    if (sess && (sess.role === 'staff' || sess.role === 'admin')) {
+      wx.reLaunch({ url: '/pages/card/index' });
+      return;
+    }
+    if (allowMock) {
+      /* 仅 develop + mockSnapshot 开启时展示本地演示快照 */
+      this.renderSnapshot();
+      this.loadLive();
+      return;
+    }
+    /* 正式形态：先确认会话，再只渲染 CRM 实时数据；未绑定/失败显示空状态 */
+    mpLive.ensureSession(false).then(function () {
+      self.loadLive();
+    }).catch(function (e) {
+      self.showEmpty(e);
+    });
+  },
+
+  renderSnapshot: function () {
     /* ★ 真实数据 student_id=468（CRM 交付文档快照 2026-12-03 22:40） */
     var real = realMod.getRealStudent(468);
     var stu = real || (mock.STUDENTS || [])[0];
-    if (!stu) { ui.toast('暂无绑定学员'); return; }
+    if (!stu) { this.showEmpty(); return; }
 
     var extra = real ? null : extraMod.getExtra(stu.id);
     var st = (stu.stages && stu.stages[0]) || {};
@@ -126,6 +152,8 @@ Page({
     else if (stageName.indexOf('高三') > -1) { planStage = '高三'; planLabel = '志愿冲刺期'; }
 
     this.setData({
+      empty: false,
+      emptyText: '',
       student: {
         id: stu.id,
         name: stu.name,
@@ -144,26 +172,39 @@ Page({
       noticeText: '12 月月考后复评学业板块，规划师将同步选科建议',
       noticeDate: '更新于 12/01'
     });
+  },
 
-    /* ★ live 模式：优先从服务端只读网关拉 CRM 实时档案，失败自动降级本地快照 */
-    this.loadLive();
+  showEmpty: function (e) {
+    var text = '绑定学员后即可查看档案';
+    if (e && e.code === 403) text = '尚未绑定学员，请先完成绑定';
+    else if (e && e.code && e.code !== 403) text = '暂时无法加载学员数据，请稍后重试';
+    this.setData({
+      empty: true, emptyText: text, student: null,
+      pct: 0, reportCount: 0, noticeCount: 0, noticeText: '', noticeDate: '', liveTag: ''
+    });
+  },
+
+  goBind: function () {
+    wx.reLaunch({ url: '/pages/bind/index' });
   },
 
   loadLive: function () {
     var self = this;
     mpLive.getStudent().then(function (d) {
-      if (!d || !d.name) return;
+      if (!d || !d.name) { self.showEmpty(); return; }
       var stageName = d.grade || '';
       var planStage = '高一', planLabel = '选科决策期';
       if (stageName.indexOf('高二') > -1) { planStage = '高二'; planLabel = '综评积累期'; }
       else if (stageName.indexOf('高三') > -1) { planStage = '高三'; planLabel = '志愿冲刺期'; }
       self.setData({
+        empty: false,
+        emptyText: '',
         student: {
           id: d.id,
           name: d.name,
           initial: (d.name || '').charAt(0),
           gender: d.gender,
-          year: d.examYear + '届',
+          year: (d.examYear || '') + '届',
           school: d.school,
           stage: stageName,
           stageYear: ''
@@ -174,7 +215,8 @@ Page({
       });
       console.log('[MP-LIVE] 已从 CRM 网关加载学员:', d.name, 'id=', d.id, 'update=', d._updateTime);
     }).catch(function (e) {
-      console.warn('[MP-LIVE] 网关不可用，降级本地快照:', (e && e.message) || e);
+      console.warn('[MP-LIVE] 网关不可用:', (e && e.message) || e);
+      if (!(!!config.mockSnapshot && platform.envVersion() === 'develop')) self.showEmpty(e);
     });
   },
 

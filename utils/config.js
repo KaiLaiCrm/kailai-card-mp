@@ -21,6 +21,9 @@ module.exports = {
   /* 自建上报接口（与 cloudEnv 二选一，cloudEnv 优先）；留空 = 不发请求 */
   endpoint: '',
 
+  /* 是否允许 develop 环境展示本地演示快照（索承希 468）；默认关闭，生产/体验版恒为关闭 */
+  mockSnapshot: false,
+
   /* 上报数据里带的版本号，方便区分批次 */
-  appVersion: '0.1.6'
+  appVersion: '0.2.0'
 };

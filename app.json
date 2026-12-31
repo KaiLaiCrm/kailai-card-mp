@@ -1,5 +1,6 @@
 {
   "pages": [
+    "pages/bind/index",
     "pages/parent/home/index",
     "pages/card/index",
     "pages/promote/index",

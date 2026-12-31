@@ -42,6 +42,14 @@ const CRM = {
       return { _mock: true, url };
     }
 
+    /* 生产/体验版禁止前端直连 CRM（token 不落前端）；数据统一走 utils/mp-live.js 网关 */
+    try {
+      var envVersion = (wx.getAccountInfoSync && wx.getAccountInfoSync().miniProgram.envVersion) || 'release';
+      if (envVersion !== 'develop') {
+        return Promise.reject(new Error('crm-adapter direct live disabled; use utils/mp-live.js gateway'));
+      }
+    } catch (e) {}
+
     try {
       const headers = { 'Content-Type': 'application/json', 'Site-Id': this.cfg.siteId };
       headers[scope === 'admin' ? 'token' : 'Authorization'] =
