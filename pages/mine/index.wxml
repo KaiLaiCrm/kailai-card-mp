@@ -75,7 +75,7 @@
   <!-- 页脚 -->
   <view class="card" style="text-align:center;padding:18px 14px">
     <view style="font-size:13px;color:var(--t2);line-height:1.7">凯莱教育 · 咨询师智能名片</view>
-    <view class="muted" style="margin-top:4px">数据与 CRM 实时同步</view>
+    <view class="muted" style="margin-top:4px">CRM 数据按系统同步状态更新</view>
   </view>
 
   <view style="height:8px"></view>

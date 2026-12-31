@@ -134,7 +134,7 @@
 
     <!-- 集团动态 -->
     <block wx:elif="{{cardTab==='news'}}">
-      <view class="muted news-tip">凯莱教育公众号 / 官网 / 公开报道 · 2026-09 核实</view>
+      <view class="muted news-tip">凯莱教育公众号 / 官网 / 公开报道</view>
       <view class="card">
         <view wx:for="{{newsList}}" wx:key="id" class="news-item" bindtap="onDetail" data-page="news" data-id="{{item.id}}">
           <view class="row between" style="margin-bottom:6px">

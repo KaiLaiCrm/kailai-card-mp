@@ -40,9 +40,12 @@ Page({
     modalBody: '',
     modalOk: '确认',
     live: false,
+    loadError: false,
+    sourceMode: 'loading',
     remote: [],
-    remoteTotals: { priv: 0, pub: 0, all: 0 },
-    writeEnabled: false
+    remoteTotals: { priv: null, pub: null, all: null },
+    writeEnabled: false,
+    funnelIsDemo: true
   },
 
   onLoad: function () {
@@ -54,41 +57,48 @@ Page({
     this.loadLive();
   },
 
-  /* 员工端真实数据：仅 staff 角色且网关可用时启用，失败保留 mock 并提示 */
+  /* 员工端真实数据：无员工会话时明确进入演示态，网关失败显示错误态 */
   loadLive: function () {
     var self = this;
+    var requestId = (this._requestId || 0) + 1;
+    this._requestId = requestId;
     var sess = mpLive.cachedSession();
-    if (!sess || (sess.role !== 'staff' && sess.role !== 'admin')) return;
+    if (!sess || (sess.role !== 'staff' && sess.role !== 'admin')) {
+      this.setData({ sourceMode: 'demo', live: false, loadError: false, remote: [] });
+      this.refresh();
+      return;
+    }
+    this.setData({ sourceMode: 'loading', live: false, loadError: false, remote: [] });
+    this.refresh();
     var params = 'page=1&limit=100';
     var seaView = this.data.seaView;
     if (seaView === 'private') params += '&is_seas=0';
     else if (seaView === 'public') params += '&is_seas=1';
     if (this.data.statusFilter) params += '&status_id=' + this.data.statusFilter;
     mpLive.get('customer?' + params).then(function (d) {
+      if (requestId !== self._requestId) return;
       var rows = (d && d.data) || [];
-      self.setData({ live: true, remote: rows, writeEnabled: !!getApp().globalData.writeEnabled });
+      self.setData({ live: true, loadError: false, sourceMode: 'live', remote: rows, writeEnabled: !!getApp().globalData.writeEnabled });
       self.refresh();
-      /* 三个视图计数（轻量 total 查询，只取一次） */
-      if (!self._totalsLoaded) {
-        self._totalsLoaded = true;
-        Promise.all([
-          mpLive.get('customer?page=1&limit=1&is_seas=0').catch(function () { return {}; }),
-          mpLive.get('customer?page=1&limit=1&is_seas=1').catch(function () { return {}; }),
-          mpLive.get('customer?page=1&limit=1').catch(function () { return {}; })
-        ]).then(function (arr) {
-          self.setData({
-            remoteTotals: {
-              priv: Number((arr[0] && arr[0].total) || 0),
-              pub: Number((arr[1] && arr[1].total) || 0),
-              all: Number((arr[2] && arr[2].total) || 0)
-            }
-          });
-          self.refresh();
-        });
-      }
+      /* Failed totals stay unknown instead of appearing as zero. */
+      Promise.all([
+        mpLive.get('customer?page=1&limit=1&is_seas=0').catch(function () { return null; }),
+        mpLive.get('customer?page=1&limit=1&is_seas=1').catch(function () { return null; }),
+        mpLive.get('customer?page=1&limit=1').catch(function () { return null; })
+      ]).then(function (arr) {
+        if (requestId !== self._requestId) return;
+        function total(result) {
+          if (!result || result.total === undefined || result.total === null || result.total === '') return null;
+          var value = Number(result.total);
+          return isNaN(value) ? null : value;
+        }
+        self.setData({ remoteTotals: { priv: total(arr[0]), pub: total(arr[1]), all: total(arr[2]) } });
+        self.refresh();
+      });
     }).catch(function () {
-      /* 无权限/离线：保持 mock 数据，不打断页面 */
-      self.setData({ live: false });
+      if (requestId !== self._requestId) return;
+      /* live 请求失败时不降级显示 mock 客户，避免误操作 */
+      self.setData({ live: false, loadError: true, sourceMode: 'error', remote: [] });
       self.refresh();
     });
   },
@@ -118,7 +128,8 @@ Page({
     var statusFilter = this.data.statusFilter;
     var selected = this.data.selected;
 
-    var source = (this.data.live && this.data.remote && this.data.remote.length >= 0) ? this.data.remote : DB.customers;
+    var sourceMode = this.data.sourceMode;
+    var source = sourceMode === 'live' ? (this.data.remote || []) : (sourceMode === 'demo' ? DB.customers : []);
     var list = source.filter(function (c) {
       if (seaView === 'private' && c.is_seas !== 0) return false;
       if (seaView === 'public' && c.is_seas !== 1) return false;
@@ -130,27 +141,30 @@ Page({
       return copyWith(c, { _sel: selected.indexOf(c.customer_id) > -1 });
     });
 
-    var priv = 0, pub = 0, all = source.length;
-    if (this.data.live) {
-      var t = this.data.remoteTotals || {};
-      priv = t.priv || 0; pub = t.pub || 0; all = t.all || 0;
-    } else {
-      DB.customers.forEach(function (c) { if (c.is_seas === 0) priv++; else pub++; });
+    var totals = { priv: null, pub: null, all: null };
+    if (sourceMode === 'live') {
+      totals = this.data.remoteTotals || totals;
+    } else if (sourceMode === 'demo') {
+      DB.customers.forEach(function (c) { if (c.is_seas === 0) totals.priv++; else totals.pub++; });
+      totals.all = DB.customers.length;
     }
+    var visibleIds = list.map(function (c) { return c.customer_id; });
+    selected = selected.filter(function (id) { return visibleIds.indexOf(id) > -1; });
 
     this.setData({
-      list: list,
+      list: list.map(function (c) { return copyWith(c, { _sel: selected.indexOf(c.customer_id) > -1 }); }),
+      selected: selected,
       selectedCount: selected.length,
       views: [
-        { key: 'private', name: '私海', count: priv },
-        { key: 'public', name: '公海', count: pub },
-        { key: 'all', name: '全部', count: all }
+        { key: 'private', name: '私海', count: totals.priv },
+        { key: 'public', name: '公海', count: totals.pub },
+        { key: 'all', name: '全部', count: totals.all }
       ]
     });
   },
 
   onSeaView: function (e) {
-    this.setData({ seaView: e.currentTarget.dataset.key, selected: [], selectMode: false });
+    this.setData({ seaView: e.currentTarget.dataset.key });
     this.refresh();
     if (this.data.live) this.loadLive();
   },
@@ -173,7 +187,9 @@ Page({
   },
 
   onToggle: function (e) {
+    if (!this.data.selectMode || this.data.sourceMode === 'loading' || this.data.sourceMode === 'error') return;
     var id = e.detail.id;
+    if (!this.data.list.some(function (c) { return c.customer_id === id; })) return;
     var sel = this.data.selected.slice();
     var i = sel.indexOf(id);
     if (i > -1) sel.splice(i, 1); else sel.push(id);
@@ -182,13 +198,20 @@ Page({
   },
 
   onSelectAll: function () {
+    if (!this.data.selectMode || this.data.sourceMode === 'loading' || this.data.sourceMode === 'error') return;
     var ids = this.data.list.map(function (c) { return c.customer_id; });
-    var allOn = ids.length > 0 && this.data.selected.length === ids.length;
-    this.setData({ selected: allOn ? [] : ids });
+    var allOn = ids.length > 0 && ids.every(function (id) { return this.data.selected.indexOf(id) > -1; }, this);
+    var selected = allOn ? this.data.selected.filter(function (id) { return ids.indexOf(id) < 0; }) : ids;
+    this.setData({ selected: selected });
     this.refresh();
   },
 
   onBatch: function () {
+    if (!this.data.selectMode || !this.data.live || this.data.sourceMode !== 'live' || !this.data.selected.length) return;
+    var visibleIds = this.data.list.map(function (c) { return c.customer_id; });
+    var selection = this.data.selected.filter(function (id) { return visibleIds.indexOf(id) > -1; });
+    if (!selection.length) return;
+    this.setData({ selected: selection });
     var isPublic = this.data.seaView === 'public';
     this.setData({
       sheetVisible: true,
@@ -216,9 +239,10 @@ Page({
   onModalConfirm: function () {
     this.setData({ modalVisible: false });
     var self = this;
-    var selected = this.data.selected;
+    var visibleIds = this.data.list.map(function (c) { return c.customer_id; });
+    var selected = this.data.selected.filter(function (id) { return visibleIds.indexOf(id) > -1; });
     if (!selected.length) return;
-    if (!this.data.live || !this.data.writeEnabled) {
+    if (!this.data.live || this.data.sourceMode !== 'live' || !this.data.writeEnabled) {
       ui.toast('写操作未开启（灰度中），当前仅本地演示');
       return;
     }

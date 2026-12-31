@@ -1,11 +1,12 @@
 /* 家长端 · 志愿填报（与 H5 renderVolunteer 同源） */
 var pv = require('../../../utils/parent-view-data.js');
 Page({
-  data: { reports: [], paths: [], scores: {}, year: '', entries: [] },
+  data: { reports: [], paths: [], scores: {}, year: '', entries: [], available: false, demo: false },
   onLoad: function () {
-    var x = pv.buildAll();
+    var that = this;
+    pv.buildAll().then(function (x) {
     var r0 = x.volunteer.reports[0] || {};
-    this.setData({
+    that.setData({
       reports: x.volunteer.reports,
       paths: x.volunteer.paths,
       scores: x.volunteer.scores,
@@ -16,7 +17,10 @@ Page({
         { ic: '📈', t: '录取难度', k: 'edu', bg: '#FFF3E6' },
         { ic: '📋', t: '志愿方案', k: 'plan', bg: '#F3EEFB' }
       ],
-      firstReport: { name: r0.name || '', ext: r0.ext || '', tag: r0.tag || '' }
+      firstReport: { name: r0.name || '', ext: r0.ext || '', tag: r0.tag || '' },
+      available: x.available,
+      demo: x.source === 'demo'
+    });
     });
   },
   onEntry: function (e) {
@@ -24,6 +28,7 @@ Page({
     var that = this;
     if (k === 'report') {
       var r = this.data.firstReport;
+      if (!this.data.demo) { wx.showToast({ title: '报告详情暂不可用', icon: 'none' }); return; }
       if (!r.name) { wx.showToast({ title: '暂无选科报告', icon: 'none' }); return; }
       wx.navigateTo({ url: '/pages/student/report/index?mode=parent&name=' + encodeURIComponent(r.name) + '&tag=' + encodeURIComponent(r.tag) + '&ext=' + (r.ext || 'docx') });
     } else if (k === 'thinktank') {
@@ -35,6 +40,7 @@ Page({
     }
   },
   openReport: function (e) {
+    if (!this.data.demo) { wx.showToast({ title: '报告详情暂不可用', icon: 'none' }); return; }
     var d = e.currentTarget.dataset;
     wx.navigateTo({ url: '/pages/student/report/index?mode=parent&name=' + encodeURIComponent(d.n) + '&tag=' + encodeURIComponent(d.t) + '&ext=' + (d.ext || 'docx') });
   },

@@ -41,7 +41,7 @@ function rateTone(done, pct) {
 
 /* 菜单文案：去掉 staff_id 与「字段映射表」等内部信息 */
 var MENU_TEXT = {
-  mn1: { name: 'CRM 账号绑定', desc: '已连接 · 数据每日同步' },
+  mn1: { name: 'CRM 账号绑定', desc: '查看当前账号连接状态' },
   mn2: { name: '学员档案', desc: '60 条 · 销售阶段可编辑' },
   mn4: { name: '跟进记录', desc: '支持电话 / 微信 / 企微三类' },
   mn6: { name: '业绩报表', desc: '日 / 周 / 月 · 薪资达成比' },

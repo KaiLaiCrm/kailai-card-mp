@@ -38,6 +38,8 @@
 
 /* 身份切换行（蓝色 hero 内） */
 .idv-row {
+  position: relative;
+  z-index: 3;
   display: flex;
   justify-content: flex-end;
   margin-bottom: 8rpx;

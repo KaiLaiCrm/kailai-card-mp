@@ -23,7 +23,7 @@
           <view class="file-d">{{item.date}} · {{item.size}}</view></view>
       </view>
     </view>
-    <view wx:else class="empty"><text class="em">📭</text><text class="tx">该分类暂无材料</text></view>
+    <view wx:else class="empty"><text class="em">📭</text><text class="tx">{{available ? '该分类暂无材料' : '暂无法读取已绑定学员的档案'}}</text></view>
   </view>
 
   <view class="blk">

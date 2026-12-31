@@ -14,6 +14,10 @@
 var mock = require('../../../utils/students-mock.js');
 var extraMod = require('../../../utils/students-extra.js');
 var ui = require('../../../utils/ui.js');
+var config = require('../../../utils/config.js');
+var platform = require('../../../utils/platform.js');
+var realMod = require('../../../utils/students-real-468.js');
+var mpLive = require('../../../utils/mp-live.js');
 
 /* [k,v] → [{k,v}] */
 function pairs(arr) {
@@ -91,14 +95,44 @@ Page({
     var mode = options.mode === 'parent' ? 'parent' : 'staff';
     var id = Number(options.id || 0);
 
-    var pick = null;
-    if (id) {
-      pick = (mock.STUDENTS || []).filter(function (x) { return x.id === id; })[0];
+    var demo = mode === 'parent' && !!config.mockSnapshot && platform.envVersion() === 'develop';
+    var that = this;
+    if (mode === 'parent' && !demo) {
+      mpLive.ensureSession(false).then(function (sess) {
+        var sid = Number(sess && sess.student_id);
+        if (!sess || sess.role !== 'parent' || !sid || (id && id !== sid)) throw new Error('student binding unavailable');
+        return mpLive.getStudent(sid).then(function (live) {
+          if (!live || Number(live.id) !== sid) throw new Error('student unavailable');
+          that.applyStudent(live, options, false);
+        });
+      }).catch(function () { that.showUnavailable('parent'); });
+      wx.setNavigationBarTitle({ title: '孩子档案' });
+      return;
     }
-    if (!pick) pick = (mock.STUDENTS || [])[0];
+    if (mode === 'staff') {
+      var staffPick = id ? (mock.STUDENTS || []).filter(function (x) { return Number(x.id) === id; })[0] : null;
+      if (!staffPick) { this.showUnavailable('staff'); return; }
+      this.applyStudent(staffPick, options, true);
+      return;
+    }
+    var pick = realMod.getRealStudent(468);
+    if (!pick) { this.showUnavailable('parent'); return; }
+    this.applyStudent(pick, options, true);
+  },
 
+  showUnavailable: function (mode) {
+    this.setData({ mode: mode, identity: mode === 'parent' ? 'parent' : 'customer', student: null, extra: null, unavailable: true });
+    wx.setNavigationBarTitle({ title: mode === 'parent' ? '孩子档案' : '学员档案' });
+  },
+
+  applyStudent: function (pick, options, demo) {
+    var mode = options.mode === 'parent' ? 'parent' : 'staff';
     var stu = buildBase(pick);
-    var extra = extraMod.getExtra(pick ? pick.id : 0);
+    var extra = mode === 'staff' || demo ? extraMod.getExtra(pick.id) : {
+      career: {}, academic: { subjects: [], diagnoses: [], knowledge: {}, wrongBook: {}, exams: [] },
+      admission: { volunteerTable: [], reports: [] }, background: { tabs: [], byTab: {} },
+      assessment: { dimensions: [], records: [] }
+    };
 
     /* 各科得分率上色 */
     var subjects = ((extra.academic || {}).subjects || []).map(function (s) {
@@ -139,6 +173,7 @@ Page({
     this.setData({
       mode: mode,
       identity: mode === 'parent' ? 'parent' : 'customer',
+      unavailable: false,
       student: stu,
       extra: extra,
       bgTabs: bg.tabs || [],

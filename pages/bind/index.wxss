@@ -1,4 +1,6 @@
 .page { min-height: 100vh; background: #F5F7F9; padding: 24rpx 28rpx 48rpx; box-sizing: border-box; }
+.page > ui-state { display: block; min-height: 68vh; }
+.page > view { width: 100%; }
 .hero { padding: 28rpx 8rpx 24rpx; }
 .hero-title { font-size: 40rpx; font-weight: 700; color: #1F2937; }
 .hero-sub { margin-top: 10rpx; font-size: 24rpx; color: #6B7280; line-height: 1.5; }

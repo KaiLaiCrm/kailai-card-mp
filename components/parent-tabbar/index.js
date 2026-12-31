@@ -3,11 +3,11 @@ Component({
   properties: { selected: { type: Number, value: 0 } },
   data: {
     list: [
-      { key:'home', text:'首页', path:'/pages/parent/home/index' },
-      { key:'review', text:'综评', path:'/pages/parent/review/index' },
-      { key:'volunteer', text:'志愿填报', path:'/pages/parent/volunteer/index' },
-      { key:'thinktank', text:'智库', path:'/pages/parent/thinktank/index' },
-      { key:'mine', text:'我的', path:'/pages/parent/mine/index' }
+      { key:'home', text:'首页', path:'/pages/parent/home/index', normal:'/images/tabbar/p_home_n.png', active:'/images/tabbar/p_home_s.png' },
+      { key:'review', text:'综评', path:'/pages/parent/review/index', normal:'/images/tabbar/p_review_n.png', active:'/images/tabbar/p_review_s.png' },
+      { key:'volunteer', text:'志愿填报', path:'/pages/parent/volunteer/index', normal:'/images/tabbar/p_volunteer_n.png', active:'/images/tabbar/p_volunteer_s.png' },
+      { key:'thinktank', text:'智库', path:'/pages/parent/thinktank/index', normal:'/images/tabbar/p_think_n.png', active:'/images/tabbar/p_think_s.png' },
+      { key:'mine', text:'我的', path:'/pages/parent/mine/index', normal:'/images/tabbar/p_mine_n.png', active:'/images/tabbar/p_mine_s.png' }
     ]
   },
   methods: {

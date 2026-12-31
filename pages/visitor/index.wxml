@@ -1,7 +1,7 @@
 <view class="page" wx:if="{{!notFound}}">
   <view class="detail-hero">
     <view class="row">
-      <view class="sring" style="{{vm.scoreStyle}}">
+      <view class="score-ring" style="{{vm.scoreStyle}}">
         {{vm.score}}<text>分</text>
       </view>
       <view class="grow" style="margin-left:12px">

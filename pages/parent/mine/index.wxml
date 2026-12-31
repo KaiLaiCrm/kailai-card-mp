@@ -1,8 +1,8 @@
 <view class="page">
   <scroll-view class="scroll-area" scroll-y>
   <view class="mine-head"><view class="mh-top"><view class="mh-av">{{initial}}</view>
-    <view><view class="mh-n">{{name}} 家长</view>
-      <view class="mh-s">{{relation}} · 绑定学员 {{student}}</view></view></view></view>
+      <view><view class="mh-n">{{name}} 家长</view>
+      <view class="mh-s">{{available ? relation + ' · 绑定学员 ' + student : '尚未读取到已绑定学员'}}</view></view></view></view>
 
   <view class="mine-list">
     <view wx:for="{{rows}}" wx:key="t" class="ml-row" data-k="{{item.key}}" data-t="{{item.t}}" bindtap="onRow">

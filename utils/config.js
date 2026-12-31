@@ -25,5 +25,5 @@ module.exports = {
   mockSnapshot: false,
 
   /* 上报数据里带的版本号，方便区分批次 */
-  appVersion: '0.2.0'
+  appVersion: '0.3.0'
 };

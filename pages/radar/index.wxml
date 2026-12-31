@@ -4,7 +4,7 @@
   <view class="radar-hero im-hero">
     <view class="rh-top">
       <text>今日战报 · {{meName}}</text>
-      <view class="live">● 实时</view>
+      <view class="live">演示数据</view>
     </view>
     <view class="rh-grid" style="grid-template-columns:repeat(5,1fr)">
       <view wx:for="{{today}}" wx:key="l">
@@ -58,7 +58,7 @@
           <view class="small ell" style="margin-top:3px">{{item.company}}</view>
           <view class="muted" style="margin-top:4px">访问 {{item.times}} 次 · 停留 {{item.dur}} · {{item.from}}</view>
         </view>
-        <view class="sring" style="{{item.scoreStyle}}">{{item.score}}<text>分</text></view>
+        <view class="score-ring" style="{{item.scoreStyle}}">{{item.score}}<text>分</text></view>
       </view>
       <view class="divider" style="margin:0" wx:if="{{index < visitors.length - 1}}"></view>
     </block>

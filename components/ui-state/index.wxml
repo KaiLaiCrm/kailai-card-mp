@@ -1,0 +1,8 @@
+<view class="ui-state {{mode}}">
+  <view wx:if="{{loading}}" class="state-spinner"></view>
+  <view wx:elif="{{mode === 'error'}}" class="state-mark error">!</view>
+  <view wx:else class="state-mark">{{mode === 'empty' ? '档' : '✓'}}</view>
+  <view class="state-title">{{title}}</view>
+  <view wx:if="{{description}}" class="state-description">{{description}}</view>
+  <button wx:if="{{actionText}}" class="state-action" bindtap="onAction">{{actionText}}</button>
+</view>

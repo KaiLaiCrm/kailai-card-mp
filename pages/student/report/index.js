@@ -14,6 +14,10 @@ var content = require('../../../utils/report-content.js');
 var careerScan = require('../../../utils/career-scan-pages.js');
 var moreMod = require('../../../utils/report-contents-more.js');
 var ui = require('../../../utils/ui.js');
+var config = require('../../../utils/config.js');
+var platform = require('../../../utils/platform.js');
+var mpLive = require('../../../utils/mp-live.js');
+var realMod = require('../../../utils/students-real-468.js');
 
 /* 表格规范化：二维数组 → 带稳定 key 的对象，避免 wx:for 警告 */
 function normTable(t) {
@@ -51,7 +55,7 @@ function normDoc(doc) {
     }];
     out.toc = out.toc || doc.sections.map(function (x) { return x.h || x.title || ''; });
     out.title = out.title || doc.source || (out.kind + '报告');
-    out.student = out.student || '索承希';
+    out.student = out.student || '';
     out.metaLine = out.metaLine || doc.meta || '';
     out.org = out.org || doc.source || '凯莱集团 · 学业规划中心';
     out.footer = out.footer || doc.footer || '';
@@ -93,6 +97,33 @@ Page({
     var name = decodeURIComponent(options.name || '');
     var tag = decodeURIComponent(options.tag || '');
     var ext = options.ext || 'pdf';
+    var demo = mode === 'parent' && !!config.mockSnapshot && platform.envVersion() === 'develop';
+    var that = this;
+    if (mode === 'parent' && !demo) {
+      mpLive.ensureSession(false).then(function (sess) {
+        var sid = Number(sess && sess.student_id);
+        if (!sess || sess.role !== 'parent' || !sid) throw new Error('student binding unavailable');
+        return mpLive.getArchiveRecords(sid).then(function (records) {
+          var match = (records || []).filter(function (r) {
+            return String(r.name || r.file_name || '') === name && String(r.category || r.tag || '') === tag;
+          })[0];
+          if (!match || !match.url) throw new Error('report source unavailable');
+          that.openAuthorizedFile(match);
+        });
+      }).catch(function () {
+        that.setData({ mode: mode, unavailable: true, doc: null, file: null, isScan: false });
+        wx.setNavigationBarTitle({ title: '报告暂不可用' });
+      });
+      return;
+    }
+    if (mode === 'parent') {
+      var allowedNames = (realMod.getRealStudent(468).reports || []).map(function (r) { return r.name; });
+      if (allowedNames.indexOf(name) < 0) {
+        this.setData({ mode: mode, unavailable: true, doc: null, file: null, isScan: false });
+        wx.setNavigationBarTitle({ title: '报告暂不可用' });
+        return;
+      }
+    }
 
     /* ★ 扫描版全链条档案 → 逐页原件图片（与 H5 一致） */
     if (name.indexOf('全链条学业规划档案') > -1 || tag.indexOf('生涯规划') > -1) {
@@ -133,6 +164,7 @@ Page({
 
     this.setData({
       mode: mode,
+      unavailable: false,
       doc: doc,
       chCount: (doc.chapters || []).length,
       file: {
@@ -145,13 +177,23 @@ Page({
     });
   },
 
+  openAuthorizedFile: function (record) {
+    this.setData({ mode: 'parent', unavailable: false, doc: null, isScan: false, file: record });
+    wx.setNavigationBarTitle({ title: record.name || '报告原件' });
+  },
+
   /* 打开原件（转 PDF 后 openDocument） */
   onOpenFile: function () {
     var f = this.data.file || {};
+    if (f.url) {
+      platform.download(f.url).then(function (path) {
+        return platform.previewDocument(path, f.ext || 'pdf');
+      }).catch(function () { wx.showToast({ title: '原件暂无法打开', icon: 'none' }); });
+      return;
+    }
     wx.showModal({
       title: '打开原件',
-      content: '正式版将调用文件预览服务打开《' + (f.name || '') + '.' + (f.ext || 'pdf') +
-               '》。\n\n小程序内 docx/xlsx 需服务端转 PDF 后用 openDocument 打开。',
+      content: '当前报告未提供可预览的原件地址。',
       showCancel: false,
       confirmText: '知道了'
     });

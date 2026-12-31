@@ -2,12 +2,29 @@
  * 家长端 5 Tab · 视图数据适配层
  * ------------------------------------------------------------
  * 与 H5 预览页 F:\_tmp\h5\index.html 的适配层逻辑完全一致：
- * 从真实档案 student_id=468 构造各 tab 视图所需数据。
- * 避免把视图数据硬编码进页面，保证 H5 / 小程序同源。
+ * 仅开发环境且显式开启 mockSnapshot 时提供本地演示快照；
+ * 正常家长会话只读取网关返回的绑定学生基础信息。
  * ============================================================ */
+var mpLive = require('./mp-live.js');
+var config = require('./config.js');
+var platform = require('./platform.js');
 var realMod = require('./students-real-468.js');
 var hl = require('./heilongjiang-local.js');
 var rankMod = require('./shr-rank.js');
+
+function demoAllowed() {
+  return !!config.mockSnapshot && platform.envVersion() === 'develop';
+}
+
+function loadParentStudent() {
+  return mpLive.ensureSession(false).then(function (sess) {
+    var sid = Number(sess && sess.student_id);
+    if (!sess || sess.role !== 'parent' || !sid) return null;
+    return mpLive.getStudent(sid).then(function (stu) {
+      return stu && Number(stu.id) === sid ? stu : null;
+    });
+  }).catch(function () { return null; });
+}
 
 function toneOf(ext) { return ext === 'docx' ? 'fe-docx' : ext === 'xlsx' ? 'fe-xlsx' : 'fe-pdf'; }
 function extLabel(ext) { return (ext || '').toUpperCase(); }
@@ -127,26 +144,37 @@ function guardian(STU) {
 }
 
 function buildAll() {
-  var STU = realMod.getRealStudent(468) || realMod.REAL_468;
-  return {
-    STU: STU,
-    review: {
-      tabs: bgTabs(),
-      byTab: bgByTab(STU),
-      progress: bgProgress(STU)
-    },
-    volunteer: {
-      reports: admissionReports(STU),
-      paths: careerPaths(STU),
-      scores: scores(STU),
-      year: String(STU.examYear) + '届'
-    },
-    thinktank: {
-      ranks: rankMod.SHR_RANK,
-      news: thinktankNews()
-    },
-    mine: guardian(STU)
-  };
+  var studentPromise = loadParentStudent();
+  if (demoAllowed()) {
+    var demo = realMod.getRealStudent(468);
+    studentPromise = Promise.resolve(demo || null);
+  }
+  return studentPromise.then(function (STU) {
+    if (STU && !demoAllowed()) {
+      STU = { id: STU.id, name: STU.name, examYear: STU.examYear, guardian: {}, reports: [], careerPlan: {} };
+    }
+    return {
+      STU: STU,
+      review: {
+        tabs: bgTabs(),
+        byTab: demoAllowed() && STU ? bgByTab(STU) : { white: [], research: [], review: [], practice: [], summary: [] },
+        progress: demoAllowed() && STU ? bgProgress(STU) : []
+      },
+      volunteer: {
+        reports: demoAllowed() && STU ? admissionReports(STU) : [],
+        paths: demoAllowed() && STU ? careerPaths(STU) : [],
+        scores: demoAllowed() && STU ? scores(STU) : {},
+        year: STU && STU.examYear ? String(STU.examYear) + '届' : ''
+      },
+      thinktank: {
+        ranks: rankMod.SHR_RANK,
+        news: thinktankNews()
+      },
+      mine: STU ? guardian(STU) : guardian({ guardian: {}, name: '' }),
+      available: !!STU,
+      source: demoAllowed() && STU ? 'demo' : (STU ? 'live' : 'unavailable')
+    };
+  });
 }
 
 module.exports = {

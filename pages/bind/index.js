@@ -8,9 +8,12 @@ Page({
     mobile: '',
     smsCode: '',
     smsSent: false,
+    smsSending: false,
     smsCountdown: 0,
     relation: '母亲',
     submitting: false,
+    routing: true,
+    routeError: false,
     status: '',          // pending | rejected | unbound
     statusText: ''
   },
@@ -27,6 +30,7 @@ Page({
     var self = this;
     if (this._routing) return;
     this._routing = true;
+    this.setData({ routing: true, routeError: false });
     mpLive.ensureSession(false).then(function () {
       return mpLive.me();
     }).then(function (me) {
@@ -38,6 +42,7 @@ Page({
       }
     }).catch(function (e) {
       self._routing = false;
+      self.setData({ routing: false, routeError: !(e && e.code === 403) });
       if (e && e.code === 403) {
         var st = (e.data && e.data.status) || '';
         if (st === 'pending') self.setData({ status: 'pending', statusText: '已提交绑定申请，等待咨询师审核。审核通过后重新进入小程序即可。' });
@@ -49,7 +54,35 @@ Page({
     });
   },
 
-  onUnload: function () { if (this._timer) clearInterval(this._timer); },
+  clearSmsTimer: function () {
+    if (this._timer) {
+      clearInterval(this._timer);
+      this._timer = null;
+    }
+  },
+
+  updateSmsCountdown: function () {
+    if (!this._smsUntil) return;
+    var remaining = Math.max(0, Math.ceil((this._smsUntil - Date.now()) / 1000));
+    this.setData({ smsCountdown: remaining });
+    if (remaining <= 0) {
+      this.clearSmsTimer();
+      this._smsUntil = 0;
+    }
+  },
+
+  startSmsTimer: function () {
+    var self = this;
+    this.clearSmsTimer();
+    this.updateSmsCountdown();
+    if (this.data.smsCountdown > 0) {
+      this._timer = setInterval(function () { self.updateSmsCountdown(); }, 1000);
+    }
+  },
+
+  onShow: function () { this.startSmsTimer(); },
+  onHide: function () { this.clearSmsTimer(); },
+  onUnload: function () { this.clearSmsTimer(); },
 
   onTab: function (e) { this.setData({ tab: e.currentTarget.dataset.tab }); },
   onInviteInput: function (e) { this.setData({ inviteCode: e.detail.value }); },
@@ -59,7 +92,7 @@ Page({
 
   refreshStatus: function () {
     var self = this;
-    mpLive.bindStatus().then(function (d) {
+    return mpLive.bindStatus().then(function (d) {
       if (!d) return;
       if (d.status === 'approved') {
         wx.reLaunch({ url: '/pages/parent/home/index' });
@@ -69,6 +102,8 @@ Page({
         self.setData({ status: 'pending', statusText: '已提交绑定申请，等待咨询师审核。审核通过后重新进入小程序即可。' });
       } else if (d.status === 'rejected') {
         self.setData({ status: 'rejected', statusText: '绑定申请未通过，请核对信息后重新提交，或联系您的咨询师。' });
+      } else {
+        self.setData({ status: '', statusText: '' });
       }
     }).catch(function () { /* 未登录/离线时忽略 */ });
   },
@@ -77,16 +112,15 @@ Page({
     var self = this;
     var mobile = (this.data.mobile || '').trim();
     if (!/^1[3-9]\d{9}$/.test(mobile)) { wx.showToast({ title: '请输入正确的手机号', icon: 'none' }); return; }
-    if (this.data.smsCountdown > 0) return;
+    if (this.data.smsSending || this.data.smsCountdown > 0) return;
+    this.setData({ smsSending: true });
     mpLive.bindSmsSend(mobile).then(function () {
       wx.showToast({ title: '验证码已发送', icon: 'success' });
-      self.setData({ smsSent: true, smsCountdown: 60 });
-      self._timer = setInterval(function () {
-        var n = self.data.smsCountdown - 1;
-        if (n <= 0) { clearInterval(self._timer); self.setData({ smsCountdown: 0 }); }
-        else self.setData({ smsCountdown: n });
-      }, 1000);
+      self.setData({ smsSent: true, smsSending: false });
+      self._smsUntil = Date.now() + 60000;
+      self.startSmsTimer();
     }).catch(function (e) {
+      self.setData({ smsSending: false });
       var msg = '发送失败，请稍后重试';
       if (e && e.code === 503 && e.message === 'SMS_NOT_OPEN') msg = '短信服务暂未开通，请改用邀请码绑定或联系咨询师';
       else if (e && e.code === 429) msg = '发送过于频繁，请稍后再试';
@@ -101,12 +135,19 @@ Page({
     if (this.data.submitting) return;
     this.setData({ submitting: true });
     mpLive.bindInvite(code).then(function (d) {
-      self.setData({ submitting: false });
       if (d && d.token) {
+        self.setData({ submitting: false });
         wx.showToast({ title: '绑定成功', icon: 'success' });
         setTimeout(function () { wx.reLaunch({ url: '/pages/parent/home/index' }); }, 600);
+      } else if (d && d.status === 'pending') {
+        self.setData({ submitting: false, status: 'pending', statusText: '已提交绑定申请，等待咨询师审核。' });
       } else {
-        self.setData({ status: 'pending', statusText: '已提交绑定申请，等待咨询师审核。' });
+        return mpLive.bindStatus().then(function (status) {
+          self.setData({ submitting: false });
+          if (status && status.status === 'approved') wx.reLaunch({ url: '/pages/parent/home/index' });
+          else if (status && status.status === 'pending') self.setData({ status: 'pending', statusText: '已提交绑定申请，等待咨询师审核。' });
+          else self.setData({ status: '', statusText: '' });
+        });
       }
     }).catch(function (e) {
       self.setData({ submitting: false });
@@ -126,12 +167,19 @@ Page({
     if (this.data.submitting) return;
     this.setData({ submitting: true });
     mpLive.bindMobile(mobile, smsCode, this.data.relation).then(function (d) {
-      self.setData({ submitting: false });
       if (d && d.token) {
+        self.setData({ submitting: false });
         wx.showToast({ title: '绑定成功', icon: 'success' });
         setTimeout(function () { wx.reLaunch({ url: '/pages/parent/home/index' }); }, 600);
+      } else if (d && d.status === 'pending') {
+        self.setData({ submitting: false, status: 'pending', statusText: '已提交绑定申请，等待咨询师审核。' });
       } else {
-        self.setData({ status: 'pending', statusText: '已提交绑定申请，等待咨询师审核。' });
+        return mpLive.bindStatus().then(function (status) {
+          self.setData({ submitting: false });
+          if (status && status.status === 'approved') wx.reLaunch({ url: '/pages/parent/home/index' });
+          else if (status && status.status === 'pending') self.setData({ status: 'pending', statusText: '已提交绑定申请，等待咨询师审核。' });
+          else self.setData({ status: '', statusText: '' });
+        });
       }
     }).catch(function (e) {
       self.setData({ submitting: false });

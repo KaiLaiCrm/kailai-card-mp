@@ -80,9 +80,9 @@ Page({
     tabIndex: 0,
     identity: 'parent',
     student: null,
-    pct: 0,
-    reportCount: 0,
-    noticeCount: 0,
+    pct: null,
+    reportCount: null,
+    noticeCount: null,
     groups: GROUPS,
     codeOpen: false,
     planStage: '',
@@ -90,8 +90,11 @@ Page({
     noticeText: '',
     noticeDate: '',
     liveTag: '',
+    demoMode: false,
+    loading: true,
+    loadError: false,
     empty: false,
-    emptyText: ''
+    emptyText: '正在加载学员档案…'
   },
 
   onTabChange: function (e) {
@@ -120,7 +123,7 @@ Page({
       this.loadLive();
       return;
     }
-    /* 正式形态：先确认会话，再只渲染 CRM 实时数据；未绑定/失败显示空状态 */
+    /* 正式形态：先确认会话，再渲染 CRM 数据；未绑定/失败显示空状态 */
     mpLive.ensureSession(false).then(function () {
       self.loadLive();
     }).catch(function (e) {
@@ -152,7 +155,10 @@ Page({
     else if (stageName.indexOf('高三') > -1) { planStage = '高三'; planLabel = '志愿冲刺期'; }
 
     this.setData({
+      loading: false,
+      loadError: false,
       empty: false,
+      demoMode: true,
       emptyText: '',
       student: {
         id: stu.id,
@@ -178,10 +184,20 @@ Page({
     var text = '绑定学员后即可查看档案';
     if (e && e.code === 403) text = '尚未绑定学员，请先完成绑定';
     else if (e && e.code && e.code !== 403) text = '暂时无法加载学员数据，请稍后重试';
+    var failed = !!(e && e.code && e.code !== 403);
     this.setData({
-      empty: true, emptyText: text, student: null,
-      pct: 0, reportCount: 0, noticeCount: 0, noticeText: '', noticeDate: '', liveTag: ''
+      loading: false, loadError: failed, empty: true, demoMode: false, emptyText: text, student: null,
+      pct: null, reportCount: null, noticeCount: null, noticeText: '', noticeDate: '', liveTag: ''
     });
+  },
+
+  onEmptyAction: function () {
+    if (this.data.loadError) {
+      this.setData({ loading: true, emptyText: '正在加载学员档案…' });
+      this.loadLive();
+      return;
+    }
+    this.goBind();
   },
 
   goBind: function () {
@@ -197,6 +213,8 @@ Page({
       if (stageName.indexOf('高二') > -1) { planStage = '高二'; planLabel = '综评积累期'; }
       else if (stageName.indexOf('高三') > -1) { planStage = '高三'; planLabel = '志愿冲刺期'; }
       self.setData({
+        loading: false,
+        loadError: false,
         empty: false,
         emptyText: '',
         student: {
@@ -211,7 +229,13 @@ Page({
         },
         planStage: planStage,
         planStageLabel: planLabel,
-        liveTag: '实时'
+        pct: null,
+        reportCount: null,
+        noticeCount: null,
+        noticeText: '',
+        noticeDate: '',
+        demoMode: false,
+        liveTag: ''
       });
       console.log('[MP-LIVE] 已从 CRM 网关加载学员:', d.name, 'id=', d.id, 'update=', d._updateTime);
     }).catch(function (e) {
@@ -233,16 +257,9 @@ Page({
     if (key === 'contact' || key === 'contactConsultant') { ui.toast('规划师：夏大勇 138****8000'); return; }
     if (key === 'notice')  { ui.toast(this.data.noticeText); return; }
 
-    /* 三个报告直接呈现原版（跳报告页，带文件名/类型） */
-    var REPORT_MAP = {
-      careerPdf:      { name: '索承希全链条学业规划档案.pdf',   tag: '生涯规划', ext: 'pdf' },
-      studyPlan:      { name: '索承希学科学习规划报告-1203.pdf', tag: '学科规划', ext: 'pdf' },
-      parentHandbook: { name: '索承希家长行动手册-1203.pdf',     tag: '家长手册', ext: 'pdf' },
-      reviewReport:   { name: '索承希_高中三年综评规划报告20261126.docx', tag: '综评报告', ext: 'docx' }
-    };
-    if (REPORT_MAP[key]) {
-      var r = REPORT_MAP[key];
-      wx.navigateTo({ url: '/pages/student/report/index?mode=parent&name=' + encodeURIComponent(r.name) + '&tag=' + encodeURIComponent(r.tag) + '&ext=' + r.ext });
+    /* 报告下载接口尚未接通，不传其他学员的演示文件名。 */
+    if (key === 'careerPdf' || key === 'studyPlan' || key === 'parentHandbook' || key === 'reviewReport' || key === 'academic' || key === 'admission') {
+      ui.toast('报告内容正在同步，请联系您的规划师');
       return;
     }
 

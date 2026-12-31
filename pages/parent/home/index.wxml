@@ -1,12 +1,8 @@
+<page class="theme-parent">
 <view class="page">
   <!-- ============ 未绑定/加载失败：空状态，不展示任何静态快照 ============ -->
-  <view wx:if="{{view === 'home' && empty}}" class="empty-wrap">
-    <view class="empty-card">
-      <view class="empty-ico">🎓</view>
-      <view class="empty-title">{{emptyText}}</view>
-      <view class="empty-sub">绑定后即可查看孩子的学业档案、报告与规划服务</view>
-      <button class="empty-btn" bindtap="goBind">去绑定学员</button>
-    </view>
+  <view wx:if="{{view === 'home' && (loading || empty)}}" class="empty-wrap">
+    <ui-state loading="{{loading}}" mode="{{loadError ? 'error' : 'empty'}}" title="{{emptyText}}" description="{{loadError ? '网络恢复后可重新加载学员档案' : '绑定后即可查看孩子的学业档案、报告与规划服务'}}" action-text="{{loadError ? '重新加载' : '去绑定学员'}}" bind:action="onEmptyAction" />
   </view>
 
   <view wx:if="{{view === 'home' && !empty}}" class="viewwrap">
@@ -17,7 +13,7 @@
     <view class="scard-head">
       <text class="scard-org">凯莱教育 · 学业规划中心</text>
       <text class="scard-badge">家长</text>
-      <text wx:if="{{liveTag}}" class="scard-live">● {{liveTag}}</text>
+      <text wx:if="{{demoMode}}" class="scard-live">演示数据</text>
     </view>
 
     <view class="scard-body">
@@ -48,44 +44,37 @@
   <view class="code-panel" wx:if="{{codeOpen}}">
     <view class="cp-row">
       <text class="cp-k">档案完整度</text>
-      <text class="cp-v">{{pct}}%</text>
+      <text class="cp-v">{{pct === null ? '—' : pct + '%'}} </text>
     </view>
-    <view class="cp-bar"><view class="cp-fill" style="width:{{pct}}%"></view></view>
+    <view class="cp-bar" wx:if="{{pct !== null}}"><view class="cp-fill" style="width:{{pct}}%"></view></view>
     <view class="cp-row">
       <text class="cp-k">当前学段</text>
       <text class="cp-v">{{student.stage}} {{student.stageYear}}</text>
     </view>
     <view class="cp-row">
       <text class="cp-k">报告数量</text>
-      <text class="cp-v">{{reportCount}} 份</text>
+      <text class="cp-v">{{reportCount === null ? '—' : reportCount + ' 份'}}</text>
     </view>
     <view class="cp-btn" bindtap="goArchive">查看完整档案 ›</view>
   </view>
 
   <!-- ============ 资产条 ============ -->
   <view class="assets">
-    <view class="as" bindtap="onService" data-key="notice">
-      <text class="as-n">{{noticeCount}}<text class="as-u">条</text></text>
-      <text class="as-l">未读消息</text>
+    <view class="as" bindtap="goArchive">
+      <text class="as-n">查看</text>
+      <text class="as-l">学员档案</text>
     </view>
     <view class="as-div"></view>
     <view class="as" bindtap="goArchive">
-      <text class="as-n">{{pct}}<text class="as-u">%</text></text>
-      <text class="as-l">档案完整度</text>
-    </view>
-    <view class="as-div"></view>
-    <view class="as" bindtap="onService" data-key="basic">
-      <text class="as-n">查看</text>
-      <text class="as-l">学员档案</text>
+      <text class="as-n">{{student.stage || '—'}}</text>
+      <text class="as-l">当前学段</text>
     </view>
   </view>
 
   <!-- ============ 通知条（对应微卡产品动态条） ============ -->
-  <view class="noticebar" bindtap="onService" data-key="notice">
-    <text class="nb-ico">📣</text>
-    <text class="nb-t">{{noticeText}}</text>
-    <text class="nb-time">{{noticeDate}}</text>
-    <text class="nb-arrow">›</text>
+  <view class="noticebar">
+    <text class="nb-ico">i</text>
+    <text class="nb-t">学员档案信息由 CRM 同步，具体规划请联系您的规划师。</text>
   </view>
 
   <!-- ============ 分组宫格 ============ -->
@@ -123,3 +112,4 @@
   <parent-mine wx:if="{{view === 'mine'}}" bind:goto="onGoto" />
   <parent-tabbar selected="{{tabIndex}}" bind:change="onTabChange" />
 </view>
+</page>

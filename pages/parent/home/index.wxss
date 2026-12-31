@@ -2,15 +2,16 @@
  * 蓝 #2472BA ｜ 绿 #5AB430 ｜ 深棕黑 #241A12
  */
 
-page {
+page.theme-parent {
   --brand: #2472BA;
   --brand-d: #1C5C97;
   --brand-l: #E9F2FA;
   --green: #5AB430;
   --green-l: #EFF8E8;
   --ink: #241A12;
+  --t1: #241A12;
   --t2: #6B5F55;
-  --t3: #A2968B;
+  --t3: #7A7068;
   --line: #EFEAE4;
   --bg: #F7F5F2;
 }
@@ -26,18 +27,6 @@ page {
 }
 
 /* ---------- 顶部 ---------- */
-.topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20rpx; }
-.tb-left { display: flex; align-items: center; }
-.tb-logo {
-  width: 64rpx; height: 64rpx; border-radius: 16rpx;
-  background: linear-gradient(135deg, #2472BA 0%, #5AB430 130%);
-  color: #fff; font-size: 34rpx; font-weight: 800;
-  display: flex; align-items: center; justify-content: center;
-  margin-right: 14rpx;
-}
-.tb-brand { font-size: 30rpx; font-weight: 800; color: var(--ink); letter-spacing: 1rpx; }
-.tb-sub { font-size: 20rpx; color: var(--t3); margin-top: 2rpx; }
-
 /* ---------- 学员卡 ---------- */
 .scard {
   margin-top: 20rpx;
@@ -203,11 +192,6 @@ parent-tabbar{flex:none;display:block}
 /* live 实时标记（仅网关加载成功时显示） */
 .scard-live { margin-left: 10rpx; font-size: 20rpx; color: #7CFFB2; background: rgba(255,255,255,0.16); padding: 2rpx 12rpx; border-radius: 20rpx; }
 
-/* 未绑定 / 加载失败空状态 */
+/* 未绑定 / 加载失败状态 */
 .empty-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 60rpx 40rpx; box-sizing: border-box; }
-.empty-card { width: 100%; max-width: 560rpx; background: #FFFFFF; border-radius: 24rpx; padding: 56rpx 36rpx; text-align: center; box-shadow: 0 6rpx 24rpx rgba(31, 41, 55, 0.06); }
-.empty-ico { font-size: 84rpx; line-height: 1.2; }
-.empty-title { margin-top: 20rpx; font-size: 32rpx; font-weight: 600; color: #1F2937; }
-.empty-sub { margin-top: 12rpx; font-size: 24rpx; color: #6B7280; line-height: 1.6; }
-.empty-btn { margin-top: 36rpx; background: #2B7FFF; color: #FFFFFF; border-radius: 16rpx; font-size: 28rpx; padding: 20rpx 0; }
-.empty-btn::after { border: none; }
+.empty-wrap ui-state { width: 100%; background: #fff; border-radius: 24rpx; box-shadow: 0 6rpx 24rpx rgba(31, 41, 55, .06); }

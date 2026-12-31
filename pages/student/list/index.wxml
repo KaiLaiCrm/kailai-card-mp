@@ -24,13 +24,13 @@
     <text class="stat-num">{{list.length}}</text>
     <text class="stat-label">位学员</text>
     <text class="stat-sep">·</text>
-    <text class="stat-sub">共 {{all.length}} 份档案</text>
+    <text class="stat-sub">本地演示样例 · {{all.length}} 份</text>
   </view>
 
   <!-- 列表 -->
   <view wx:if="{{list.length === 0}}" class="empty">
     <text class="empty-emoji">📂</text>
-    <text class="empty-text">没有匹配的学员</text>
+    <text class="empty-text">{{keyword ? '没有匹配的学员' : '暂无演示学员'}}</text>
   </view>
 
   <view class="list">
@@ -70,5 +70,5 @@
     </view>
   </view>
 
-  <view class="tip">数据源：CRM 学员档案 · 演示为脱敏示例</view>
+  <view class="tip">本页为本地脱敏演示数据，不代表 CRM 实时学员档案</view>
 </view>

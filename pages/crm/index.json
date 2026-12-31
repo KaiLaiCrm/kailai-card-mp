@@ -5,6 +5,7 @@
     "sheet": "/components/sheet/index",
     "modal": "/components/modal/index",
     "customer-row": "/components/customer-row/index",
-    "funnel": "/components/funnel/index"
+    "funnel": "/components/funnel/index",
+    "ui-state": "/components/ui-state/index"
   }
 }

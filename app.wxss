@@ -18,17 +18,41 @@ page {
   --brand-d: #1F66E0;
   --brand-l: #EAF2FF;
   --green: #00B578;
+  --green-l: #E7F8F1;
   --orange: #FF7D00;
-  --red: #FF5B5B;
+  --red: #D93D3D;
   --purple: #7B5CFF;
-  --t1: #1A1A1A;
-  --t2: #5A6472;
-  --t3: #9AA5B1;
-  --line: #EEF1F5;
+  --ink: #1F2937;
+  --t1: #1F2937;
+  --t2: #526071;
+  --t3: #6B7280;
+  --line: #E5EAF0;
   --bg: #F5F7FA;
   --white: #fff;
-  --r: 14px;
-  --shadow: 0 4px 20px rgba(20, 40, 80, .07);
+  --r: 16px;
+  --r-sm: 10px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --fs-sm: 12px;
+  --fs-body: 14px;
+  --fs-title: 18px;
+  --shadow: 0 6px 22px rgba(20, 40, 80, .08);
+}
+page.theme-parent {
+  --brand: #2472BA;
+  --brand-d: #1C5C97;
+  --brand-l: #E9F2FA;
+  --green: #5AB430;
+  --green-l: #EFF8E8;
+  --ink: #241A12;
+  --t1: #241A12;
+  --t2: #6B5F55;
+  --t3: #6B7280;
+  --line: #EFEAE4;
+  --bg: #F7F5F2;
 }
 
 /* ⚠️ WXSS 不支持通配选择器 `*`（编译报 unexpected token `*`），
@@ -54,63 +78,6 @@ page {
   min-height: 100vh;
 }
 
-/* ---------- 手机外壳 ---------- */
-.x-disabled-phone {
-  width: 390px;
-  height: 844px;
-  background: #0B0E14;
-  border-radius: 46px;
-  padding: 11px;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, .55), inset 0 0 0 2px #2A3140;
-  position: relative;
-  flex: none;
-}
-.x-disabled-phone::before {
-  content: '';
-  position: absolute;
-  top: 26px; left: 50%;
-  transform: translateX(-50%);
-  width: 108px; height: 30px;
-  background: #000;
-  border-radius: 16px;
-  z-index: 60;
-}
-.x-disabled-screen {
-  width: 100%; height: 100%;
-  background: var(--bg);
-  border-radius: 36px;
-  overflow: hidden;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-}
-
-/* ---------- 状态栏 ---------- */
-.x-disabled-statusbar {
-  height: 50px; flex: none;
-  display: flex; align-items: flex-end; justify-content: space-between;
-  padding: 0 26px 6px;
-  font-size: 14px; font-weight: 600;
-  color: #000;
-  background: #fff;
-  position: relative; z-index: 40;
-}
-.x-disabled-statusbar.dark { background: transparent; color: #fff; }
-.x-disabled-statusbar .capsule {
-  width: 87px; height: 32px;
-  border: 1px solid rgba(0, 0, 0, .1);
-  background: rgba(247, 247, 247, .8);
-  border-radius: 16px;
-  display: flex; align-items: center; justify-content: space-around;
-  font-size: 13px; color: #333;
-}
-.x-disabled-statusbar.dark .capsule {
-  border-color: rgba(255, 255, 255, .25);
-  background: rgba(0, 0, 0, .15);
-  color: #fff;
-}
-.capsule .dot { width: 5px; height: 5px; background: #333; border-radius: 50%; }
-.x-disabled-statusbar.dark .capsule .dot { background: #fff; }
 
 /* ---------- 导航栏 ---------- */
 .navbar {
@@ -350,8 +317,8 @@ page {
   color: #fff; display: flex; align-items: center; justify-content: space-between;
   box-shadow: 0 10px 24px rgba(31, 102, 224, .25);
 }
-.banner text { font-size: 16px; font-weight: 700; }
-.banner text { font-size: 12px; opacity: .9; margin-top: 5px; line-height: 1.5; }
+.banner .b-title { font-size: 16px; font-weight: 700; line-height: 1.35; }
+.banner .b-sub { font-size: 12px; opacity: .9; margin-top: 5px; line-height: 1.5; }
 .banner .bbtn {
   background: #fff; color: var(--brand-d); font-size: 12px; font-weight: 700;
   padding: 8px 14px; border-radius: 18px; white-space: nowrap; cursor: pointer;
@@ -551,12 +518,12 @@ page {
 
 /* ---------- 弹层 ---------- */
 .mask {
-  position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: rgba(0, 0, 0, .5);
+  position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: rgba(15, 23, 42, .48);
   z-index: 80; animation: fadeIn .18s ease;
 }
 .sheet {
-  position: absolute; left: 0; right: 0; bottom: 0; z-index: 90;
-  background: #fff; border-radius: 18px 18px 0 0; padding: 8px 0 20px;
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+  background: #fff; border-radius: 20px 20px 0 0; padding: 10px 0 calc(20px + env(safe-area-inset-bottom));
   animation: up .25s cubic-bezier(.2, .9, .3, 1);
 }
 @keyframes up { from { transform: translateY(100%) } to { transform: translateY(0) } }
@@ -567,26 +534,27 @@ page {
 .sheet-item.cancel { color: var(--t2); border-top: 6px solid var(--bg); }
 
 .toast {
-  position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%);
+  position: fixed; left: 50%; top: 46%; transform: translate(-50%, -50%);
   background: rgba(0, 0, 0, .82); color: #fff; font-size: 13px;
   padding: 12px 20px; border-radius: 10px; z-index: 120;
   animation: fadeIn .18s ease; max-width: 240px; text-align: center; line-height: 1.5;
 }
 
 .modal {
-  position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%);
-  width: 280px; background: #fff; border-radius: 16px; z-index: 100;
+  position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: calc(100% - 48px); max-width: 320px; max-height: calc(100vh - 48px);
+  overflow-y: auto; background: #fff; border-radius: 16px; z-index: 100;
   padding: 22px 20px 0; text-align: center; animation: fadeIn .2s ease;
 }
 .modal .mt { font-size: 16px; font-weight: 700; }
 .modal .mb { font-size: 13px; color: var(--t2); margin-top: 10px; line-height: 1.6; }
 .modal .mf { display: flex; margin-top: 20px; border-top: 1px solid var(--line); }
-.modal .mf button {
+.modal .mf button, .modal .mf view {
   flex: 1; padding: 14px 0; border: none; background: none;
   font-size: 15px; cursor: pointer; color: var(--t2);
 }
-.modal .mf button.ok { color: var(--brand); font-weight: 600; }
-.modal .mf button:not(:last-child) { border-right: 1px solid var(--line); }
+.modal .mf .ok { color: var(--brand); font-weight: 600; }
+.modal .mf > :not(:last-child) { border-right: 1px solid var(--line); }
 
 /* ---------- 页面切换视角 ---------- */
 .view-switch {
@@ -666,7 +634,7 @@ page {
 
 /* ---------- 批量操作栏 ---------- */
 .batchbar {
-  position: absolute; left: 0; right: 0; bottom: 62px; z-index: 48;
+  position: fixed; left: 0; right: 0; bottom: calc(62px + env(safe-area-inset-bottom)); z-index: 70;
   background: #fff; border-top: 1px solid var(--line);
   padding: 10px 14px; display: flex; align-items: center; justify-content: space-between;
   box-shadow: 0 -4px 16px rgba(20, 40, 80, .06);
@@ -682,14 +650,6 @@ page {
 .act:active { transform: scale(.97); }
 .act.primary { background: var(--brand); color: #fff; border-color: var(--brand); grid-column: 1 / -1; }
 .act.danger { background: #FFF6F6; color: #E63C3C; border-color: #FFE0E0; }
-
-/* ---------- 评分圈 ---------- */
-.sring {
-  width: 42px; height: 42px; border-radius: 50%; flex: none;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  font-size: 13px; font-weight: 700; line-height: 1; border: 2px solid;
-}
-.sring text { font-size: 8px; font-style: normal; font-weight: 400; margin-top: 1px; }
 
 /* ---------- API 日志 ---------- */
 .logrow { padding: 11px 0; border-bottom: 1px solid var(--line); }
@@ -710,16 +670,6 @@ code {
 
 /* ---------- 沉浸式页面顶部 ---------- */
 .page.immersive .im-hero { margin: 0; border-radius: 0 0 22px 22px; }
-
-/* ---------- 预览页说明（手机外） ---------- */
-.x-disabled-tip {
-  position: absolute; left: 430px; top: 40px; color: #6B7684;
-  font-size: 13px; line-height: 1.9; width: 260px;
-}
-.x-disabled-tip text { color: #E8EDF5; font-size: 17px; margin-bottom: 10px; }
-.x-disabled-tip text { color: #9FB0C6; }
-/* 原 `@media (max-width: 900px) { .x-disabled-tip { display:none } }` 仅用于隐藏桌面说明栏，
-   类已废弃、媒体查询在小程序中无意义 → 已移除 */
 
 /* ---------- 集团动态（名片页 news 子页 + 详情） ---------- */
 .news-item { padding: 14px 0; cursor: pointer; }

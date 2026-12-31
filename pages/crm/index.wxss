@@ -7,3 +7,15 @@
  * ============================================================ */
 .pad-sm { height: 8px; }
 .pad-lg { height: 70px; }
+
+.crm-source {
+  margin: 10px 12px 0;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.4;
+  background: #EEF4FF;
+  color: var(--brand);
+}
+.crm-source.is-error { background: #FFF4E8; color: #B86A00; }
+.crm-source.is-demo { background: #F3F4F6; color: var(--t2); }

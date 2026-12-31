@@ -31,6 +31,7 @@
 
   <view class="v-sec-title">选科与升学报告 <text class="v-sec-sub">{{reports.length}} 份</text></view>
   <view class="blk">
+    <view wx:if="{{!reports.length}}" class="empty">{{available ? '暂未生成升学报告' : '暂无法读取已绑定学员的升学档案'}}</view>
     <view wx:for="{{reports}}" wx:key="name" class="file-row" data-n="{{item.name}}" data-t="{{item.tag}}" data-ext="{{item.ext}}" bindtap="openReport">
       <view class="file-ic {{item.tone}}">{{item.label}}</view>
       <view class="file-m"><view class="file-n">{{item.name}}</view>
